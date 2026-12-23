@@ -128,10 +128,10 @@ def silent(cfg, t=None):
 class Graph:
     def __init__(self, cfg):
         self.base = f"https://graph.facebook.com/{cfg['graph_version']}"
-        self.page, self.ig, self.cfg = env("FB_PAGE_ID"), env("IG_USER_ID"), cfg
+        self.page, self.ig, self.cfg = "", "", cfg
         self.h = {"Authorization": f"Bearer {env('FB_PAGE_TOKEN')}"}
-        if not (self.page and self.ig and env("FB_PAGE_TOKEN")):
-            raise SystemExit("Missing secret: FB_PAGE_ID, FB_PAGE_TOKEN and IG_USER_ID are all needed (see SETUP.md)")
+        if not env("FB_PAGE_TOKEN"):
+            raise SystemExit("Missing secret: FB_PAGE_TOKEN (see SETUP.md)")
 
     def call(self, method, path, what, **kw):
         r = requests.request(method, f"{self.base}/{path}", headers=self.h, timeout=120, **kw)
@@ -145,12 +145,18 @@ class Graph:
 
     def verify(self):
         """Refuse to post anywhere except this brand's own page and Instagram."""
-        p = self.call("GET", self.page, "Facebook page check", params={"fields": "name,instagram_business_account{id,username}"})
+        try:  # a page token knows its own page, so no ID numbers are needed
+            p = self.call("GET", "me", "Facebook page check", params={"fields": "id,name,instagram_business_account{id,username}"})
+        except RuntimeError as e:
+            raise SystemExit(f"STOPPED: {e}. FB_PAGE_TOKEN must be the token of the page, not of your own profile.") from None
         ig = p.get("instagram_business_account") or {}
         want = self.cfg["instagram_username"].lower()
-        if ig.get("id") != self.ig or ig.get("username", "").lower() != want:
-            raise SystemExit(f"STOPPED: page '{p.get('name')}' is linked to Instagram '{ig.get('username')}', "
-                             f"not '{want}'. Check the three secrets. Nothing was posted.")
+        if not ig:
+            raise SystemExit(f"STOPPED: page '{p.get('name')}' has no Instagram connected that this token may use. Nothing was posted.")
+        if ig.get("username", "").lower() != want:
+            raise SystemExit(f"STOPPED: this token is for page '{p.get('name')}' with Instagram '{ig.get('username')}', "
+                             f"not '{want}'. Nothing was posted.")
+        self.page, self.ig = p["id"], ig["id"]
         print(f"Accounts OK: Facebook '{p['name']}' + Instagram @{ig['username']}")
 
     def photo(self, jpeg, caption="", preview=False):

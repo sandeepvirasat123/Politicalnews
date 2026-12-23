@@ -9,8 +9,7 @@ Instagram app: switch @khabardonotaraf to a **Professional** account, then link 
 1. developers.facebook.com/tools/explorer > choose your Meta app.
 2. Get a **User Access Token** with: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `business_management`, `instagram_basic`, `instagram_content_publish`. When it asks, allow the Khabar Dono Taraf page and Instagram **and keep your other pages ticked**, so their posting is not affected.
 3. Tap the (i) next to the token > Open in Access Token Tool > **Extend Access Token**. Copy the long token.
-4. Back in the Explorer, paste it and run: `me/accounts?fields=id,name,access_token,instagram_business_account`
-5. In the **Khabar Dono Taraf** result: `id` = FB_PAGE_ID, `access_token` = FB_PAGE_TOKEN, `instagram_business_account.id` = IG_USER_ID.
+4. Back in the Explorer, paste it in the Access Token box. In **User or Page**, choose **Khabar Dono Taraf**. The box now holds the page token = FB_PAGE_TOKEN.
 
 The Meta app must be **Live**, or the public cannot see the posts.
 
@@ -18,7 +17,7 @@ The Meta app must be **Live**, or the public cannot see the posts.
 aistudio.google.com/apikey > Create API key = GEMINI_API_KEY. (Optional backup: CF_ACCOUNT_ID and CF_API_TOKEN from Cloudflare.)
 
 ## 4. Add them to GitHub
-Politicalnews > Settings > Secrets and variables > Actions > New repository secret: `FB_PAGE_ID`, `FB_PAGE_TOKEN`, `IG_USER_ID`, `GEMINI_API_KEY`.
+Politicalnews > Settings > Secrets and variables > Actions > New repository secret: `FB_PAGE_TOKEN`, `GEMINI_API_KEY`.
 
 ## 5. Test, then start
 Actions > **News poster** > Run workflow:

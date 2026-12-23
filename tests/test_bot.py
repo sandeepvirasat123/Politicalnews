@@ -40,7 +40,7 @@ class FakeNet:
             elif m == "POST": s.comments.append({"body": k["json"]["body"], "user": {"login": "github-actions[bot]"}})
             elif m == "PATCH": s.issue["state"] = "closed"
             else: j = s.comments if "comments" in url else s.issue
-        elif "instagram_business" in p: j = {"name": "KDT", "instagram_business_account": {"id": "IG", "username": s.user}}
+        elif "instagram_business" in p: j = {"id": "PG", "name": "KDT", "instagram_business_account": {"id": "IG", "username": s.user}}
         elif url.endswith("/photos"): j = {"id": "123"}
         elif p == "images": j = {"images": [{"width": 1080, "source": "http://cdn/x.jpg"}]}
         elif p == "status_code": j = {"status_code": "FINISHED"}
@@ -48,7 +48,7 @@ class FakeNet:
         else: j = {"id": "9"}
         return mock.Mock(ok=ok, status_code=200 if ok else 400, json=lambda: j, text="")
     def n(s, end): return sum(m == "POST" and u.endswith(end) for m, u, _ in s.calls)
-ENV = dict(FB_PAGE_ID="PG", FB_PAGE_TOKEN="T", IG_USER_ID="IG", GITHUB_REPOSITORY="o/r", GITHUB_REPOSITORY_OWNER="o", GITHUB_TOKEN="t", ISSUE_NUMBER="7", COMMENT_BY="o")
+ENV = dict(FB_PAGE_TOKEN="T", GITHUB_REPOSITORY="o/r", GITHUB_REPOSITORY_OWNER="o", GITHUB_TOKEN="t", ISSUE_NUMBER="7", COMMENT_BY="o")
 def fake_ask(c, system, user):
     if system is writer.CHECK: return {"ok": True}
     return dict(POL if "भाजपा" in user else SAFE)
