@@ -218,7 +218,7 @@ def open_draft(cfg, g, s, jpeg):
 
 def approve(cfg):
     n, by = env("ISSUE_NUMBER"), env("COMMENT_BY")
-    word = re.sub(r"[^a-z\u0900-\u097F]", "", os.environ.get("COMMENT", "").lower())
+    word = re.sub(r"[^a-z\u0900-\u097F]", "", (os.environ.get("COMMENT", "").strip().splitlines() or [""])[0].lower())
     if by != env("GITHUB_REPOSITORY_OWNER"):
         return print("Not the owner: ignored")
     iss = gh("GET", f"issues/{n}")
