@@ -5,12 +5,13 @@
   "graph_version": "v25.0",
   "gemini_model": "gemini-flash-latest",
   "feeds": [
-    {"name": "Amar Ujala", "url": "https://www.amarujala.com/rss/india-news.xml"},
-    {"name": "Amar Ujala", "url": "https://www.amarujala.com/rss/uttar-pradesh.xml"},
+    {"name": "Live Hindustan", "url": "https://api.livehindustan.com/feeds/rss/uttar-pradesh/rssfeed.xml"},
+    {"name": "NDTV", "url": "https://feeds.feedburner.com/ndtvkhabar-latest"},
+    {"name": "BBC Hindi", "url": "https://feeds.bbci.co.uk/hindi/rss.xml"},
+    {"name": "TV9 Hindi", "url": "https://www.tv9hindi.com/feed"},
+    {"name": "TV9 Hindi", "url": "https://www.tv9hindi.com/state/uttar-pradesh/feed"},
     {"name": "Amar Ujala", "url": "https://www.amarujala.com/rss/business.xml"},
-    {"name": "Amar Ujala", "url": "https://www.amarujala.com/rss/sports.xml"},
-    {"name": "Amar Ujala", "url": "https://www.amarujala.com/rss/education.xml"},
-    {"name": "BBC Hindi", "url": "https://feeds.bbci.co.uk/hindi/rss.xml"}
+    {"name": "Amar Ujala", "url": "https://www.amarujala.com/rss/sports.xml"}
   ],
   "max_age_hours": 8,
   "min_source_chars": 90,
