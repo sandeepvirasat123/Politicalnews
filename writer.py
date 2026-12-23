@@ -2,6 +2,8 @@
 import json
 import os
 import re
+import time
+
 import requests
 
 CATEGORIES = ["politics", "election", "crime", "religion", "accident", "weather", "sports", "business",
@@ -47,20 +49,24 @@ def ask(cfg, system, user):
     """Gemini first (free key); Cloudflare text AI if Gemini fails and its keys are set."""
     err = "no AI key set"
     key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if key:
-        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{cfg['gemini_model']}:generateContent",
-                          headers={"x-goog-api-key": key}, timeout=90, json={
-                              "systemInstruction": {"parts": [{"text": system}]},
-                              "contents": [{"role": "user", "parts": [{"text": user}]}],
-                              "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}})
-        if r.ok:
-            try:
+    for n, model in enumerate(cfg["gemini_models"] * 2 if key else []):
+        if n >= len(cfg["gemini_models"]):
+            time.sleep(15)  # Google says it is busy: wait a little before the second round
+        try:
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                              headers={"x-goog-api-key": key}, timeout=60, json={
+                                  "systemInstruction": {"parts": [{"text": system}]},
+                                  "contents": [{"role": "user", "parts": [{"text": user}]}],
+                                  "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}})
+            if r.ok:
                 parts = r.json()["candidates"][0]["content"]["parts"]
                 return json.loads("".join(p.get("text", "") for p in parts if not p.get("thought")))
-            except (KeyError, IndexError, ValueError):
-                err = "Gemini gave an unreadable answer"
-        else:
-            err = f"Gemini {r.status_code}: {r.text[:200]}"
+            err = f"{model} {r.status_code}: {r.text[:200]}"
+        except requests.RequestException as e:
+            err = f"{model}: {type(e).__name__}"
+        except (KeyError, IndexError, ValueError):
+            err = f"{model} gave an unreadable answer"
+        print("  (AI:", err, "- trying the next one)")
     acc, tok = os.environ.get("CF_ACCOUNT_ID", "").strip(), os.environ.get("CF_API_TOKEN", "").strip()
     if acc and tok:
         r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
@@ -97,9 +103,17 @@ turns a claim into a fact, or takes a side."""
 
 
 def write_story(cfg, item):
+    """Two tries: the second one is told what was wrong with the first."""
+    s, why = _write(cfg, item, "")
+    if s is None and why.startswith(("too close", "numbers", "too short", "clickbait")):
+        s, why = _write(cfg, item, f"\n\nNOTE FROM THE EDITOR: an earlier version was rejected ({why}). Use new sentence structure and word order.")
+    return s, why
+
+
+def _write(cfg, item, note):
     """Returns (story, reason). story is None when a check fails."""
     src = f"{item['title']}\n{item['summary']}"
-    d = ask(cfg, WRITE, f"SOURCE ({item['source']}):\n{src[:3000]}")
+    d = ask(cfg, WRITE, f"SOURCE ({item['source']}):\n{src[:3000]}{note}")
     if not isinstance(d, dict):
         return None, "bad format"
     s = {k: re.sub(r"\s+", " ", str(d.get(k) or "")).strip() for k in ("headline", "summary", "other_side", "category")}

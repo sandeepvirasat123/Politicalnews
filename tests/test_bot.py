@@ -16,11 +16,11 @@ def test_rules():
     it = {"title": "बारिश", "summary": LONG, "source": "X", "link": "http://x/1"}
     with mock.patch.object(writer, "ask", side_effect=[dict(SAFE), {"ok": True}]):
         s, _ = writer.write_story(cfg, it); assert s and not s["needs_ok"]
-    with mock.patch.object(writer, "ask", side_effect=[SAFE | {"summary": SAFE["summary"].replace("18", "२१")}]):
+    with mock.patch.object(writer, "ask", side_effect=[SAFE | {"summary": SAFE["summary"].replace("18", "२१")}] * 2):
         assert "numbers" in writer.write_story(cfg, it)[1]
     with mock.patch.object(writer, "ask", side_effect=[dict(SAFE), {"ok": False, "problem": "x"}]):
         assert writer.write_story(cfg, it)[0] is None
-    with mock.patch.object(writer, "ask", side_effect=[SAFE | {"summary": LONG}]):
+    with mock.patch.object(writer, "ask", side_effect=[SAFE | {"summary": LONG}] * 2):
         assert "wording" in writer.write_story(cfg, it)[1]
     with mock.patch.object(writer, "ask", side_effect=[SAFE | {"sensitive": None}, {"ok": True}]):
         assert writer.write_story(cfg, it)[0]["needs_ok"]
