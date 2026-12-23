@@ -61,8 +61,8 @@ def test_flow():
     assert len(pub) == 1 and "लखनऊ" in pub[0]["data"]["caption"]      # weather posted by itself
     assert net.n("media_publish") == 1 and net.issue                    # politics only waits
     before = net.n("/photos"); go(net, lambda: bot.run(one), state=st); assert net.n("/photos") == before  # no repeats
-    go(net, lambda: bot.approve(one), "hmm nice", st); assert net.n("media_publish") == 1
-    go(net, lambda: bot.approve(one), "Ok", st); assert net.n("media_publish") == 2 and net.issue["state"] == "closed"
+    go(net, lambda: bot.approve(one), "ok but change it\n\nok", st); assert net.n("media_publish") == 1
+    go(net, lambda: bot.approve(one), "Ok\n\n---\n_sent by email_", st); assert net.n("media_publish") == 2 and net.issue["state"] == "closed"
     go(net, lambda: bot.approve(one), "ok", st); assert net.n("media_publish") == 2
 def test_ig_failure_retry():
     st = os.path.join(tempfile.mkdtemp(), "s.json"); one = cfg | {"feeds": cfg["feeds"][:1]}
