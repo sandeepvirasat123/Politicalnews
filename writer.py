@@ -2,6 +2,8 @@
 import json
 import os
 import re
+import time
+
 import requests
 
 CATEGORIES = ["politics", "election", "crime", "religion", "accident", "weather", "sports", "business",
@@ -47,7 +49,9 @@ def ask(cfg, system, user):
     """Gemini first (free key); Cloudflare text AI if Gemini fails and its keys are set."""
     err = "no AI key set"
     key = os.environ.get("GEMINI_API_KEY", "").strip()
-    for model in cfg["gemini_models"] if key else []:
+    for n, model in enumerate(cfg["gemini_models"] * 2 if key else []):
+        if n >= len(cfg["gemini_models"]):
+            time.sleep(15)  # Google says it is busy: wait a little before the second round
         try:
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                               headers={"x-goog-api-key": key}, timeout=60, json={
@@ -99,9 +103,17 @@ turns a claim into a fact, or takes a side."""
 
 
 def write_story(cfg, item):
+    """Two tries: the second one is told what was wrong with the first."""
+    s, why = _write(cfg, item, "")
+    if s is None and why.startswith(("too close", "numbers", "too short", "clickbait")):
+        s, why = _write(cfg, item, f"\n\nNOTE FROM THE EDITOR: an earlier version was rejected ({why}). Use new sentence structure and word order.")
+    return s, why
+
+
+def _write(cfg, item, note):
     """Returns (story, reason). story is None when a check fails."""
     src = f"{item['title']}\n{item['summary']}"
-    d = ask(cfg, WRITE, f"SOURCE ({item['source']}):\n{src[:3000]}")
+    d = ask(cfg, WRITE, f"SOURCE ({item['source']}):\n{src[:3000]}{note}")
     if not isinstance(d, dict):
         return None, "bad format"
     s = {k: re.sub(r"\s+", " ", str(d.get(k) or "")).strip() for k in ("headline", "summary", "other_side", "category")}
