@@ -5,12 +5,66 @@
   "graph_version": "v25.0",
   "gemini_model": "gemini-flash-latest",
   "feeds": [
-    {"name": "Amar Ujala", "url": "https://www.amarujala.com/rss/india-news.xml"},
-    {"name": "Amar Ujala", "url": "https://www.amarujala.com/rss/uttar-pradesh.xml"},
-    {"name": "Amar Ujala", "url": "https://www.amarujala.com/rss/business.xml"},
-    {"name": "Amar Ujala", "url": "https://www.amarujala.com/rss/sports.xml"},
-    {"name": "Amar Ujala", "url": "https://www.amarujala.com/rss/education.xml"},
-    {"name": "BBC Hindi", "url": "https://feeds.bbci.co.uk/hindi/rss.xml"}
+    {
+      "name": "NDTV",
+      "url": "https://feeds.feedburner.com/ndtvkhabar-latest"
+    },
+    {
+      "name": "NDTV",
+      "url": "https://feeds.feedburner.com/ndtvkhabar"
+    },
+    {
+      "name": "News18 Hindi",
+      "url": "https://hindi.news18.com/rss/khabar/nation/nation.xml"
+    },
+    {
+      "name": "News18 Hindi",
+      "url": "https://hindi.news18.com/rss/khabar/uttar-pradesh/uttar-pradesh.xml"
+    },
+    {
+      "name": "TV9",
+      "url": "https://www.tv9hindi.com/feed"
+    },
+    {
+      "name": "TV9",
+      "url": "https://www.tv9hindi.com/state/uttar-pradesh/feed"
+    },
+    {
+      "name": "Aaj Tak",
+      "url": "https://www.aajtak.in/rssfeeds/?id=home"
+    },
+    {
+      "name": "Live Hindustan",
+      "url": "https://api.livehindustan.com/feeds/rss/uttar-pradesh/rssfeed.xml"
+    },
+    {
+      "name": "ABP",
+      "url": "https://www.abplive.com/states/up-uk/feed"
+    },
+    {
+      "name": "ABP",
+      "url": "https://www.abplive.com/home/feed"
+    },
+    {
+      "name": "ABP",
+      "url": "https://www.abplive.com/sports/feed"
+    },
+    {
+      "name": "ABP",
+      "url": "https://www.abplive.com/business/feed"
+    },
+    {
+      "name": "Zee",
+      "url": "https://zeenews.india.com/hindi/india/rssfeed"
+    },
+    {
+      "name": "PIB",
+      "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=2&Regid=3"
+    },
+    {
+      "name": "DW",
+      "url": "https://rss.dw.com/xml/rss-hin-all"
+    }
   ],
   "max_age_hours": 8,
   "min_source_chars": 90,
@@ -19,8 +73,33 @@
   "drafts_per_run": 1,
   "drafts_per_day": 8,
   "draft_valid_hours": 18,
-  "auto_categories": ["weather", "sports", "business", "education", "science", "good_news"],
-  "always_skip": ["exit poll", "एग्जिट पोल", "एग्ज़िट पोल", "opinion poll", "ओपिनियन पोल", "सट्टा", "satta", "betting", "राशिफल", "horoscope", "प्रायोजित", "sponsored", "live updates", "लाइव अपडेट"],
+  "auto_categories": [
+    "weather",
+    "sports",
+    "business",
+    "education",
+    "science",
+    "good_news"
+  ],
+  "always_skip": [
+    "exit poll",
+    "एग्जिट पोल",
+    "एग्ज़िट पोल",
+    "opinion poll",
+    "ओपिनियन पोल",
+    "सट्टा",
+    "satta",
+    "betting",
+    "राशिफल",
+    "horoscope",
+    "प्रायोजित",
+    "sponsored",
+    "live updates",
+    "लाइव अपडेट"
+  ],
   "silence_windows": [],
-  "hashtags": ["#KhabarDonoTaraf", "#HindiNews"]
+  "hashtags": [
+    "#KhabarDonoTaraf",
+    "#HindiNews"
+  ]
 }
