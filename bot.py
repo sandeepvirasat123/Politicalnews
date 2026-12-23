@@ -164,6 +164,21 @@ class Graph:
         return self.call("POST", f"{self.page}/photos", "Facebook photo", data=data,
                          files={"source": ("poster.jpg", jpeg, "image/jpeg")})["id"]
 
+    def comment(self, pid, s):
+        """The page puts the news link in the first comment, not in the post text."""
+        self.call("POST", f"{pid}/comments", "Facebook link comment", data={"message": f"पूरी खबर यहां पढ़ें 👇\n{s['link']}"})
+
+    def token_report(self):
+        """What the token may do and when it ends. Sent in the body, so the token is never in a web address."""
+        d = self.call("POST", "debug_token", "Token check", data={"method": "get", "input_token": env("FB_PAGE_TOKEN")})["data"]
+        end = d.get("expires_at") or 0
+        print("  token ends:", datetime.fromtimestamp(end, IST).strftime("%d %b %Y %H:%M") if end else "never")
+        pages = {g["scope"]: g.get("target_ids") for g in d.get("granular_scopes", [])}
+        for scope in ("pages_manage_posts", "pages_manage_engagement", "instagram_content_publish"):
+            t = pages.get(scope)
+            ok = scope in d.get("scopes", []) and (not t or self.page in t or self.ig in t)
+            print(f"  {scope}: {'yes' if ok else 'NO'}")
+
     def photo_url(self, pid):
         ims = self.call("GET", pid, "Facebook photo link", params={"fields": "images"})["images"]
         return max(ims, key=lambda x: x["width"])["source"]
@@ -188,8 +203,8 @@ def captions(cfg, s):
         body += f"\n\nदूसरा पक्ष: {s['other_side']}"
     note = "AI की मदद से लिखा गया सारांश"
     tags = " ".join(dict.fromkeys(cfg["hashtags"] + s["tags"]))
-    return (f"{body}\n\nस्रोत: {s['source']}\n{s['link']}\n{note}\n\n{tags}",
-            f"{body}\n\nस्रोत: {s['source']}\n{note}\n\n{tags}"[:2200])
+    text = f"{body}\n\nस्रोत: {s['source']}\n{note}\n\n{tags}"
+    return text, text[:2200]
 
 
 # ------------------------------------------------------------ approval on the phone (GitHub issues)
@@ -212,7 +227,7 @@ def open_draft(cfg, g, s, jpeg):
     owner = env("GITHUB_REPOSITORY_OWNER")
     j = gh("POST", "issues", json={"title": f"OK? {s['headline']}", "assignees": [owner], "body":
            f"@{owner} Reply **ok** to post on Facebook + Instagram, or **no** to drop it. "
-           f"Valid for {cfg['draft_valid_hours']} hours. Open the source link and check it first.\n\n{img}{fb}\n\n<!--draft:{blob}-->"})
+           f"Valid for {cfg['draft_valid_hours']} hours. Open the source link and check it first.\n\n{img}{fb}\n\nSource (goes in the first comment): {s['link']}\n\n<!--draft:{blob}-->"})
     print(f"  waiting for your OK: issue #{j['number']}")
 
 
@@ -253,6 +268,10 @@ def approve(cfg):
         raise
     if not done:
         say(f"Posted on Facebook.<!--fbphoto:{pid}-->")
+        try:
+            g.comment(pid, s)
+        except Exception as e:  # noqa: BLE001 - the post itself is fine
+            say(f"The link comment did not go up: {e}\n\nAdd it by hand: {s['link']}")
     try:
         g.instagram(g.photo_url(pid), ig_cap)
     except Exception as e:  # noqa: BLE001
@@ -280,6 +299,17 @@ def run(cfg, preview=False):
                 if r["tries"] < 3:
                     keep.append(r)
         state["ig_retry"] = keep
+        keep = []
+        for r in state.get("link_retry", []):
+            try:
+                g.comment(r["photo"], r)
+                print("Link comment retry worked")
+            except Exception as e:  # noqa: BLE001
+                print("Link comment retry failed:", e)
+                r["tries"] += 1
+                if r["tries"] < 3:
+                    keep.append(r)
+        state["link_retry"] = keep
     room = {"auto": min(cfg["auto_posts_per_run"], cfg["auto_posts_per_day"] - day["auto"]),
             "drafts": min(cfg["drafts_per_run"], cfg["drafts_per_day"] - day["drafts"])}
     tries, failed = 0, False
@@ -335,6 +365,12 @@ def run(cfg, preview=False):
             pid = g.photo(jpeg, fb_cap)
             print("  Facebook posted")
             try:
+                g.comment(pid, s)
+                print("  Link comment added")
+            except Exception as e:  # noqa: BLE001
+                print("  Link comment failed, will retry next run:", e)
+                state.setdefault("link_retry", []).append({"photo": pid, "link": s["link"], "tries": 0})
+            try:
                 g.instagram(g.photo_url(pid), ig_cap)
                 print("  Instagram posted")
             except Exception as e:  # noqa: BLE001
@@ -356,7 +392,12 @@ def check(cfg):
     print("AI writer:")
     a = writer.ask(cfg, 'Return ONLY JSON {"ok": true}', "test")
     print("  answers" if isinstance(a, dict) else f"  odd answer {a}")
-    Graph(cfg).verify()
+    g = Graph(cfg)
+    g.verify()
+    try:
+        g.token_report()
+    except Exception as e:  # noqa: BLE001
+        print("  token details not available:", e)
     if not n:
         raise SystemExit("No usable stories: check the feeds in config.json")
     print("ALL GOOD")

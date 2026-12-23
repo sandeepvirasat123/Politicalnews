@@ -77,3 +77,13 @@ def test_wrong_page():
     try: go(net, lambda: bot.run(cfg), state="/tmp/none.json"); assert False
     except SystemExit as e: assert "STOPPED" in str(e)
     assert net.n("/photos") == 0
+def test_link_goes_in_comment():
+    st = os.path.join(tempfile.mkdtemp(), "s.json"); one = cfg | {"feeds": cfg["feeds"][:1]}
+    net = FakeNet(); go(net, lambda: bot.run(one), state=st)
+    cap = [k["data"]["caption"] for m, u, k in net.calls if u.endswith("/photos") and "caption" in k["data"]]
+    com = [k["data"]["message"] for m, u, k in net.calls if u.endswith("123/comments")]
+    assert "http" not in cap[0] and len(com) == 1 and "http://a/1" in com[0]
+    assert "http://a/2" in net.issue["body"]                              # the owner still sees the link
+    go(net, lambda: bot.approve(one), "ok", st)
+    com = [k["data"]["message"] for m, u, k in net.calls if u.endswith("123/comments")]
+    assert len(com) == 2 and "http://a/2" in com[1]
