@@ -95,18 +95,21 @@ def candidates(cfg, state, log=True):
         except Exception as e:  # noqa: BLE001 - one broken feed must not stop the others
             print(f"  feed problem: {f['url']}: {str(e)[:120]}")
             continue
-        good = []
+        good, why = [], {"old": 0, "short": 0, "skipped word": 0, "seen": 0}
+        newest = max((it["date"] for it in items), default=None)
         for it in sorted(items, key=lambda x: x["date"], reverse=True):
             text = f"{it['title']} {it['summary']}".lower()
-            if key(it) in state["seen"] or now() - it["date"] > timedelta(hours=cfg["max_age_hours"]):
-                continue
-            if len(it["summary"]) < cfg["min_source_chars"] or any(w in text for w in cfg["always_skip"]):
-                continue
-            if any(same_story(it["title"], t) for t in state["titles"]):
+            bad = ("old" if now() - it["date"] > timedelta(hours=cfg["max_age_hours"]) else
+                   "short" if len(it["summary"]) < cfg["min_source_chars"] else
+                   "skipped word" if any(w in text for w in cfg["always_skip"]) else
+                   "seen" if key(it) in state["seen"] or any(same_story(it["title"], t) for t in state["titles"]) else "")
+            if bad:
+                why[bad] += 1
                 continue
             good.append(it)
         if log:
-            print(f"  {f['url']}: {len(items)} items, {len(good)} usable")
+            print(f"  {f['url']}: {len(items)} items, {len(good)} usable, "
+                  f"newest {newest.astimezone(IST):%d %b %H:%M}, left out {why}" if newest else f"  {f['url']}: empty")
         per_feed.append(good)
     # take turns between feeds so one subject does not fill the page
     out, i = [], 0
