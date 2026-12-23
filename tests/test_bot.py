@@ -87,3 +87,12 @@ def test_link_goes_in_comment():
     go(net, lambda: bot.approve(one), "ok", st)
     com = [k["data"]["message"] for m, u, k in net.calls if u.endswith("123/comments")]
     assert len(com) == 2 and "http://a/2" in com[1]
+def test_hashtags():
+    it = {"title": "बारिश", "summary": LONG, "source": "X", "link": "http://x/1"}
+    d = SAFE | {"tags": ["Lucknow", "Viral", "Rain Alert"], "question": "आपके इलाके में मौसम कैसा है?"}
+    with mock.patch.object(writer, "ask", side_effect=[d, {"ok": True}]): s, _ = writer.write_story(cfg, it)
+    fb, ig = bot.captions(cfg, s)
+    assert fb.endswith("#Lucknow #RainAlert #KhabarDonoTaraf") and "💬 आपके" in fb
+    assert ig.endswith("#Lucknow #RainAlert #WeatherUpdate #KhabarDonoTaraf") and ig.count("#") <= 5
+    with mock.patch.object(writer, "ask", side_effect=[POL | {"question": "आपकी राय क्या है इस पर?"}, {"ok": True}]):
+        assert writer.write_story(cfg, it)[0]["question"] == ""
