@@ -1,0 +1,50 @@
+name: News poster
+on:
+  schedule:
+    - cron: "43 1-16 * * *"   # hourly, 7:13 AM to 10:13 PM India time. Only works when variable LIVE = 1
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = test keys, preview = make posters without posting, run = really post"
+        type: choice
+        options: [check, preview, run]
+        default: check
+permissions:
+  contents: write
+  issues: write
+concurrency: {group: news, cancel-in-progress: false}
+jobs:
+  news:
+    if: github.event_name == 'workflow_dispatch' || vars.LIVE == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          pip install -q "pillow>=11,<13" requests
+          python -c "from PIL import features as f; raise SystemExit(not f.check('raqm'))" || (sudo apt-get update -qq && sudo apt-get install -y -qq libfribidi0)
+      - name: Run
+        env:
+          MODE: ${{ inputs.mode || 'run' }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -u bot.py "$MODE"
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.mode == 'preview'
+        with: {name: posters, path: preview/, if-no-files-found: ignore, retention-days: 3}
+      - name: Remember what was posted
+        if: always() && (inputs.mode || 'run') == 'run'
+        run: |
+          [ -f state.json ] || exit 0
+          git config user.name "news-bot"; git config user.email "news-bot@users.noreply.github.com"
+          git add state.json; git diff --cached --quiet && exit 0
+          git commit -qm "Update posted history [skip ci]"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep $((i*4)); done
+          exit 1

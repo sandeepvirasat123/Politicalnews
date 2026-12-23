@@ -1,0 +1,79 @@
+import json, os, sys, tempfile
+from datetime import timedelta
+from email.utils import format_datetime
+from unittest import mock
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import bot, writer, poster
+cfg = bot.load_cfg()
+SAFE = {"headline": "लखनऊ में बारिश से मौसम हुआ सुहाना", "summary": "राजधानी में सुबह से हल्की बारिश हुई और तापमान गिरकर 18 डिग्री पर आ गया। मौसम विभाग ने कल भी बादल रहने का अनुमान दिया है।", "other_side": "", "category": "weather", "sensitive": False, "tags": ["Lucknow Rain"]}
+POL = {"headline": "सड़क योजना पर दो दलों में बहस तेज", "summary": "एक दल ने दावा किया कि नई सड़क योजना से गांवों को लाभ मिलेगा। दूसरे दल ने इसके बजट पर सवाल उठाए हैं।", "other_side": "दूसरे दल का कहना है कि पुराने काम अभी अधूरे हैं।", "category": "politics", "sensitive": True, "tags": ["UPNews"]}
+def item(title, desc, link, hours=1):
+    return f"<item><title>{title}</title><link>{link}</link><description><![CDATA[<p>{desc}</p>]]></description><pubDate>{format_datetime(bot.now()-timedelta(hours=hours))}</pubDate></item>"
+LONG = "लखनऊ में गुरुवार सुबह से रिमझिम फुहारें पड़ीं, पारा 18 डिग्री तक लुढ़क गया, विभाग के मुताबिक शुक्रवार को भी आसमान में बादल छाए रह सकते हैं और हवा चलेगी।"
+def test_rules():
+    assert writer.has("कई मंत्रियों ने कहा", writer.SENSITIVE) and writer.has("भाजपा ने कहा", writer.POLITICAL)
+    assert not writer.has("आज बारिश होगी और धूप निकलेगी", writer.SENSITIVE)
+    it = {"title": "बारिश", "summary": LONG, "source": "X", "link": "http://x/1"}
+    with mock.patch.object(writer, "ask", side_effect=[dict(SAFE), {"ok": True}]):
+        s, _ = writer.write_story(cfg, it); assert s and not s["needs_ok"]
+    with mock.patch.object(writer, "ask", side_effect=[SAFE | {"summary": SAFE["summary"].replace("18", "२१")}]):
+        assert "numbers" in writer.write_story(cfg, it)[1]
+    with mock.patch.object(writer, "ask", side_effect=[dict(SAFE), {"ok": False, "problem": "x"}]):
+        assert writer.write_story(cfg, it)[0] is None
+    with mock.patch.object(writer, "ask", side_effect=[SAFE | {"summary": LONG}]):
+        assert "wording" in writer.write_story(cfg, it)[1]
+    with mock.patch.object(writer, "ask", side_effect=[SAFE | {"sensitive": None}, {"ok": True}]):
+        assert writer.write_story(cfg, it)[0]["needs_ok"]
+    c = cfg | {"silence_windows": [{"from": "2027-02-08T18:00:00+05:30", "to": "2027-02-10T18:00:00+05:30"}]}
+    from datetime import datetime
+    assert bot.silent(c, datetime.fromisoformat("2027-02-09T10:00:00+05:30")) and not bot.silent(c, datetime.fromisoformat("2027-02-11T10:00:00+05:30"))
+class FakeNet:
+    """Stands in for feeds, Facebook, Instagram and GitHub."""
+    def __init__(s, ig_ok=True, user="khabardonotaraf"): s.calls, s.ig_ok, s.user, s.comments, s.issue = [], ig_ok, user, [], None
+    def get(s, url, **k):
+        items = item("लखनऊ मौसम बारिश", LONG, "http://a/1") + item("सड़क योजना पर भाजपा सपा आमने सामने", "सड़क योजना पर भाजपा और सपा के बीच जुबानी जंग छिड़ी, एक ने फायदा गिनाया तो दूसरी ने बजट और अधूरे काम का मुद्दा उठाया, दोनों ने बयान जारी किए।", "http://a/2") + item("एग्जिट पोल", LONG, "http://a/3") + item("पुरानी", LONG, "http://a/4", 40)
+        r = mock.Mock(content=f"<rss><channel>{items}</channel></rss>".encode()); r.raise_for_status = lambda: None; return r
+    def request(s, m, url, **k):
+        s.calls.append((m, url.split("/", 3)[3], k)); j, ok = {}, True; p = k.get("params", {}).get("fields", "")
+        if "api.github.com" in url:
+            if m == "POST" and url.endswith("/issues"): s.issue = {"body": k["json"]["body"], "state": "open", "user": {"login": "github-actions[bot]"}, "number": 7}; j = s.issue
+            elif m == "POST": s.comments.append({"body": k["json"]["body"], "user": {"login": "github-actions[bot]"}})
+            elif m == "PATCH": s.issue["state"] = "closed"
+            else: j = s.comments if "comments" in url else s.issue
+        elif "instagram_business" in p: j = {"name": "KDT", "instagram_business_account": {"id": "IG", "username": s.user}}
+        elif url.endswith("/photos"): j = {"id": "123"}
+        elif p == "images": j = {"images": [{"width": 1080, "source": "http://cdn/x.jpg"}]}
+        elif p == "status_code": j = {"status_code": "FINISHED"}
+        elif url.endswith("/media") and not s.ig_ok: ok, j = False, {"error": {"message": "bad"}}
+        else: j = {"id": "9"}
+        return mock.Mock(ok=ok, status_code=200 if ok else 400, json=lambda: j, text="")
+    def n(s, end): return sum(m == "POST" and u.endswith(end) for m, u, _ in s.calls)
+ENV = dict(FB_PAGE_ID="PG", FB_PAGE_TOKEN="T", IG_USER_ID="IG", GITHUB_REPOSITORY="o/r", GITHUB_REPOSITORY_OWNER="o", GITHUB_TOKEN="t", ISSUE_NUMBER="7", COMMENT_BY="o")
+def fake_ask(c, system, user):
+    if system is writer.CHECK: return {"ok": True}
+    return dict(POL if "भाजपा" in user else SAFE)
+def go(net, fn, comment="", state=None):
+    with mock.patch.dict(os.environ, ENV | {"COMMENT": comment}), mock.patch.object(bot.requests, "get", net.get), mock.patch.object(bot.requests, "request", net.request), mock.patch.object(writer, "ask", fake_ask), mock.patch.object(bot, "STATE", state): fn()
+def test_flow():
+    st = os.path.join(tempfile.mkdtemp(), "s.json"); one = cfg | {"feeds": cfg["feeds"][:1]}
+    net = FakeNet(); go(net, lambda: bot.run(one), state=st)
+    pub = [k for m, u, k in net.calls if u.endswith("/photos") and "caption" in k["data"]]
+    assert len(pub) == 1 and "लखनऊ" in pub[0]["data"]["caption"]      # weather posted by itself
+    assert net.n("media_publish") == 1 and net.issue                    # politics only waits
+    before = net.n("/photos"); go(net, lambda: bot.run(one), state=st); assert net.n("/photos") == before  # no repeats
+    go(net, lambda: bot.approve(one), "hmm nice", st); assert net.n("media_publish") == 1
+    go(net, lambda: bot.approve(one), "Ok", st); assert net.n("media_publish") == 2 and net.issue["state"] == "closed"
+    go(net, lambda: bot.approve(one), "ok", st); assert net.n("media_publish") == 2
+def test_ig_failure_retry():
+    st = os.path.join(tempfile.mkdtemp(), "s.json"); one = cfg | {"feeds": cfg["feeds"][:1]}
+    net = FakeNet(ig_ok=False); go(net, lambda: bot.run(one), state=st); assert len(json.load(open(st))["ig_retry"]) == 1
+    try: go(net, lambda: bot.approve(one), "ok", st); assert False
+    except RuntimeError: pass
+    n = net.n("/photos"); net.ig_ok = True; go(net, lambda: bot.approve(one), "ok", st)
+    assert net.n("/photos") == n and net.issue["state"] == "closed"     # Facebook not posted twice
+    go(net, lambda: bot.run(one), state=st); assert json.load(open(st))["ig_retry"] == []
+def test_wrong_page():
+    net = FakeNet(user="cricketfeverzone")
+    try: go(net, lambda: bot.run(cfg), state="/tmp/none.json"); assert False
+    except SystemExit as e: assert "STOPPED" in str(e)
+    assert net.n("/photos") == 0

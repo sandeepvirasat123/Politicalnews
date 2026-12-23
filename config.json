@@ -1,0 +1,26 @@
+{
+  "brand": "खबर दोनों तरफ",
+  "tagline": "अच्छी भी, बुरी भी, पर सच्ची",
+  "instagram_username": "khabardonotaraf",
+  "graph_version": "v25.0",
+  "gemini_model": "gemini-flash-latest",
+  "feeds": [
+    {"name": "Amar Ujala", "url": "https://www.amarujala.com/rss/india-news.xml"},
+    {"name": "Amar Ujala", "url": "https://www.amarujala.com/rss/uttar-pradesh.xml"},
+    {"name": "Amar Ujala", "url": "https://www.amarujala.com/rss/business.xml"},
+    {"name": "Amar Ujala", "url": "https://www.amarujala.com/rss/sports.xml"},
+    {"name": "Amar Ujala", "url": "https://www.amarujala.com/rss/education.xml"},
+    {"name": "BBC Hindi", "url": "https://feeds.bbci.co.uk/hindi/rss.xml"}
+  ],
+  "max_age_hours": 8,
+  "min_source_chars": 90,
+  "auto_posts_per_run": 1,
+  "auto_posts_per_day": 10,
+  "drafts_per_run": 1,
+  "drafts_per_day": 8,
+  "draft_valid_hours": 18,
+  "auto_categories": ["weather", "sports", "business", "education", "science", "good_news"],
+  "always_skip": ["exit poll", "एग्जिट पोल", "एग्ज़िट पोल", "opinion poll", "ओपिनियन पोल", "सट्टा", "satta", "betting", "राशिफल", "horoscope", "प्रायोजित", "sponsored", "live updates", "लाइव अपडेट"],
+  "silence_windows": [],
+  "hashtags": ["#KhabarDonoTaraf", "#HindiNews"]
+}

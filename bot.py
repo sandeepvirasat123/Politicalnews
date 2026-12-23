@@ -1,0 +1,358 @@
+"""Khabar Dono Taraf: news -> Hindi summary -> poster -> Facebook + Instagram.
+python bot.py check | preview | run | approve"""
+import base64
+import hashlib
+import html
+import json
+import os
+import re
+import sys
+import time
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+
+import requests
+
+import poster
+import writer
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+IST = timezone(timedelta(hours=5, minutes=30))
+STATE = os.path.join(HERE, "state.json")
+UA = {"User-Agent": "Mozilla/5.0 (compatible; KhabarDonoTarafBot/1.0)"}
+MONTHS = "जनवरी फरवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर".split()
+
+
+def env(k):
+    return os.environ.get(k, "").strip()
+
+
+def now():
+    return datetime.now(IST)
+
+
+def hindi_date(t):
+    return f"{t.day} {MONTHS[t.month - 1]} {t.year}"
+
+
+def load_cfg():
+    with open(os.path.join(HERE, "config.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def load_state():
+    try:
+        with open(STATE, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {"seen": [], "titles": [], "days": {}, "ig_retry": []}
+
+
+def save_state(s):
+    s["seen"], s["titles"] = s["seen"][-3000:], s["titles"][-150:]
+    s["days"] = dict(sorted(s["days"].items())[-14:])
+    with open(STATE, "w", encoding="utf-8") as f:
+        json.dump(s, f, ensure_ascii=False, indent=1)
+
+
+# ------------------------------------------------------------ news feeds
+def clean(t):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", html.unescape(t or "")))).strip()
+
+
+def parse_feed(raw, name):
+    out = []
+    for el in ET.fromstring(raw).iter("item"):
+        g = lambda k: el.findtext(k) or ""
+        try:
+            d = parsedate_to_datetime(g("pubDate").strip())
+            d = d if d.tzinfo else d.replace(tzinfo=IST)
+        except (TypeError, ValueError):
+            continue  # no date: we cannot tell whether it is old news
+        if g("title") and g("link").strip().startswith("http"):
+            out.append({"source": name, "title": clean(g("title")), "summary": clean(g("description")),
+                        "link": g("link").strip(), "date": d})
+    return out
+
+
+def key(it):
+    return hashlib.sha1(it["link"].split("?")[0].encode()).hexdigest()[:16]
+
+
+def same_story(a, b):
+    a, b = set(writer.words(a)), set(writer.words(b))
+    return len(a & b) >= 0.55 * max(1, min(len(a), len(b)))
+
+
+def candidates(cfg, state, log=True):
+    per_feed = []
+    for f in cfg["feeds"]:
+        try:
+            r = requests.get(f["url"], headers=UA, timeout=30)
+            r.raise_for_status()
+            items = parse_feed(r.content, f["name"])
+        except Exception as e:  # noqa: BLE001 - one broken feed must not stop the others
+            print(f"  feed problem: {f['url']}: {str(e)[:120]}")
+            continue
+        good = []
+        for it in sorted(items, key=lambda x: x["date"], reverse=True):
+            text = f"{it['title']} {it['summary']}".lower()
+            if key(it) in state["seen"] or now() - it["date"] > timedelta(hours=cfg["max_age_hours"]):
+                continue
+            if len(it["summary"]) < cfg["min_source_chars"] or any(w in text for w in cfg["always_skip"]):
+                continue
+            if any(same_story(it["title"], t) for t in state["titles"]):
+                continue
+            good.append(it)
+        if log:
+            print(f"  {f['url']}: {len(items)} items, {len(good)} usable")
+        per_feed.append(good)
+    # take turns between feeds so one subject does not fill the page
+    out, i = [], 0
+    while any(i < len(g) for g in per_feed):
+        out += [g[i] for g in per_feed if i < len(g)]
+        i += 1
+    return out
+
+
+def silent(cfg, t=None):
+    t = t or now()
+    return any(datetime.fromisoformat(w["from"]) <= t <= datetime.fromisoformat(w["to"]) for w in cfg["silence_windows"])
+
+
+# ------------------------------------------------------------ Facebook + Instagram
+class Graph:
+    def __init__(self, cfg):
+        self.base = f"https://graph.facebook.com/{cfg['graph_version']}"
+        self.page, self.ig, self.cfg = env("FB_PAGE_ID"), env("IG_USER_ID"), cfg
+        self.h = {"Authorization": f"Bearer {env('FB_PAGE_TOKEN')}"}
+        if not (self.page and self.ig and env("FB_PAGE_TOKEN")):
+            raise SystemExit("Missing secret: FB_PAGE_ID, FB_PAGE_TOKEN and IG_USER_ID are all needed (see SETUP.md)")
+
+    def call(self, method, path, what, **kw):
+        r = requests.request(method, f"{self.base}/{path}", headers=self.h, timeout=120, **kw)
+        try:
+            j = r.json()
+        except ValueError:
+            j = {}
+        if not r.ok or "error" in j:
+            raise RuntimeError(f"{what} failed ({r.status_code}): {(j.get('error') or {}).get('message', r.text[:200])}")
+        return j
+
+    def verify(self):
+        """Refuse to post anywhere except this brand's own page and Instagram."""
+        p = self.call("GET", self.page, "Facebook page check", params={"fields": "name,instagram_business_account{id,username}"})
+        ig = p.get("instagram_business_account") or {}
+        want = self.cfg["instagram_username"].lower()
+        if ig.get("id") != self.ig or ig.get("username", "").lower() != want:
+            raise SystemExit(f"STOPPED: page '{p.get('name')}' is linked to Instagram '{ig.get('username')}', "
+                             f"not '{want}'. Check the three secrets. Nothing was posted.")
+        print(f"Accounts OK: Facebook '{p['name']}' + Instagram @{ig['username']}")
+
+    def photo(self, jpeg, caption="", preview=False):
+        data = {"published": "false", "temporary": "true"} if preview else {"caption": caption}
+        return self.call("POST", f"{self.page}/photos", "Facebook photo", data=data,
+                         files={"source": ("poster.jpg", jpeg, "image/jpeg")})["id"]
+
+    def photo_url(self, pid):
+        ims = self.call("GET", pid, "Facebook photo link", params={"fields": "images"})["images"]
+        return max(ims, key=lambda x: x["width"])["source"]
+
+    def instagram(self, image_url, caption):
+        cid = self.call("POST", f"{self.ig}/media", "Instagram upload", data={"image_url": image_url, "caption": caption})["id"]
+        for _ in range(20):
+            st = self.call("GET", cid, "Instagram status", params={"fields": "status_code"}).get("status_code")
+            if st == "FINISHED":
+                break
+            if st in ("ERROR", "EXPIRED"):
+                raise RuntimeError(f"Instagram could not read the poster ({st})")
+            time.sleep(5)
+        else:
+            raise RuntimeError("Instagram took too long")
+        return self.call("POST", f"{self.ig}/media_publish", "Instagram publish", data={"creation_id": cid})["id"]
+
+
+def captions(cfg, s):
+    body = f"{s['headline']}\n\n{s['summary']}"
+    if s.get("other_side"):
+        body += f"\n\nदूसरा पक्ष: {s['other_side']}"
+    note = "AI की मदद से लिखा गया सारांश"
+    tags = " ".join(dict.fromkeys(cfg["hashtags"] + s["tags"]))
+    return (f"{body}\n\nस्रोत: {s['source']}\n{s['link']}\n{note}\n\n{tags}",
+            f"{body}\n\nस्रोत: {s['source']}\n{note}\n\n{tags}"[:2200])
+
+
+# ------------------------------------------------------------ approval on the phone (GitHub issues)
+def gh(method, path, **kw):
+    r = requests.request(method, f"https://api.github.com/repos/{env('GITHUB_REPOSITORY')}/{path}", timeout=60, headers={
+        "Authorization": f"Bearer {env('GITHUB_TOKEN')}", "Accept": "application/vnd.github+json"}, **kw)
+    if not r.ok:
+        raise RuntimeError(f"GitHub {path} failed ({r.status_code}): {r.text[:200]}")
+    return r.json()
+
+
+def open_draft(cfg, g, s, jpeg):
+    fb, _ = captions(cfg, s)
+    img = ""
+    try:
+        img = f"![poster]({g.photo_url(g.photo(jpeg, preview=True))})\n\n"
+    except Exception as e:  # noqa: BLE001 - text alone is still enough to decide
+        print("  no poster preview:", e)
+    blob = base64.b64encode(json.dumps(s | {"made": now().isoformat()}, ensure_ascii=False).encode()).decode()
+    owner = env("GITHUB_REPOSITORY_OWNER")
+    j = gh("POST", "issues", json={"title": f"OK? {s['headline']}", "assignees": [owner], "body":
+           f"@{owner} Reply **ok** to post on Facebook + Instagram, or **no** to drop it. "
+           f"Valid for {cfg['draft_valid_hours']} hours. Open the source link and check it first.\n\n{img}{fb}\n\n<!--draft:{blob}-->"})
+    print(f"  waiting for your OK: issue #{j['number']}")
+
+
+def approve(cfg):
+    n, by = env("ISSUE_NUMBER"), env("COMMENT_BY")
+    word = re.sub(r"[^a-z\u0900-\u097F]", "", os.environ.get("COMMENT", "").lower())
+    if by != env("GITHUB_REPOSITORY_OWNER"):
+        return print("Not the owner: ignored")
+    iss = gh("GET", f"issues/{n}")
+    m = re.search(r"<!--draft:([A-Za-z0-9+/=]+)-->", iss.get("body") or "")
+    if iss["state"] != "open" or iss["user"]["login"] != "github-actions[bot]" or not m:
+        return print("Not an open draft: ignored")
+
+    def say(t, close=False):
+        gh("POST", f"issues/{n}/comments", json={"body": t})
+        if close:
+            gh("PATCH", f"issues/{n}", json={"state": "closed"})
+
+    if word in ("no", "नहीं", "nahi", "reject"):
+        return say("Dropped. Nothing was posted.", True)
+    if word not in ("ok", "okay", "yes", "haan", "हां", "हाँ", "ओके"):
+        return print("Not ok / no: ignored")
+    s = json.loads(base64.b64decode(m.group(1)))
+    made = datetime.fromisoformat(s["made"])
+    if now() - made > timedelta(hours=cfg["draft_valid_hours"]):
+        return say("Too old now, so it was not posted.", True)
+    if s["political"] and silent(cfg):
+        return say("Election silence period is on, so political news was not posted.", True)
+    g = Graph(cfg)
+    g.verify()
+    fb_cap, ig_cap = captions(cfg, s)
+    bot = [c["body"] for c in gh("GET", f"issues/{n}/comments?per_page=100") if c["user"]["login"] == "github-actions[bot]"]
+    done = re.search(r"<!--fbphoto:(\d+)-->", "\n".join(bot))
+    try:
+        pid = done.group(1) if done else g.photo(poster.make_poster(s, cfg, hindi_date(made)), fb_cap)
+    except Exception as e:  # noqa: BLE001
+        say(f"Not posted. {e}\n\nCheck the page first, then reply **ok** to try again.")
+        raise
+    if not done:
+        say(f"Posted on Facebook.<!--fbphoto:{pid}-->")
+    try:
+        g.instagram(g.photo_url(pid), ig_cap)
+    except Exception as e:  # noqa: BLE001
+        say(f"Instagram did not post: {e}\n\nReply **ok** to retry Instagram only.")
+        raise
+    say("Posted on Instagram.", True)
+
+
+# ------------------------------------------------------------ main jobs
+def run(cfg, preview=False):
+    state = load_state()
+    day = state["days"].setdefault(now().strftime("%Y-%m-%d"), {"auto": 0, "drafts": 0})
+    g = None
+    if not preview:
+        g = Graph(cfg)
+        g.verify()
+        keep = []
+        for r in state["ig_retry"]:
+            try:
+                g.instagram(g.photo_url(r["photo"]), r["caption"])
+                print("Instagram retry worked")
+            except Exception as e:  # noqa: BLE001
+                print("Instagram retry failed:", e)
+                r["tries"] += 1
+                if r["tries"] < 3:
+                    keep.append(r)
+        state["ig_retry"] = keep
+    room = {"auto": min(cfg["auto_posts_per_run"], cfg["auto_posts_per_day"] - day["auto"]),
+            "drafts": min(cfg["drafts_per_run"], cfg["drafts_per_day"] - day["drafts"])}
+    tries, failed = 0, False
+    for it in candidates(cfg, state):
+        if tries >= 6 or (room["auto"] <= 0 and room["drafts"] <= 0):
+            break
+        # do not spend an AI call on a story there is no room for
+        if writer.has(f"{it['title']} {it['summary']}", writer.SENSITIVE) and room["drafts"] <= 0:
+            continue
+        if any(same_story(it["title"], t) for t in state["titles"]):
+            continue
+        tries += 1
+        print(f"- {it['title'][:90]}")
+        try:
+            s, why = writer.write_story(cfg, it)
+        except Exception as e:  # noqa: BLE001 - AI down or limit reached: stop, try again next hour
+            print("  AI problem:", e)
+            failed = True
+            break
+        if not s:
+            print("  skipped:", why)
+            state["seen"].append(key(it))
+            continue
+        kind = "drafts" if s["needs_ok"] else "auto"
+        if s["political"] and silent(cfg):
+            print("  skipped: election silence period")
+            continue
+        if room[kind] <= 0:
+            continue
+        try:
+            jpeg = poster.make_poster(s, cfg, hindi_date(now()))
+        except ValueError as e:
+            print("  skipped:", e)
+            state["seen"].append(key(it))
+            continue
+        room[kind] -= 1
+        if preview:
+            os.makedirs(os.path.join(HERE, "preview"), exist_ok=True)
+            with open(os.path.join(HERE, "preview", f"{kind}-{key(it)}.jpg"), "wb") as f:
+                f.write(jpeg)
+            print(f"  [{kind}] {captions(cfg, s)[0]}\n")
+            continue
+        # remembered BEFORE posting: after a timeout we would rather miss a post than post twice
+        state["seen"].append(key(it))
+        state["titles"].append(it["title"])
+        day[kind] += 1
+        save_state(state)
+        try:
+            if kind == "drafts":
+                open_draft(cfg, g, s, jpeg)
+                continue
+            fb_cap, ig_cap = captions(cfg, s)
+            pid = g.photo(jpeg, fb_cap)
+            print("  Facebook posted")
+            try:
+                g.instagram(g.photo_url(pid), ig_cap)
+                print("  Instagram posted")
+            except Exception as e:  # noqa: BLE001
+                print("  Instagram failed, will retry next run:", e)
+                state["ig_retry"].append({"photo": pid, "caption": ig_cap, "tries": 0})
+        except Exception as e:  # noqa: BLE001
+            print("  ERROR:", e)
+            failed = True
+    if not preview:
+        save_state(state)
+    if failed:
+        sys.exit(1)
+
+
+def check(cfg):
+    print("News feeds:")
+    n = len(candidates(cfg, {"seen": [], "titles": []}))
+    print(f"  {n} usable stories now")
+    print("AI writer:")
+    a = writer.ask(cfg, 'Return ONLY JSON {"ok": true}', "test")
+    print("  answers" if isinstance(a, dict) else f"  odd answer {a}")
+    Graph(cfg).verify()
+    if not n:
+        raise SystemExit("No usable stories: check the feeds in config.json")
+    print("ALL GOOD")
+
+
+if __name__ == "__main__":
+    c, mode = load_cfg(), (sys.argv[1:] or ["check"])[0]
+    {"check": check, "preview": lambda x: run(x, True), "run": run, "approve": approve}[mode](c)
