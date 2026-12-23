@@ -23,5 +23,6 @@
   "auto_categories": ["weather", "sports", "business", "education", "science", "good_news"],
   "always_skip": ["exit poll", "एग्जिट पोल", "एग्ज़िट पोल", "opinion poll", "ओपिनियन पोल", "सट्टा", "satta", "betting", "राशिफल", "horoscope", "प्रायोजित", "sponsored", "live updates", "लाइव अपडेट"],
   "silence_windows": [],
-  "hashtags": ["#KhabarDonoTaraf", "#HindiNews"]
+  "brand_tag": "#KhabarDonoTaraf",
+  "category_tags": {"politics": "#IndianPolitics", "election": "#Election2027", "crime": "#HindiNews", "weather": "#WeatherUpdate", "sports": "#SportsNews", "business": "#BusinessNews", "education": "#EducationNews", "science": "#ScienceNews", "good_news": "#GoodNews", "world": "#WorldNews", "other": "#HindiNews"}
 }

@@ -202,9 +202,19 @@ def captions(cfg, s):
     if s.get("other_side"):
         body += f"\n\nदूसरा पक्ष: {s['other_side']}"
     note = "AI की मदद से लिखा गया सारांश"
-    tags = " ".join(dict.fromkeys(cfg["hashtags"] + s["tags"]))
-    text = f"{body}\n\nस्रोत: {s['source']}\n{note}\n\n{tags}"
-    return text, text[:2200]
+    ask = f"\n\n💬 {s['question']}" if s.get("question") else ""
+    brand, seen, own = cfg["brand_tag"], set(), []
+    for t in s["tags"]:
+        if t.lower() not in seen and t.lower() != brand.lower():
+            seen.add(t.lower())
+            own.append(t)
+    extra = cfg["category_tags"].get(s["category"], cfg["category_tags"]["other"])
+    insta = own + ([extra] if extra.lower() not in seen else [])
+
+    def text(tags):
+        return f"{body}{ask}\n\nस्रोत: {s['source']}\n{note}\n\n{' '.join(tags)}"
+    # Facebook: 3 hashtags. Instagram: never more than 5, which is its limit.
+    return text(own[:2] + [brand]), text(insta[:4] + [brand])[:2200]
 
 
 # ------------------------------------------------------------ approval on the phone (GitHub issues)
