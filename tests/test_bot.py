@@ -92,7 +92,7 @@ def test_hashtags():
     d = SAFE | {"tags": ["Lucknow", "Viral", "Rain Alert"], "question": "आपके इलाके में मौसम कैसा है?"}
     with mock.patch.object(writer, "ask", side_effect=[d, {"ok": True}]): s, _ = writer.write_story(cfg, it)
     fb, ig = bot.captions(cfg, s)
-    assert fb.endswith("#Lucknow #RainAlert #KhabarDonoTaraf") and "💬 आपके" in fb
+    assert fb.endswith("#Lucknow #RainAlert #WeatherUpdate #KhabarDonoTaraf") and "💬 आपके" in fb
     assert ig.endswith("#Lucknow #RainAlert #WeatherUpdate #KhabarDonoTaraf") and ig.count("#") <= 5
     with mock.patch.object(writer, "ask", side_effect=[POL | {"question": "आपकी राय क्या है इस पर?"}, {"ok": True}]):
         assert writer.write_story(cfg, it)[0]["question"] == ""
@@ -124,3 +124,10 @@ def test_reel_rules():
     pol = copy.deepcopy(ex); pol["category"] = "politics"; assert reel.check_script(pol)
 def test_serious_posters_stay_serious():
     p = poster.choose({"category": "crime", "icons": ["party-popper", "warning"]}); assert "party-popper" not in p and p[0] == "warning"
+def test_long_description():
+    s = SAFE | {"category": "scheme", "source": "X", "link": "http://x", "tags": [], "points": ["आवेदन ऑनलाइन होगा और फीस नहीं लगेगी।"]}
+    fb, ig = bot.captions(cfg, s)
+    assert "मुख्य बातें" in fb and "फॉलो करें" in fb and len(ig) <= 2200
+    assert "फॉलो करें" not in bot.captions(cfg, s | {"category": "crime"})[0]
+    page = '<script type="application/ld+json">{"@graph":[{"@type":"NewsArticle","articleBody":"<p>पूरा लेख</p>"}]}</script>'
+    with mock.patch.object(bot.requests, "get", lambda *a, **k: mock.Mock(text=page, raise_for_status=lambda: None)): assert bot.article_text("http://x") == "पूरा लेख"

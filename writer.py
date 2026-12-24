@@ -122,6 +122,7 @@ Return ONLY JSON: {"headline": "max 12 words", "summary": "2-3 sentences, max 50
 "other_side": "the reply or view of the other side, max 25 words, ONLY if the source gives it, else empty string",
 "category": "one of %s", "sensitive": true or false (false for routine facts about a scheme, recruitment, exam, tax, bank rule or gadget; true for praise or criticism of a government, politics, elections, religion, caste, crime, deaths, accusations, conflict or anything that could hurt someone if wrong),
 "tags": ["exactly 3 hashtags in English letters, CamelCase, that people would search for: 1st the place (such as Lucknow or UttarPradesh), 2nd the main topic, 3rd a second topic. Never general ones like Viral, Trending or News, never a slogan or campaign tag of any party"],
+"points": ["3 to 5 key points for the post text, each one short Hindi sentence of at most 18 words with a NEW useful detail from the source (who, how much, when, how, conditions). Fewer if the source has less; empty list if it has nothing more. Never repeat the summary"],
 "icons": ["3 picture names, most important first, that fit THIS story, only from the PICTURES list"],
 "question": "one short friendly question to readers about their own experience of this topic, max 12 words, with no facts, no opinion and no request to like, share or tag; empty string if sensitive is true"}
 PICTURES: %s""" % (", ".join(CATEGORIES), ", ".join(ICONS))
@@ -141,12 +142,14 @@ def write_story(cfg, item):
 
 def _write(cfg, item, note):
     """Returns (story, reason). story is None when a check fails."""
-    src = f"{item['title']}\n{item['summary']}"
-    d = ask(cfg, WRITE, f"SOURCE ({item['source']}):\n{src[:3000]}{note}")
+    src = f"{item['title']}\n{item['summary']}\n{item.get('body', '')}"
+    d = ask(cfg, WRITE, f"SOURCE ({item['source']}):\n{src[:4500]}{note}")
     if not isinstance(d, dict):
         return None, "bad format"
     s = {k: re.sub(r"\s+", " ", str(d.get(k) or "")).strip() for k in ("headline", "summary", "other_side", "category")}
-    out = f"{s['headline']} {s['summary']} {s['other_side']}"
+    pts = d.get("points") if isinstance(d.get("points"), list) else []
+    s["points"] = [p for p in (re.sub(r"\s+", " ", str(x)).strip(" -•*") for x in pts[:5]) if 12 < len(p) < 170]
+    out = " ".join([s["headline"], s["summary"], s["other_side"]] + s["points"])
     if len(s["headline"]) < 12 or len(s["summary"]) < 40:
         return None, "too short"
     if len(re.findall(r"[\u0900-\u097F]", s["summary"])) < len(s["summary"]) * 0.5:
@@ -158,7 +161,7 @@ def _write(cfg, item, note):
         return None, "too close to source wording"
     if CLICKBAIT.search(out):
         return None, "clickbait"
-    v = ask(cfg, CHECK, f"SOURCE:\n{src[:3000]}\n\nSUMMARY:\n{out}")
+    v = ask(cfg, CHECK, f"SOURCE:\n{src[:4500]}\n\nSUMMARY:\n{out}")
     if not isinstance(v, dict) or v.get("ok") is not True:
         return None, f"fact check: {v.get('problem') if isinstance(v, dict) else v}"
     if s["category"] not in CATEGORIES:

@@ -23,7 +23,7 @@
   "max_age_hours": 8,
   "min_source_chars": 90,
   "auto_posts_per_run": 1,
-  "auto_posts_per_day": 10,
+  "auto_posts_per_day": 6,
   "drafts_per_run": 1,
   "drafts_per_day": 3,
   "min_gap_minutes": 40,
@@ -32,6 +32,9 @@
   "auto_categories": ["money", "scheme", "jobs", "tech", "weather", "sports", "business", "education", "science", "good_news"],
   "always_skip": ["exit poll", "एग्जिट पोल", "एग्ज़िट पोल", "opinion poll", "ओपिनियन पोल", "सट्टा", "satta", "betting", "राशिफल", "मल्टीबैगर", "टारगेट प्राइस", "शेयर खरीद", "स्टॉक टिप", "multibagger", "target price", "क्रिप्टो", "बिटकॉइन", "horoscope", "प्रायोजित", "sponsored", "live updates", "लाइव अपडेट"],
   "silence_windows": [],
+  "follow_line": "👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।",
+  "reels_per_day": 3,
+  "reel_gap_minutes": 150,
   "brand_tag": "#KhabarDonoTaraf",
   "category_tags": {"money": "#PaisaKiBaat", "scheme": "#SarkariYojana", "jobs": "#SarkariNaukri", "tech": "#TechTips", "politics": "#IndianPolitics", "election": "#Election2027", "crime": "#HindiNews", "weather": "#WeatherUpdate", "sports": "#SportsNews", "business": "#BusinessNews", "education": "#EducationNews", "science": "#ScienceNews", "good_news": "#GoodNews", "world": "#WorldNews", "other": "#HindiNews"}
 }
