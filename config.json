@@ -3,15 +3,91 @@
   "tagline": "अच्छी भी, बुरी भी, पर सच्ची",
   "instagram_username": "khabardonotaraf",
   "graph_version": "v25.0",
-  "gemini_models": ["gemini-flash-lite-latest", "gemini-flash-latest"],
+  "gemini_models": [
+    "gemini-flash-lite-latest",
+    "gemini-flash-latest"
+  ],
   "feeds": [
-    {"name": "Live Hindustan", "url": "https://api.livehindustan.com/feeds/rss/uttar-pradesh/rssfeed.xml"},
-    {"name": "NDTV", "url": "https://feeds.feedburner.com/ndtvkhabar-latest"},
-    {"name": "BBC Hindi", "url": "https://feeds.bbci.co.uk/hindi/rss.xml"},
-    {"name": "TV9 Hindi", "url": "https://www.tv9hindi.com/feed"},
-    {"name": "TV9 Hindi", "url": "https://www.tv9hindi.com/state/uttar-pradesh/feed"},
-    {"name": "Amar Ujala", "url": "https://www.amarujala.com/rss/business.xml"},
-    {"name": "Amar Ujala", "url": "https://www.amarujala.com/rss/sports.xml"}
+    {
+      "name": "www.tv9hindi.com",
+      "url": "https://www.tv9hindi.com/business/feed"
+    },
+    {
+      "name": "www.tv9hindi.com",
+      "url": "https://www.tv9hindi.com/utility-news/feed"
+    },
+    {
+      "name": "www.tv9hindi.com",
+      "url": "https://www.tv9hindi.com/career/feed"
+    },
+    {
+      "name": "www.tv9hindi.com",
+      "url": "https://www.tv9hindi.com/education/feed"
+    },
+    {
+      "name": "www.tv9hindi.com",
+      "url": "https://www.tv9hindi.com/technology/feed"
+    },
+    {
+      "name": "api.livehindustan.com",
+      "url": "https://api.livehindustan.com/feeds/rss/business/rssfeed.xml"
+    },
+    {
+      "name": "api.livehindustan.com",
+      "url": "https://api.livehindustan.com/feeds/rss/career/rssfeed.xml"
+    },
+    {
+      "name": "api.livehindustan.com",
+      "url": "https://api.livehindustan.com/feeds/rss/gadgets/rssfeed.xml"
+    },
+    {
+      "name": "www.amarujala.com",
+      "url": "https://www.amarujala.com/rss/jobs.xml"
+    },
+    {
+      "name": "www.amarujala.com",
+      "url": "https://www.amarujala.com/rss/education.xml"
+    },
+    {
+      "name": "www.amarujala.com",
+      "url": "https://www.amarujala.com/rss/utility.xml"
+    },
+    {
+      "name": "www.zeebiz.com",
+      "url": "https://www.zeebiz.com/hindi/latest.xml/feed"
+    },
+    {
+      "name": "www.abplive.com",
+      "url": "https://www.abplive.com/business/feed"
+    },
+    {
+      "name": "www.abplive.com",
+      "url": "https://www.abplive.com/education/feed"
+    },
+    {
+      "name": "www.abplive.com",
+      "url": "https://www.abplive.com/utility-news/feed"
+    },
+    {
+      "name": "feeds.feedburner.com",
+      "url": "https://feeds.feedburner.com/ndtvkhabar-business"
+    },
+    {
+      "name": "feeds.feedburner.com",
+      "url": "https://feeds.feedburner.com/ndtvkhabar-career"
+    },
+    {
+      "name": "hindi.news18.com",
+      "url": "https://hindi.news18.com/rss/khabar/business/business.xml"
+    },
+    {
+      "name": "hindi.economictimes.com",
+      "url": "https://hindi.economictimes.com/rssfeedsdefault.cms"
+    },
+    {
+      "name": "pib.gov.in",
+      "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=2&Regid=3"
+    }
   ],
   "max_age_hours": 8,
   "min_source_chars": 90,
@@ -20,9 +96,43 @@
   "drafts_per_run": 1,
   "drafts_per_day": 8,
   "draft_valid_hours": 18,
-  "auto_categories": ["weather", "sports", "business", "education", "science", "good_news"],
-  "always_skip": ["exit poll", "एग्जिट पोल", "एग्ज़िट पोल", "opinion poll", "ओपिनियन पोल", "सट्टा", "satta", "betting", "राशिफल", "horoscope", "प्रायोजित", "sponsored", "live updates", "लाइव अपडेट"],
+  "auto_categories": [
+    "weather",
+    "sports",
+    "business",
+    "education",
+    "science",
+    "good_news"
+  ],
+  "always_skip": [
+    "exit poll",
+    "एग्जिट पोल",
+    "एग्ज़िट पोल",
+    "opinion poll",
+    "ओपिनियन पोल",
+    "सट्टा",
+    "satta",
+    "betting",
+    "राशिफल",
+    "horoscope",
+    "प्रायोजित",
+    "sponsored",
+    "live updates",
+    "लाइव अपडेट"
+  ],
   "silence_windows": [],
   "brand_tag": "#KhabarDonoTaraf",
-  "category_tags": {"politics": "#IndianPolitics", "election": "#Election2027", "crime": "#HindiNews", "weather": "#WeatherUpdate", "sports": "#SportsNews", "business": "#BusinessNews", "education": "#EducationNews", "science": "#ScienceNews", "good_news": "#GoodNews", "world": "#WorldNews", "other": "#HindiNews"}
+  "category_tags": {
+    "politics": "#IndianPolitics",
+    "election": "#Election2027",
+    "crime": "#HindiNews",
+    "weather": "#WeatherUpdate",
+    "sports": "#SportsNews",
+    "business": "#BusinessNews",
+    "education": "#EducationNews",
+    "science": "#ScienceNews",
+    "good_news": "#GoodNews",
+    "world": "#WorldNews",
+    "other": "#HindiNews"
+  }
 }
