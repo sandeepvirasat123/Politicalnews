@@ -4,7 +4,7 @@ from email.utils import format_datetime
 from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import bot, writer, poster
-cfg = bot.load_cfg()
+cfg = bot.load_cfg() | {"min_gap_minutes": 0, "mix": {"politics": 98, "useful": 1, "good_up": 1}}
 SAFE = {"headline": "लखनऊ में बारिश से मौसम हुआ सुहाना", "summary": "राजधानी में सुबह से हल्की बारिश हुई और तापमान गिरकर 18 डिग्री पर आ गया। मौसम विभाग ने कल भी बादल रहने का अनुमान दिया है।", "other_side": "", "category": "weather", "sensitive": False, "tags": ["Lucknow Rain"]}
 POL = {"headline": "सड़क योजना पर दो दलों में बहस तेज", "summary": "एक दल ने दावा किया कि नई सड़क योजना से गांवों को लाभ मिलेगा। दूसरे दल ने इसके बजट पर सवाल उठाए हैं।", "other_side": "दूसरे दल का कहना है कि पुराने काम अभी अधूरे हैं।", "category": "politics", "sensitive": True, "tags": ["UPNews"]}
 def item(title, desc, link, hours=1):
@@ -96,3 +96,20 @@ def test_hashtags():
     assert ig.endswith("#Lucknow #RainAlert #WeatherUpdate #KhabarDonoTaraf") and ig.count("#") <= 5
     with mock.patch.object(writer, "ask", side_effect=[POL | {"question": "आपकी राय क्या है इस पर?"}, {"ok": True}]):
         assert writer.write_story(cfg, it)[0]["question"] == ""
+def test_useful_mix():
+    assert writer.guess_group("यूपी पुलिस भर्ती के लिए आवेदन शुरू") == "useful"
+    assert writer.guess_group("भाजपा की योजना पर सपा का हमला") == "politics"
+    it = {"title": "यूपी पुलिस भर्ती", "summary": LONG, "source": "X", "link": "http://x/1"}
+    job = SAFE | {"headline": "यूपी पुलिस भर्ती के लिए आवेदन शुरू हुए", "summary": "उत्तर प्रदेश पुलिस में भर्ती के लिए सरकार ने आवेदन शुरू कर दिए हैं। उम्मीदवार ऑनलाइन फॉर्म भर सकते हैं।", "category": "jobs"}
+    with mock.patch.object(writer, "ask", side_effect=[job, {"ok": True}]): s, _ = writer.write_story(cfg, it)
+    assert not s["needs_ok"] and "आधिकारिक" in bot.captions(cfg, s)[0]
+    bad = job | {"summary": "मुख्यमंत्री योगी ने भाजपा की बैठक में पुलिस भर्ती की घोषणा की और विपक्ष पर निशाना साधा।"}
+    with mock.patch.object(writer, "ask", side_effect=[bad, {"ok": True}]): assert writer.write_story(cfg, it)[0]["needs_ok"]
+def test_gap_between_timers():
+    st = os.path.join(tempfile.mkdtemp(), "s.json"); one = cfg | {"feeds": cfg["feeds"][:1], "min_gap_minutes": 40}
+    net = FakeNet(); go(net, lambda: bot.run(one), state=st); n = net.n("/photos"); net.calls.clear()
+    go(net, lambda: bot.run(one), state=st); assert n and not net.calls
+def test_useful_comes_first():
+    st = os.path.join(tempfile.mkdtemp(), "s.json"); one = cfg | {"feeds": cfg["feeds"][:1], "mix": bot.load_cfg()["mix"]}
+    net = FakeNet(); go(net, lambda: bot.run(one), state=st)
+    assert net.n("media_publish") == 1 and net.issue is None   # everyday story posted, no politics draft yet
