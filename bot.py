@@ -388,6 +388,8 @@ def run(cfg, preview=False):
         state["link_retry"] = keep
     room = {"auto": min(cfg["auto_posts_per_run"], cfg["auto_posts_per_day"] - day["auto"]),
             "drafts": min(cfg["drafts_per_run"], cfg["drafts_per_day"] - day["drafts"])}
+    if preview:
+        room = {"auto": 1, "drafts": 1}  # a preview posts nothing, so the day's limit does not matter
     tries, failed = 0, False
     # the group that is furthest behind its share today comes first
     order = sorted(cfg["mix"], key=lambda k: (mix.get(k, 0) + 0.5) / cfg["mix"][k])
