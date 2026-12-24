@@ -444,8 +444,8 @@ def run(cfg, preview=False):
 def manual(cfg):
     """Posts one checked item from manual/<name>.json. Each part (poster, reel) goes out only once, ever."""
     name, part = env("MANUAL_NAME"), env("MANUAL_PART")
-    if not re.fullmatch(r"[a-z0-9_-]+", name) or part not in ("poster", "reel"):
-        raise SystemExit("Give a name such as rbi, and poster or reel")
+    if not re.fullmatch(r"[a-z0-9_-]+", name) or part != "poster":
+        raise SystemExit("Give a name such as rbi, and part poster")
     with open(os.path.join(HERE, "manual", name + ".json"), encoding="utf-8") as f:
         item = json.load(f)
     state = load_state()
@@ -478,18 +478,54 @@ def manual(cfg):
         if "facebook" in done:
             step("comment", lambda: g.comment(done["facebook"], s))
             step("instagram", lambda: g.instagram(g.photo_url(done["facebook"]), ig_cap))
-    else:
-        r = item["reel"]
-        path = os.path.join(HERE, r["file"])
-        step("facebook", lambda: g.fb_reel(path, r["caption"]))
-        if "facebook" in done:
-            step("comment", lambda: g.comment(done["facebook"], r))
-        step("instagram", lambda: g.ig_reel(path, r["caption"]))
     if done and item.get("feed_title") and item["feed_title"] not in state["titles"]:
         state["titles"].append(item["feed_title"])  # the hourly job must not post the same story again
     if "facebook" in done:
         state["last_story"] = now().isoformat()
     save_state(state)
+    if failed:
+        sys.exit(1)
+
+
+def reel_job(cfg):
+    """Makes reels/<name>.json into a video. REEL_MODE=post also posts it: once per name, one reel a day."""
+    import reel
+    name, post = env("REEL_NAME"), env("REEL_MODE") == "post"
+    if not re.fullmatch(r"[a-z0-9_-]+", name):
+        raise SystemExit("Give the script's name, such as 2026-12-25")
+    with open(os.path.join(HERE, "reels", name + ".json"), encoding="utf-8") as f:
+        r = json.load(f)
+    bad = reel.check_script(r)
+    if bad:
+        raise SystemExit("REFUSED, nothing posted:\n- " + "\n- ".join(bad))
+    book = os.path.join(HERE, "reels", "done.json")
+    done = json.load(open(book, encoding="utf-8")) if os.path.exists(book) else {}
+    today = now().strftime("%Y-%m-%d")
+    mine = done.get(name, {})
+    if post and mine.get("facebook") and mine.get("instagram"):
+        return print("Already posted: nothing to do")
+    if post and any(k != name and v.get("day") == today for k, v in done.items()):
+        raise SystemExit("One reel was already posted today. Nothing posted.")
+    print(f"Video: {reel.make(r, 'reel_out.mp4'):.0f} seconds")
+    if not post:
+        return None
+    g = Graph(cfg)
+    g.verify()
+    done[name] = mine = mine | {"day": mine.get("day", today)}
+    failed = []
+    for key, fn in (("facebook", lambda: g.fb_reel("reel_out.mp4", r["caption"])),
+                    ("comment", lambda: g.comment(mine["facebook"], r)),
+                    ("instagram", lambda: g.ig_reel("reel_out.mp4", r["caption"]))):
+        if mine.get(key):
+            continue
+        try:
+            mine[key] = fn() or "yes"
+            print(f"  {key}: done")
+        except Exception as e:  # noqa: BLE001
+            print(f"  {key}: FAILED {e}")
+            failed.append(key)
+        with open(book, "w", encoding="utf-8") as f:
+            json.dump(done, f, indent=1)
     if failed:
         sys.exit(1)
 
@@ -514,4 +550,4 @@ def check(cfg):
 
 if __name__ == "__main__":
     c, mode = load_cfg(), (sys.argv[1:] or ["check"])[0]
-    {"check": check, "preview": lambda x: run(x, True), "run": run, "approve": approve, "manual": manual}[mode](c)
+    {"check": check, "preview": lambda x: run(x, True), "run": run, "approve": approve, "manual": manual, "reel": reel_job}[mode](c)

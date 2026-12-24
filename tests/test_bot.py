@@ -113,3 +113,14 @@ def test_useful_comes_first():
     st = os.path.join(tempfile.mkdtemp(), "s.json"); one = cfg | {"feeds": cfg["feeds"][:1], "mix": bot.load_cfg()["mix"]}
     net = FakeNet(); go(net, lambda: bot.run(one), state=st)
     assert net.n("media_publish") == 1 and net.issue is None   # everyday story posted, no politics draft yet
+def test_reel_rules():
+    import copy, reel
+    ex = json.load(open(os.path.join(os.path.dirname(bot.__file__), "reels", "example.json"), encoding="utf-8"))
+    assert reel.check_script(ex) == []
+    one = copy.deepcopy(ex); one["facts"][0]["urls"] = ["https://www.a.com/1", "https://hindi.a.com/2"]
+    assert any("2 different" in x for x in reel.check_script(one))
+    num = copy.deepcopy(ex); num["scenes"][2]["lines"][0][0] = "नुकसान का 90%"
+    assert any("90" in x for x in reel.check_script(num))
+    pol = copy.deepcopy(ex); pol["category"] = "politics"; assert reel.check_script(pol)
+def test_serious_posters_stay_serious():
+    p = poster.choose({"category": "crime", "icons": ["party-popper", "warning"]}); assert "party-popper" not in p and p[0] == "warning"

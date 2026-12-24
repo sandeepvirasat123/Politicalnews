@@ -13,7 +13,7 @@ on:
         description: "manual only: file name in the manual folder"
         default: ""
       part:
-        description: "manual only: poster or reel"
+        description: "manual only: poster"
         default: ""
 permissions:
   contents: write
