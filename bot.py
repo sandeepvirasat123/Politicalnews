@@ -80,6 +80,32 @@ def key(it):
     return hashlib.sha1(it["link"].split("?")[0].encode()).hexdigest()[:16]
 
 
+def article_text(link):
+    """The article's own text, so the summary can give real details. Empty if the site does not offer it."""
+    try:
+        r = requests.get(link, headers=UA, timeout=25)
+        r.raise_for_status()
+        best = ""
+        for block in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', r.text[:3_000_000], re.S | re.I):
+            try:
+                todo = [json.loads(block, strict=False)]
+            except ValueError:
+                continue
+            while todo:
+                x = todo.pop()
+                if isinstance(x, list):
+                    todo += x
+                elif isinstance(x, dict):
+                    t = x.get("articleBody")
+                    if isinstance(t, str) and len(t) > len(best):
+                        best = t
+                    todo += [v for v in x.values() if isinstance(v, (dict, list))]
+        return clean(best)[:4000]
+    except Exception as e:  # noqa: BLE001 - the feed text alone still works
+        print("  (article text not available:", str(e)[:80] + ")")
+        return ""
+
+
 def same_story(a, b):
     a, b = set(writer.words(a)), set(writer.words(b))
     return len(a & b) >= 0.55 * max(1, min(len(a), len(b)))
@@ -245,10 +271,12 @@ def captions(cfg, s):
     extra = cfg["category_tags"].get(s["category"], cfg["category_tags"]["other"])
     insta = own + ([extra] if extra.lower() not in seen else [])
 
-    def text(tags):
-        return f"{body}{ask}\n\nस्रोत: {s['source']}\n{note}\n\n{' '.join(tags)}"
-    # Facebook: 3 hashtags. Instagram: never more than 5, which is its limit.
-    return text(own[:2] + [brand]), text(insta[:4] + [brand])[:2200]
+    points = "\n\n📌 मुख्य बातें\n" + "\n".join("▪️ " + p for p in s["points"]) if s.get("points") else ""
+    follow = "\n\n" + cfg["follow_line"] if s["category"] in writer.USEFUL or s["category"] == "good_news" else ""
+    # 5 is Instagram's limit; the same 5 searchable tags go on Facebook
+    tags = " ".join(insta[:4] + [brand])
+    text = f"{body}{points}{ask}{follow}\n\nस्रोत: {s['source']}\n{note}\n\n{tags}"
+    return text, text if len(text) <= 2200 else text.replace(points, "")[:2200]
 
 
 # ------------------------------------------------------------ approval on the phone (GitHub issues)
@@ -360,6 +388,8 @@ def run(cfg, preview=False):
         state["link_retry"] = keep
     room = {"auto": min(cfg["auto_posts_per_run"], cfg["auto_posts_per_day"] - day["auto"]),
             "drafts": min(cfg["drafts_per_run"], cfg["drafts_per_day"] - day["drafts"])}
+    if preview:
+        room = {"auto": 1, "drafts": 1}  # a preview posts nothing, so the day's limit does not matter
     tries, failed = 0, False
     # the group that is furthest behind its share today comes first
     order = sorted(cfg["mix"], key=lambda k: (mix.get(k, 0) + 0.5) / cfg["mix"][k])
@@ -376,6 +406,8 @@ def run(cfg, preview=False):
             continue
         tries += 1
         print(f"- {it['title'][:90]}")
+        it["body"] = article_text(it["link"])
+        print(f"  article text: {len(it['body'])} letters")
         try:
             s, why = writer.write_story(cfg, it)
         except Exception as e:  # noqa: BLE001 - AI down or limit reached: stop, try again next hour
@@ -488,7 +520,7 @@ def manual(cfg):
 
 
 def reel_job(cfg):
-    """Makes reels/<name>.json into a video. REEL_MODE=post also posts it: once per name, one reel a day."""
+    """Makes reels/<name>.json into a video. REEL_MODE=post also posts it: once per name, a few reels a day."""
     import reel
     name, post = env("REEL_NAME"), env("REEL_MODE") == "post"
     if not re.fullmatch(r"[a-z0-9_-]+", name):
@@ -504,14 +536,17 @@ def reel_job(cfg):
     mine = done.get(name, {})
     if post and mine.get("facebook") and mine.get("instagram"):
         return print("Already posted: nothing to do")
-    if post and any(k != name and v.get("day") == today for k, v in done.items()):
-        raise SystemExit("One reel was already posted today. Nothing posted.")
+    others = [v for k, v in done.items() if k != name]
+    if post and sum(v.get("day") == today for v in others) >= cfg["reels_per_day"]:
+        raise SystemExit("Today's reels are already posted. Nothing posted.")
+    if post and any(now() - datetime.fromisoformat(v["at"]) < timedelta(minutes=cfg["reel_gap_minutes"]) for v in others if v.get("at")):
+        raise SystemExit("Another reel went out a short time ago. Nothing posted.")
     print(f"Video: {reel.make(r, 'reel_out.mp4'):.0f} seconds")
     if not post:
         return None
     g = Graph(cfg)
     g.verify()
-    done[name] = mine = mine | {"day": mine.get("day", today)}
+    done[name] = mine = mine | {"day": mine.get("day", today), "at": mine.get("at", now().isoformat())}
     failed = []
     for key, fn in (("facebook", lambda: g.fb_reel("reel_out.mp4", r["caption"])),
                     ("comment", lambda: g.comment(mine["facebook"], r)),
