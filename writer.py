@@ -6,7 +6,7 @@ import time
 
 import requests
 
-CATEGORIES = ["politics", "election", "crime", "religion", "accident", "weather", "sports", "business",
+CATEGORIES = ["money", "scheme", "jobs", "tech", "politics", "election", "crime", "religion", "accident", "weather", "sports", "business",
               "education", "science", "good_news", "world", "other"]
 # Any of these words sends the story to the owner for approval, whatever the AI says.
 SENSITIVE = """चुनाव मतदान वोट विधायक सांसद मंत्री भाजपा बीजेपी कांग्रेस सपा बसपा समाजवादी बहुजन पार्टी अखिलेश योगी मोदी राहुल मायावती
@@ -16,6 +16,23 @@ SENSITIVE = """चुनाव मतदान वोट विधायक स�
 election minister bjp congress police court murder rape arrest hindu muslim terror attack killed dead suicide""".split()
 POLITICAL = """चुनाव मतदान वोट विधायक सांसद मंत्री भाजपा बीजेपी कांग्रेस सपा बसपा समाजवादी बहुजन पार्टी अखिलेश योगी मोदी राहुल मायावती
 विधानसभा लोकसभा विपक्ष नेता election bjp congress""".split()
+# Money, schemes and jobs: the page's main subject. Here these words are routine ("police recruitment", "government scheme").
+USEFUL = ("money", "scheme", "jobs", "tech", "business", "education")
+ROUTINE = ("सरकार", "पुलिस", "सेना", "कोर्ट", "अदालत")
+USEFUL_WORDS = """योजना पेंशन किस्त भर्ती वैकेंसी वैकेंसियां नौकरी रिजल्ट एडमिट परीक्षा आवेदन बैंक लोन ब्याज टैक्स आयकर जीएसटी ईपीएफओ पीएफ राशन आधार
+यूपीआई सोना चांदी पेट्रोल एलपीजी आरबीआई वेतन सब्सिडी बीमा छात्रवृत्ति सैलरी महंगाई व्हाट्सएप स्मार्टफोन मोबाइल साइबर
+epfo gst upi rbi upsc ssc pension loan whatsapp""".split()
+
+
+def group_of(category, political):
+    return "politics" if political else "useful" if category in USEFUL else "good_up"
+
+
+def guess_group(text):
+    """A free first guess, before any AI call, so the right stories are tried first."""
+    return "politics" if has(text, POLITICAL) else "useful" if has(text, USEFUL_WORDS) else "good_up"
+
+
 CLICKBAIT = re.compile(r"चौंक|हैरान|होश उड़|आप भी जान|सनसनी|गजब|shocking", re.I)
 # general tags, slogans and distressing words are never used as hashtags
 BAD_TAG = re.compile(r"viral|trending|^(news|breakingnews|latestnews|india|hindi|explore|fyp|reels?)$|follow|like|jai|zindabad|murdabad"
@@ -96,10 +113,11 @@ Rewrite it in your own words in simple Hindi (Devanagari). Rules:
 - A claim or allegation must stay a claim: say who said it, and use words like "आरोप", "दावा". An accused person is not guilty:
   in crime stories write "आरोप" in the headline too, never state the crime as proven.
 - Make clear who did what. Do not start a sentence with "वह" when it could mean two people. If the source is unclear about who, leave that detail out.
-- Never name a victim of sexual violence or a child. No clickbait, no emojis. Do not copy more than 5 words in a row.
+- Never name a victim of sexual violence or a child. No clickbait, no emojis.
+- For money, schemes and jobs: say who can benefit, the amount and the last date, but ONLY if the source gives them. Never advise buying, selling or investing. Do not copy more than 5 words in a row.
 Return ONLY JSON: {"headline": "max 12 words", "summary": "2-3 sentences, max 50 words",
 "other_side": "the reply or view of the other side, max 25 words, ONLY if the source gives it, else empty string",
-"category": "one of %s", "sensitive": true or false (true for politics, elections, government, religion, caste, crime, deaths, accusations, conflict or anything that could hurt someone if wrong),
+"category": "one of %s", "sensitive": true or false (false for routine facts about a scheme, recruitment, exam, tax, bank rule or gadget; true for praise or criticism of a government, politics, elections, religion, caste, crime, deaths, accusations, conflict or anything that could hurt someone if wrong),
 "tags": ["exactly 3 hashtags in English letters, CamelCase, that people would search for: 1st the place (such as Lucknow or UttarPradesh), 2nd the main topic, 3rd a second topic. Never general ones like Viral, Trending or News, never a slogan or campaign tag of any party"],
 "question": "one short friendly question to readers about their own experience of this topic, max 12 words, with no facts, no opinion and no request to like, share or tag; empty string if sensitive is true"}""" % ", ".join(CATEGORIES)
 
@@ -143,7 +161,7 @@ def _write(cfg, item, note):
     allt = src + " " + out
     s["political"] = s["category"] in ("politics", "election") or has(allt, POLITICAL)
     s["needs_ok"] = (d.get("sensitive") is not False or s["category"] not in cfg["auto_categories"]
-                     or has(allt, SENSITIVE))
+                     or has(allt, [w for w in SENSITIVE if not (s["category"] in USEFUL and w in ROUTINE)]))
     q = re.sub(r"\s+", " ", str(d.get("question") or "")).strip()
     fine = q.endswith("?") and 10 < len(q) < 90 and not numbers(q) and not CLICKBAIT.search(q)
     s["question"] = q if fine and not s["needs_ok"] else ""  # never under politics, crime or deaths

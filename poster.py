@@ -7,6 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, M = 1080, 1350, 72
 INK, PAPER, MUTED = "#14213D", "#FBF8F1", "#5B6478"
 CATS = {
+    "money": ("पैसा", "#0B7A5B"), "scheme": ("सरकारी योजना", "#1E7F3C"), "jobs": ("नौकरी", "#2F5FC4"), "tech": ("मोबाइल और टेक", "#0E7C86"),
     "politics": ("राजनीति", "#6A3FB5"), "election": ("चुनाव", "#6A3FB5"), "crime": ("अपराध", "#A3262A"),
     "religion": ("समाज", "#2F6F8F"), "accident": ("हादसा", "#A3262A"), "weather": ("मौसम", "#1272B6"),
     "sports": ("खेल", "#B4470F"), "business": ("कारोबार", "#0B7A5B"), "education": ("शिक्षा", "#2F5FC4"),

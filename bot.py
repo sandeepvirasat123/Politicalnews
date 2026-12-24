@@ -202,6 +202,8 @@ def captions(cfg, s):
     if s.get("other_side"):
         body += f"\n\nदूसरा पक्ष: {s['other_side']}"
     note = "AI की मदद से लिखा गया सारांश"
+    if s["category"] in ("scheme", "jobs"):
+        note = "⚠️ आवेदन करने या पैसे देने से पहले आधिकारिक वेबसाइट पर जांच लें।\n" + note
     ask = f"\n\n💬 {s['question']}" if s.get("question") else ""
     brand, seen, own = cfg["brand_tag"], set(), []
     for t in s["tags"]:
@@ -294,6 +296,10 @@ def approve(cfg):
 def run(cfg, preview=False):
     state = load_state()
     day = state["days"].setdefault(now().strftime("%Y-%m-%d"), {"auto": 0, "drafts": 0})
+    last = state.get("last_story")
+    if not preview and last and now() - datetime.fromisoformat(last) < timedelta(minutes=cfg["min_gap_minutes"]):
+        return print(f"Last story was at {last[11:16]}, less than {cfg['min_gap_minutes']} minutes ago. Another timer already ran: nothing to do.")
+    mix = day.setdefault("mix", {})
     g = None
     if not preview:
         g = Graph(cfg)
@@ -323,11 +329,16 @@ def run(cfg, preview=False):
     room = {"auto": min(cfg["auto_posts_per_run"], cfg["auto_posts_per_day"] - day["auto"]),
             "drafts": min(cfg["drafts_per_run"], cfg["drafts_per_day"] - day["drafts"])}
     tries, failed = 0, False
-    for it in candidates(cfg, state):
-        if tries >= 6 or (room["auto"] <= 0 and room["drafts"] <= 0):
+    # the group that is furthest behind its share today comes first
+    order = sorted(cfg["mix"], key=lambda k: (mix.get(k, 0) + 0.5) / cfg["mix"][k])
+    print("Order now:", ", ".join(order))
+    todo = sorted(candidates(cfg, state), key=lambda x: order.index(writer.guess_group(f"{x['title']} {x['summary']}")))
+    for it in todo:
+        if tries >= 8 or room["auto"] <= 0:
             break
         # do not spend an AI call on a story there is no room for
-        if writer.has(f"{it['title']} {it['summary']}", writer.SENSITIVE) and room["drafts"] <= 0:
+        raw = f"{it['title']} {it['summary']}"
+        if room["drafts"] <= 0 and writer.has(raw, [w for w in writer.SENSITIVE if w not in writer.ROUTINE]):
             continue
         if any(same_story(it["title"], t) for t in state["titles"]):
             continue
@@ -366,6 +377,9 @@ def run(cfg, preview=False):
         state["seen"].append(key(it))
         state["titles"].append(it["title"])
         day[kind] += 1
+        g_name = writer.group_of(s["category"], s["political"])
+        mix[g_name] = mix.get(g_name, 0) + 1
+        state["last_story"] = now().isoformat()
         save_state(state)
         try:
             if kind == "drafts":
