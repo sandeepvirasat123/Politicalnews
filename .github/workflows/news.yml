@@ -7,7 +7,7 @@ on:
       mode:
         description: "check = test keys, preview = make posters without posting, run = really post"
         type: choice
-        options: [check, preview, run, manual]
+        options: [check, stats, preview, run, manual]
         default: check
       name:
         description: "manual only: file name in the manual folder"
@@ -21,7 +21,7 @@ permissions:
 concurrency: {group: news, cancel-in-progress: false}
 jobs:
   news:
-    if: vars.LIVE == '1' || inputs.mode == 'check' || inputs.mode == 'preview'  # LIVE = 0 stops posting from every timer
+    if: vars.LIVE == '1' || inputs.mode == 'check' || inputs.mode == 'preview' || inputs.mode == 'stats'  # LIVE = 0 stops posting from every timer
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

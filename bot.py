@@ -530,6 +530,47 @@ def reel_job(cfg):
         sys.exit(1)
 
 
+def stats(cfg):
+    """Read only: followers, and how each recent post did on Facebook and Instagram."""
+    g = Graph(cfg)
+    g.verify()
+
+    def tell(what, fn):
+        try:
+            print(what, fn())
+        except Exception as e:  # noqa: BLE001 - one missing number must not hide the others
+            print(what, "not available:", str(e)[:160])
+    tell("Facebook followers:", lambda: g.call("GET", g.page, "page", params={"fields": "followers_count,fan_count"}))
+    tell("Instagram:", lambda: g.call("GET", g.ig, "ig", params={"fields": "followers_count,media_count"}))
+    try:
+        posts = g.call("GET", f"{g.page}/posts", "posts", params={
+            "limit": 25, "fields": "id,created_time,message,shares,comments.summary(true).limit(0),reactions.summary(true).limit(0)"})["data"]
+    except RuntimeError as e:
+        print("posts not available:", str(e)[:200])
+        posts = []
+    for p in posts:
+        views = ""
+        for m in ("post_media_view", "post_total_media_view_unique", "post_impressions_unique"):
+            try:
+                v = g.call("GET", f"{p['id']}/insights", m, params={"metric": m})["data"]
+                views += f" {m}={v[0]['values'][0]['value'] if v else '-'}"
+            except (RuntimeError, KeyError, IndexError) as e:
+                views += f" {m}=?" if "metric" in str(e) else f" {m}: {str(e)[:60]}"
+        print(p["created_time"][5:16], (p.get("message") or "")[:48].replace("\n", " "), "| like", p["reactions"]["summary"]["total_count"],
+              "comment", p["comments"]["summary"]["total_count"], "share", (p.get("shares") or {}).get("count", 0), views)
+
+    def reels():
+        return "".join(f"\n  {v['created_time'][5:16]} {(v.get('description') or '')[:40]!r} views={v.get('views')}" for v in g.call(
+            "GET", f"{g.page}/video_reels", "reels", params={"fields": "id,created_time,description,views", "limit": 10})["data"])
+    tell("Reels:", reels)
+    for m in g.call("GET", f"{g.ig}/media", "ig media", params={"limit": 25, "fields": "id,timestamp,media_type,caption,like_count,comments_count"})["data"]:
+        try:
+            ins = {x["name"]: x["values"][0]["value"] for x in g.call("GET", f"{m['id']}/insights", "ig insights", params={"metric": "reach,views"})["data"]}
+        except RuntimeError as e:
+            ins = str(e)[:90]
+        print("IG", m["timestamp"][5:16], m["media_type"], (m.get("caption") or "")[:40].replace("\n", " "), "| like", m.get("like_count"), "comment", m.get("comments_count"), ins)
+
+
 def check(cfg):
     print("News feeds:")
     n = len(candidates(cfg, {"seen": [], "titles": []}))
@@ -550,4 +591,4 @@ def check(cfg):
 
 if __name__ == "__main__":
     c, mode = load_cfg(), (sys.argv[1:] or ["check"])[0]
-    {"check": check, "preview": lambda x: run(x, True), "run": run, "approve": approve, "manual": manual, "reel": reel_job}[mode](c)
+    {"check": check, "preview": lambda x: run(x, True), "run": run, "approve": approve, "manual": manual, "reel": reel_job, "stats": stats}[mode](c)
