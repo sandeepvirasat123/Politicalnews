@@ -183,14 +183,46 @@ class Graph:
         ims = self.call("GET", pid, "Facebook photo link", params={"fields": "images"})["images"]
         return max(ims, key=lambda x: x["width"])["source"]
 
+    def _send_file(self, url, path, what):
+        size = os.path.getsize(path)
+        with open(path, "rb") as f:
+            r = requests.post(url, data=f, timeout=600, headers={
+                "Authorization": f"OAuth {env('FB_PAGE_TOKEN')}", "offset": "0", "file_size": str(size)})
+        if not r.ok or not r.json().get("success"):
+            raise RuntimeError(f"{what} failed ({r.status_code}): {r.text[:300]}")
+
+    def fb_reel(self, path, caption):
+        p = f"{self.page}/video_reels"
+        s = self.call("POST", p, "Facebook reel start", data={"upload_phase": "start"})
+        self._send_file(s["upload_url"], path, "Facebook reel upload")
+        self.call("POST", p, "Facebook reel publish", data={"upload_phase": "finish", "video_id": s["video_id"],
+                                                             "video_state": "PUBLISHED", "description": caption})
+        for _ in range(60):  # wait until it is really public
+            st = self.call("GET", s["video_id"], "Facebook reel status", params={"fields": "status"})["status"]
+            if (st.get("publishing_phase") or {}).get("status") == "complete" or st.get("video_status") == "ready":
+                break
+            if st.get("video_status") == "error":
+                raise RuntimeError(f"Facebook could not process the reel: {st}")
+            time.sleep(6)
+        return s["video_id"]
+
+    def ig_reel(self, path, caption):
+        c = self.call("POST", f"{self.ig}/media", "Instagram reel start", data={
+            "media_type": "REELS", "upload_type": "resumable", "caption": caption[:2200], "share_to_feed": "true"})
+        self._send_file(c["uri"], path, "Instagram reel upload")
+        return self._ig_publish(c["id"], 60)
+
     def instagram(self, image_url, caption):
         cid = self.call("POST", f"{self.ig}/media", "Instagram upload", data={"image_url": image_url, "caption": caption})["id"]
-        for _ in range(20):
+        return self._ig_publish(cid, 20)
+
+    def _ig_publish(self, cid, tries):
+        for _ in range(tries):
             st = self.call("GET", cid, "Instagram status", params={"fields": "status_code"}).get("status_code")
             if st == "FINISHED":
                 break
             if st in ("ERROR", "EXPIRED"):
-                raise RuntimeError(f"Instagram could not read the poster ({st})")
+                raise RuntimeError(f"Instagram could not read the file ({st})")
             time.sleep(5)
         else:
             raise RuntimeError("Instagram took too long")
@@ -409,6 +441,59 @@ def run(cfg, preview=False):
         sys.exit(1)
 
 
+def manual(cfg):
+    """Posts one checked item from manual/<name>.json. Each part (poster, reel) goes out only once, ever."""
+    name, part = env("MANUAL_NAME"), env("MANUAL_PART")
+    if not re.fullmatch(r"[a-z0-9_-]+", name) or part not in ("poster", "reel"):
+        raise SystemExit("Give a name such as rbi, and poster or reel")
+    with open(os.path.join(HERE, "manual", name + ".json"), encoding="utf-8") as f:
+        item = json.load(f)
+    state = load_state()
+    done = state.setdefault("manual", {}).setdefault(f"{name}-{part}", {})
+    g = Graph(cfg)
+    g.verify()
+    failed = []
+
+    def step(key, fn):
+        if key in done:
+            return print(f"  {key}: already done")
+        try:
+            done[key] = fn() or "yes"
+            print(f"  {key}: done")
+        except Exception as e:  # noqa: BLE001
+            print(f"  {key}: FAILED {e}")
+            failed.append(key)
+        save_state(state)
+
+    if part == "poster":
+        s = item["poster"]
+        if not s.get("link"):
+            hit = [x for x in candidates(cfg, {"seen": [], "titles": []}, False) if same_story(x["title"], item["feed_title"])]
+            if not hit:
+                raise SystemExit("The story is no longer in the feeds, so there is no link. Nothing posted.")
+            s["link"] = hit[0]["link"]
+            state["seen"].append(key(hit[0]))
+        fb_cap, ig_cap = captions(cfg, s)
+        step("facebook", lambda: g.photo(poster.make_poster(s, cfg, hindi_date(now())), fb_cap))
+        if "facebook" in done:
+            step("comment", lambda: g.comment(done["facebook"], s))
+            step("instagram", lambda: g.instagram(g.photo_url(done["facebook"]), ig_cap))
+    else:
+        r = item["reel"]
+        path = os.path.join(HERE, r["file"])
+        step("facebook", lambda: g.fb_reel(path, r["caption"]))
+        if "facebook" in done:
+            step("comment", lambda: g.comment(done["facebook"], r))
+        step("instagram", lambda: g.ig_reel(path, r["caption"]))
+    if done and item.get("feed_title") and item["feed_title"] not in state["titles"]:
+        state["titles"].append(item["feed_title"])  # the hourly job must not post the same story again
+    if "facebook" in done:
+        state["last_story"] = now().isoformat()
+    save_state(state)
+    if failed:
+        sys.exit(1)
+
+
 def check(cfg):
     print("News feeds:")
     n = len(candidates(cfg, {"seen": [], "titles": []}))
@@ -429,4 +514,4 @@ def check(cfg):
 
 if __name__ == "__main__":
     c, mode = load_cfg(), (sys.argv[1:] or ["check"])[0]
-    {"check": check, "preview": lambda x: run(x, True), "run": run, "approve": approve}[mode](c)
+    {"check": check, "preview": lambda x: run(x, True), "run": run, "approve": approve, "manual": manual}[mode](c)
