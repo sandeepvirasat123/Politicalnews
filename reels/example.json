@@ -1,0 +1,13 @@
+{
+ "category": "money", "source": "RBI के निर्देश, Business Today, MediaNama",
+ "scenes": [
+  {"label": "साइबर ठगी", "icon": "locked", "say": "ऑनलाइन ठगी हो गई? नए साल से आपको मुआवज़ा मिल सकता है।", "lines": [["ऑनलाइन ठगी हुई?", "big", "main"], ["मुआवज़ा मिल सकता है", "mid", "good"]]},
+  {"label": "कब से?", "icon": "spiral-calendar", "say": "एक जनवरी दो हज़ार सत्ताईस से, आर बी आई का नया नियम लागू होगा।", "lines": [["1 जनवरी 2027", "big", "main"], ["से RBI का नया नियम", "mid", "soft"]]},
+  {"label": "कितना मिलेगा?", "icon": "rupee-coin", "say": "पचास हज़ार रुपये तक की ठगी में, नुकसान का पचासी प्रतिशत वापस मिल सकता है। लेकिन ज़्यादा से ज़्यादा पच्चीस हज़ार रुपये।", "lines": [["नुकसान का 85%", "big", "good"], ["अधिकतम ₹25,000", "mid", "main"], ["ठगी ₹50,000 तक की हो", "small", "soft"]]},
+  {"label": "शर्त क्या है?", "icon": "telephone-receiver", "say": "शर्त यह है, कि पाँच दिन के अंदर अपने बैंक को बताएं, और एक नौ तीन शून्य पर भी शिकायत करें।", "lines": [["5 दिन के अंदर", "big", "alert"], ["1. अपने बैंक को बताएं", "mid", "main"], ["2. 1930 पर शिकायत करें", "mid", "main"]]}
+ ],
+ "facts": [
+  {"claim": "From 1 January 2027 RBI rules pay eligible victims 85% of net loss or ₹25,000, whichever is lower, for gross losses up to ₹50,000; report to bank and 1930 within 5 days", "urls": ["https://www.businesstoday.in/personal-finance/story/rbi-rules-2027-from-rs25000-fraud-compensation-to-fd-rates-9-banking-changes-you-should-know-575368-2026-12-23", "https://www.medianama.com/2026/06/223-rbi-final-amendment-directions-limiting-customer-liability-digital-transactions-effect-2027/"]}
+ ],
+ "caption": "Example only. AI-generated.", "link": "https://www.medianama.com/"
+}

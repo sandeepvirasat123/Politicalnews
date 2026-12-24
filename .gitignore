@@ -1,2 +1,8 @@
 __pycache__/
 preview/
+reel_out.mp4
+tmp_reel.mp4
+voice_tmp.wav
+voice/
+*.onnx
+*.bin
