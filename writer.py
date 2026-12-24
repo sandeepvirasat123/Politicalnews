@@ -166,7 +166,7 @@ def _write(cfg, item, note):
         return None, f"fact check: {v.get('problem') if isinstance(v, dict) else v}"
     if s["category"] not in CATEGORIES:
         s["category"] = "other"
-    allt = src + " " + out
+    allt = f"{item['title']} {item['summary']} {out}"  # what is posted, not stray words deep in the article
     s["political"] = s["category"] in ("politics", "election") or has(allt, POLITICAL)
     s["needs_ok"] = (d.get("sensitive") is not False or s["category"] not in cfg["auto_categories"]
                      or has(allt, [w for w in SENSITIVE if not (s["category"] in USEFUL and w in ROUTINE)]))
