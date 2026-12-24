@@ -7,8 +7,14 @@ on:
       mode:
         description: "check = test keys, preview = make posters without posting, run = really post"
         type: choice
-        options: [check, preview, run]
+        options: [check, preview, run, manual]
         default: check
+      name:
+        description: "manual only: file name in the manual folder"
+        default: ""
+      part:
+        description: "manual only: poster or reel"
+        default: ""
 permissions:
   contents: write
   issues: write
@@ -28,6 +34,8 @@ jobs:
       - name: Run
         env:
           MODE: ${{ inputs.mode || 'run' }}
+          MANUAL_NAME: ${{ inputs.name }}
+          MANUAL_PART: ${{ inputs.part }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
@@ -38,7 +46,7 @@ jobs:
         if: always() && inputs.mode == 'preview'
         with: {name: posters, path: preview/, if-no-files-found: ignore, retention-days: 3}
       - name: Remember what was posted
-        if: always() && (inputs.mode || 'run') == 'run'
+        if: always() && contains(fromJSON('["run","manual"]'), inputs.mode || 'run')
         run: |
           [ -f state.json ] || exit 0
           git config user.name "news-bot"; git config user.email "news-bot@users.noreply.github.com"
