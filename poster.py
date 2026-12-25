@@ -1,4 +1,4 @@
-"""Draws the colourful 1080x1350 news poster: free-licence illustrations and our own mascot. Never news photos or pictures of real people."""
+"""Draws the 1080x1350 news poster on light paper with free-licence illustrations. Never news photos or pictures of real people."""
 import io
 import math
 import os
@@ -8,7 +8,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, features
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, M = 1080, 1350, 60
-INK, YELLOW = "#14213D", "#FFD23F"
+INK, YELLOW, PAPER = "#14213D", "#FFD23F", "#FBF7EF"
 # label, bright colour, deep colour, default pictures
 CATS = {
     "money": ("पैसा", "#12B886", "#04503F", ["rupee-coin", "rupee-notes", "chart-increasing"]),
@@ -29,7 +29,7 @@ CATS = {
     "accident": ("हादसा", "#D6404F", "#4A0D1E", ["warning", "police-car-light", "hospital"]),
     "other": ("देश", "#1C9CD8", "#14247A", ["newspaper", "megaphone", "world-map"]),
 }
-SERIOUS = ("politics", "election", "religion", "crime", "accident")  # no mascot, no cheerful pictures
+SERIOUS = ("politics", "election", "religion", "crime", "accident")  # no cheerful pictures
 CHEERFUL = {"party-popper", "sparkles", "star", "fireworks", "trophy", "wrapped-gift", "rocket", "baby", "hundred-points", "kite"}
 ICONS = sorted(f[:-5] for f in os.listdir(os.path.join(HERE, "assets", "icons")) if f.endswith(".webp"))
 
@@ -123,61 +123,103 @@ def choose(story):
     return list(dict.fromkeys(ok + CATS[cat][3]))[:3]
 
 
+def balance(d, text, fitted, width):
+    """Same size and number of lines, but no lonely last word."""
+    f, lines, step = fitted
+    best, w = lines, width - 20
+    while w > width * .5:
+        t = wrap(d, text, f, w)
+        if len(t) != len(lines) or any(d.textlength(x, font=f) > w for x in t):
+            break
+        best, w = t, w - 20
+    return f, best, step
+
+
+def fit_points(d, text, width, height, big, small):
+    """One point per sentence, at the largest size that fits; None if it never does."""
+    parts = [s.strip() for s in re.findall(r"[^।?!]+[।?!]*[\"'”’)]*", text) if s.strip()]
+    for size in range(big, small - 1, -2):
+        f = font(size)
+        pts = [wrap(d, s, f, width) for s in parts]
+        step, gap = int(size * 1.3), int(size * .45)
+        total = sum(map(len, pts)) * step + gap * (len(pts) - 1)
+        if total <= height and all(d.textlength(x, font=f) <= width for p in pts for x in p):
+            return f, pts, step, gap, total
+    return None
+
+
 def make_poster(story, cfg, date_text):
+    """Light paper look: big headline with marked numbers, a picture band, then short points."""
     cat = story["category"] if story["category"] in CATS else "other"
     label, bright, deep, _ = CATS[cat]
-    im = background(bright, deep)
+    tone = "#%02X%02X%02X" % tuple(round(a * .4 + b * .6) for a, b in zip(rgb(bright), rgb(deep)))  # dark enough to read on paper
+    im = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(im)
-    pics, serious = choose(story), cat in SERIOUS
-    if serious:
-        picture(im, pics[1], 250, 400, 230, 8)
-        picture(im, pics[2], 830, 400, 230, -8)
-        picture(im, pics[0], 540, 370, 380)
-    else:
-        picture(im, pics[1], 520, 240, 180, 10)
-        picture(im, pics[2], 960, 300, 190, -10)
-        picture(im, pics[0], 735, 400, 390)
-        picture(im, "khabri_talk", 245, 440, 400)
-    d.rounded_rectangle([M - 20, 36, M + 390, 120], 42, fill="white")
-    d.text((M + 185, 80), "खबर दोनों तरफ", font=font(56, True), fill=INK, anchor="mm")
-    f = font(46, True)
+    d.rectangle([0, 0, W, 16], fill=bright)
+    d.text((M, 78), "खबर दोनों तरफ", font=font(54, True), fill=INK, anchor="lm")
+    f = font(40, True)
     w = d.textlength(label, font=f)
-    d.rounded_rectangle([W - M + 20 - w - 64, 36, W - M + 20, 120], 42, fill=YELLOW)
-    d.text((W - M + 20 - 32 - w / 2, 80), label, font=f, fill=INK, anchor="mm")
+    d.rounded_rectangle([W - M - w - 52, 42, W - M, 114], 36, fill=deep)
+    d.text((W - M - 26 - w / 2, 79), label, font=f, fill="white", anchor="mm")
+    d.line([M, 140, W - M, 140], fill="#DDD5C4", width=3)
 
-    # headline panel, then the white story card
-    other = story.get("other_side", "")
-    panel = 632
-    d.rounded_rectangle([0, panel, W, H + 60], 48, fill=deep)
-    d.rounded_rectangle([W / 2 - 70, panel - 7, W / 2 + 70, panel + 7], 7, fill=YELLOW)
-    head = fit(d, story["headline"], W - 2 * M, 285, 104, 50, True, 1.24)
+    # headline, numbers and amounts marked in yellow
+    head = fit(d, story["headline"], W - 2 * M, 372, 116, 50, True, 1.2)
     if not head:
         raise ValueError("headline too long for the poster")
-    y = draw_lines(d, M, panel + 26, head, "white", YELLOW) + 26
-    bottom, pad = 1256, 34
-    room = bottom - y - 2 * pad + 6
-    body = fit(d, story["summary"], W - 2 * M - 20, room * (0.56 if other else 1), 58, 31)
-    if not body:
-        raise ValueError("summary too long for the poster")
-    box = None
+    f, lines, step = balance(d, story["headline"], head, W - 2 * M)
+    y, space = 160 + (372 - len(lines) * step) / 2, d.textlength(" ", font=f)
+    for ln in lines:
+        x = M
+        for word in ln.split():
+            ww = d.textlength(word, font=f)
+            if re.search(r"[\d₹%]", word):
+                d.rounded_rectangle([x - 8, y + step * .2, x + ww + 8, y + step * .95], 12, fill=YELLOW)
+            d.text((x, y), word, font=f, fill=INK, anchor="la")
+            x += ww + space
+        y += step
+
+    # picture band
+    band = Image.composite(Image.new("RGB", (W, H), deep), Image.new("RGB", (W, H), bright),
+                           Image.linear_gradient("L").rotate(90).resize((W, H)))
+    b = ImageDraw.Draw(band, "RGBA")
+    b.ellipse([250, 390, 830, 970], fill=(255, 255, 255, 22))
+    b.ellipse([330, 470, 750, 890], fill=(255, 255, 255, 38))
+    pics = choose(story)
+    picture(band, pics[1], 235, 686, 170, 8)
+    picture(band, pics[2], 845, 686, 170, -8)
+    picture(band, pics[0], 540, 684, 238)
+    mask = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([M, 552, W - M, 822], 40, fill=255)
+    im.paste(band, (0, 0), mask)
+
+    # short points, then the other side in its own box
+    top, bottom, other = 840, 1246, story.get("other_side", "")
     if other:
-        left = room - len(body[1]) * body[2] - 66
-        box = fit(d, other, W - 2 * M - 60, left, 44, 28)
+        box = next((x for x in (fit(d, other, W - 2 * M - 40, h, 42, 28) for h in (105, 135, 165)) if x), None)
         if not box:
             raise ValueError("other side too long for the poster")
-    d.rounded_rectangle([M - 24, y, W - M + 24, bottom], 34, fill="white")
-    tone = "#%02X%02X%02X" % tuple((a + b) // 2 for a, b in zip(rgb(bright), rgb(deep)))  # dark enough to read on white
-    used = len(body[1]) * body[2] + (66 + len(box[1]) * box[2] if box else 0)
-    ty = y + pad - 4 + max(0, (room - used) / 2)
-    ty = draw_lines(d, M + 10, ty, body, "#1F2A44", tone)
-    if box:
-        d.rounded_rectangle([M + 10, ty + 14, M + 20, ty + 62 + len(box[1]) * box[2]], 5, fill=bright)
-        d.text((M + 42, ty + 36), "दूसरा पक्ष", font=font(38, True), fill=tone, anchor="lm")
-        draw_lines(d, M + 42, ty + 62, box, "#1F2A44")
-    d.text((M - 10, 1290), f"स्रोत: {story['source']}", font=font(32), fill="white", anchor="lm")
-    d.text((W - M + 10, 1290), "@" + cfg["instagram_username"], font=font(34, True), fill=YELLOW, anchor="rm")
-    d.text((M - 10, 1327), "AI की मदद से लिखा सारांश, चित्र प्रतीकात्मक", font=font(24), fill="#E3E7F2", anchor="lm")
-    d.text((W - M + 10, 1327), date_text, font=font(26), fill="#E3E7F2", anchor="rm")
+        y = bottom - 80 - len(box[1]) * box[2]
+        d.rounded_rectangle([M - 20, y, W - M + 20, bottom], 28,
+                            fill=tuple(round(a * .86 + b * .14) for a, b in zip(rgb(PAPER), rgb(bright))))
+        d.rounded_rectangle([M - 20, y, M - 6, bottom], 7, fill=bright)
+        d.text((M + 20, y + 36), "दूसरा पक्ष", font=font(36, True), fill=tone, anchor="lm")
+        draw_lines(d, M + 20, y + 60, box, "#1F2A44")
+        bottom = y - 6
+    body = fit_points(d, story["summary"], W - 2 * M - 62, bottom - top, 52, 28)
+    if not body:
+        raise ValueError("summary too long for the poster")
+    f, pts, step, gap, total = body
+    y = top + (bottom - top - total) / 2
+    for p in pts:
+        d.rounded_rectangle([M, y + step / 2 - 13, M + 26, y + step / 2 + 13], 8, fill=bright)
+        y = draw_lines(d, M + 62, y, (f, p, step), "#1F2A44", tone) + gap
+
+    d.rectangle([0, 1262, W, H], fill=deep)
+    d.text((M, 1292), f"स्रोत: {story['source']}", font=font(30), fill="white", anchor="lm")
+    d.text((W - M, 1292), "@" + cfg["instagram_username"], font=font(34, True), fill=YELLOW, anchor="rm")
+    d.text((M, 1328), "AI की मदद से लिखा सारांश, चित्र प्रतीकात्मक", font=font(24), fill="#E3E7F2", anchor="lm")
+    d.text((W - M, 1328), date_text, font=font(26), fill="#E3E7F2", anchor="rm")
     buf = io.BytesIO()
     im.save(buf, "JPEG", quality=92)
     return buf.getvalue()
