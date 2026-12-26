@@ -1,5 +1,8 @@
 name: Daily reel
 on:
+  schedule:   # India time 9:22, 10:52, 13:22, 14:52, 19:22, 20:52. Posts only the reel that is due; needs LIVE = 1
+    - cron: "52 3,7,13 * * *"
+    - cron: "22 5,9,15 * * *"
   workflow_dispatch:
     inputs:
       name:
@@ -35,15 +38,15 @@ jobs:
       - name: Make the reel
         env:
           KOKORO_DIR: voice
-          REEL_NAME: ${{ inputs.name }}
-          REEL_MODE: ${{ inputs.mode }}
+          REEL_NAME: ${{ inputs.name || 'auto' }}
+          REEL_MODE: ${{ inputs.mode || 'post' }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
         run: python -u bot.py reel
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: reel, path: reel_out.mp4, if-no-files-found: ignore, retention-days: 3}
       - name: Remember what was posted
-        if: always() && inputs.mode == 'post'
+        if: always() && (inputs.mode || 'post') == 'post'
         run: |
           [ -f reels/done.json ] || exit 0
           git config user.name "news-bot"; git config user.email "news-bot@users.noreply.github.com"
