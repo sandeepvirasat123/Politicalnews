@@ -1,0 +1,165 @@
+{
+ "category": "money",
+ "source": "RBI, Business Today, Zee News, NewsBytes",
+ "scenes": [
+  {
+   "label": "बैंक SMS",
+   "icon": "mobile-phone",
+   "say": "पाँच सौ रुपये तक के यू पी आई पेमेंट पर, बैंक का एस एम एस आना बंद हो सकता है।",
+   "lines": [
+    [
+     "₹500 तक का UPI",
+     "big",
+     "main"
+    ],
+    [
+     "SMS बंद हो सकता है",
+     "mid",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "नया नियम",
+   "icon": "classical-building",
+   "say": "एक जनवरी दो हज़ार सत्ताईस से, पाँच सौ रुपये से ज़्यादा के लेनदेन पर ही एस एम एस ज़रूरी होगा। पाँच सौ रुपये तक पर, बैंक खुद तय करेगा।",
+   "lines": [
+    [
+     "1 जनवरी 2027 से",
+     "mid",
+     "main"
+    ],
+    [
+     "₹500 से ज़्यादा: SMS ज़रूरी",
+     "mid",
+     "good"
+    ],
+    [
+     "₹500 तक: बैंक तय करेगा",
+     "mid",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "कौन से बैंक?",
+   "icon": "spiral-calendar",
+   "say": "एच डी एफ सी बैंक एक जनवरी से, आई सी आई सी आई बैंक सात जनवरी से, और एक्सिस बैंक पंद्रह जनवरी से यह बदलाव कर रहे हैं।",
+   "lines": [
+    [
+     "HDFC: 1 जनवरी",
+     "mid",
+     "main"
+    ],
+    [
+     "ICICI: 7 जनवरी",
+     "mid",
+     "main"
+    ],
+    [
+     "Axis: 15 जनवरी",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "ईमेल जुड़वाएं",
+   "icon": "envelope",
+   "say": "बैंक में ईमेल दर्ज है, तो हर लेनदेन का ईमेल अलर्ट आता रहेगा, चाहे रकम छोटी हो।",
+   "lines": [
+    [
+     "ईमेल अलर्ट",
+     "big",
+     "good"
+    ],
+    [
+     "हर रकम पर मिलेगा",
+     "mid",
+     "main"
+    ],
+    [
+     "बैंक में ईमेल दर्ज हो",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "अभी क्या करें?",
+   "icon": "check-mark-button",
+   "say": "अभी बैंक में अपना ईमेल और मोबाइल नंबर जांच लें। ऐप के नोटिफ़िकेशन चालू रखें।",
+   "lines": [
+    [
+     "ईमेल और मोबाइल जांचें",
+     "mid",
+     "main"
+    ],
+    [
+     "ऐप नोटिफिकेशन चालू रखें",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "From 1 January 2027 RBI rules make instant SMS alerts mandatory only for electronic banking transactions above ₹500; for ₹500 or less each bank decides by its own policy",
+   "urls": [
+    "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543&amp=&Mode=0",
+    "https://www.businesstoday.in/india/story/making-small-upi-payments-your-bank-may-stop-sending-sms-alerts-from-january-heres-why-574883-2026-12-22",
+    "https://www.zeenews.com/business/article-big-change-in-upi-payment-from-1-january-2027-no-sms-alert-below-rs-500-hdfc-icici-canara-bank-change-rules-3429469"
+   ]
+  },
+  {
+   "claim": "HDFC Bank stops SMS for UPI payments of ₹500 or less from 1 January 2027, ICICI Bank from 7 January, Axis Bank from 15 January",
+   "urls": [
+    "https://www.businesstoday.in/india/story/making-small-upi-payments-your-bank-may-stop-sending-sms-alerts-from-january-heres-why-574883-2026-12-22",
+    "https://www.businesstoday.in/latest/trends/photo/no-sms-for-small-payments-from-january-what-hdfc-bank-icici-bank-and-rbis-new-rules-mean-for-you-572220-2026-12-09",
+    "https://www.newsbytesapp.com/news/business/banks-to-stop-sms-alerts-for-rs500-or-less-transactions-from-january/tldr"
+   ]
+  },
+  {
+   "claim": "Banks must send email alerts for all electronic transactions, whatever the amount, where the customer has given an email address",
+   "urls": [
+    "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543&amp=&Mode=0",
+    "https://www.businesstoday.in/india/story/making-small-upi-payments-your-bank-may-stop-sending-sms-alerts-from-january-heres-why-574883-2026-12-22",
+    "https://www.zeenews.com/business/article-big-change-in-upi-payment-from-1-january-2027-no-sms-alert-below-rs-500-hdfc-icici-canara-bank-change-rules-3429469"
+   ]
+  },
+  {
+   "claim": "Banks cannot charge customers for SMS alerts sent under the RBI rules, or for optional SMS for transactions up to ₹500",
+   "urls": [
+    "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543&amp=&Mode=0",
+    "https://www.zeenews.com/business/article-big-change-in-upi-payment-from-1-january-2027-no-sms-alert-below-rs-500-hdfc-icici-canara-bank-change-rules-3429469"
+   ]
+  },
+  {
+   "claim": "UPI payments themselves are not affected; customers are advised to check that email and mobile number are up to date and to turn on app notifications",
+   "urls": [
+    "https://www.businesstoday.in/india/story/making-small-upi-payments-your-bank-may-stop-sending-sms-alerts-from-january-heres-why-574883-2026-12-22",
+    "https://www.zeenews.com/business/article-big-change-in-upi-payment-from-1-january-2027-no-sms-alert-below-rs-500-hdfc-icici-canara-bank-change-rules-3429469"
+   ]
+  }
+ ],
+ "caption": "₹500 तक के UPI पेमेंट पर बैंक का SMS आना बंद हो सकता है। ईमेल अलर्ट चालू रखें।\n\n✅ कब से: 1 जनवरी 2027 से RBI का नियम\n✅ ₹500 से ज़्यादा के लेनदेन पर SMS भेजना बैंक के लिए ज़रूरी\n✅ ₹500 तक के लेनदेन पर हर बैंक अपनी नीति से तय करेगा\n✅ HDFC 1 जनवरी, ICICI 7 जनवरी और Axis 15 जनवरी से बदलाव कर रहे हैं\n✅ बैंक में ईमेल दर्ज है तो हर रकम का ईमेल अलर्ट मिलेगा\n✅ UPI पेमेंट पहले की तरह चलता रहेगा\n\nक्या आपका ईमेल बैंक खाते से जुड़ा है?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nअपने बैंक और RBI की आधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: RBI, Business Today, Zee News, NewsBytes\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#UPI #RBI #BankSMS #UPINewRules #KhabarDonoTaraf",
+ "link": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543&amp=&Mode=0"
+}

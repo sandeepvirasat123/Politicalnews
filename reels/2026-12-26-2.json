@@ -1,0 +1,177 @@
+{
+ "category": "tech",
+ "source": "संचार साथी, PIB, Free Press Journal",
+ "scenes": [
+  {
+   "label": "सिम की जांच",
+   "icon": "magnifying-glass-tilted-left",
+   "say": "आपके नाम पर कितने सिम चल रहे हैं? यह आप खुद जांच सकते हैं।",
+   "lines": [
+    [
+     "आपके नाम पर",
+     "mid",
+     "main"
+    ],
+    [
+     "कितने सिम हैं?",
+     "big",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "कहां जांचें?",
+   "icon": "laptop",
+   "say": "सरकारी वेबसाइट संचार साथी खोलें। वहां, अपने नाम के मोबाइल कनेक्शन जानें, वाली सुविधा चुनें।",
+   "lines": [
+    [
+     "sancharsaathi.gov.in",
+     "mid",
+     "main"
+    ],
+    [
+     "Know Mobile Connections",
+     "small",
+     "soft"
+    ],
+    [
+     "in Your Name चुनें",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "कैसे देखें?",
+   "icon": "mobile-phone-with-arrow",
+   "say": "अपना मोबाइल नंबर डालें, और फ़ोन पर आया ओ टी पी भरें। आपके नाम के नंबरों की सूची दिखेगी।",
+   "lines": [
+    [
+     "मोबाइल नंबर + OTP",
+     "mid",
+     "main"
+    ],
+    [
+     "नंबरों की सूची दिखेगी",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "अनजान नंबर?",
+   "icon": "warning",
+   "say": "कोई नंबर आपका नहीं है, तो रिपोर्ट करें। कंपनी दोबारा जांच करेगी, और पुष्टि नहीं हुई, तो नंबर बंद होगा।",
+   "lines": [
+    [
+     "नंबर आपका नहीं?",
+     "mid",
+     "alert"
+    ],
+    [
+     "Not My Number चुनें",
+     "mid",
+     "main"
+    ],
+    [
+     "और रिपोर्ट करें",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "सीमा कितनी?",
+   "icon": "identification-card",
+   "say": "एक व्यक्ति के नाम पर नौ सिम तक की सीमा है। जम्मू कश्मीर, असम और पूर्वोत्तर में यह सीमा छह है।",
+   "lines": [
+    [
+     "एक नाम पर 9 सिम तक",
+     "mid",
+     "main"
+    ],
+    [
+     "जम्मू-कश्मीर, असम,",
+     "small",
+     "soft"
+    ],
+    [
+     "पूर्वोत्तर: 6 सिम",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "OTP से सावधान",
+   "icon": "shield",
+   "say": "यह ओ टी पी सिर्फ़ सरकारी वेबसाइट या ऐप पर खुद भरें। फ़ोन पर किसी को न बताएं।",
+   "lines": [
+    [
+     "OTP किसी को",
+     "big",
+     "main"
+    ],
+    [
+     "न बताएं",
+     "big",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "The government's Sanchar Saathi portal (sancharsaathi.gov.in) has a 'Know Mobile Connections in Your Name' service to check connections taken in your name and report those not taken or not needed",
+   "urls": [
+    "https://sancharsaathi.gov.in/",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1924552&reg=3&lang=2",
+    "https://wenotice.in/guides/sim-cards-in-your-name",
+    "https://techinformer.in/check-sim-cards-in-your-name/"
+   ]
+  },
+  {
+   "claim": "The user enters a mobile number and an OTP and sees the list of numbers registered to them",
+   "urls": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1924552&reg=3&lang=2",
+    "https://wenotice.in/guides/sim-cards-in-your-name",
+    "https://techinformer.in/check-sim-cards-in-your-name/"
+   ]
+  },
+  {
+   "claim": "A number can be reported as 'Not My Number' or 'Not Required'; the reported connection is re-verified and disconnected if verification fails",
+   "urls": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1924552&reg=3&lang=2",
+    "https://wenotice.in/guides/sim-cards-in-your-name",
+    "https://techinformer.in/check-sim-cards-in-your-name/"
+   ]
+  },
+  {
+   "claim": "The limit is 9 mobile connections per person, and 6 in Jammu and Kashmir, Assam and the North East",
+   "urls": [
+    "https://www.freepressjournal.in/business/dot-to-deactivate-extra-sim-of-subscribers-beyond-9-connections",
+    "https://wenotice.in/guides/sim-cards-in-your-name",
+    "https://techinformer.in/check-sim-cards-in-your-name/"
+   ]
+  }
+ ],
+ "caption": "आपके नाम पर कितने सिम चल रहे हैं? संचार साथी पर खुद जांचें।\n\n✅ कहां: sancharsaathi.gov.in पर \"Know Mobile Connections in Your Name\"\n✅ कैसे: अपना मोबाइल नंबर और OTP भरें, आपके नाम के नंबर दिखेंगे\n✅ नंबर आपका नहीं है तो \"Not My Number\", ज़रूरत नहीं है तो \"Not Required\" चुनकर रिपोर्ट करें\n✅ कंपनी दोबारा जांच करेगी, पुष्टि न होने पर नंबर बंद होगा\n✅ सीमा: एक व्यक्ति के नाम 9 सिम, जम्मू-कश्मीर, असम और पूर्वोत्तर में 6\n✅ OTP फोन पर किसी को न बताएं\n\nआपके नाम पर कितने नंबर निकले?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nआधिकारिक वेबसाइट पर ज़रूर जांच लें: sancharsaathi.gov.in\nस्रोत: संचार साथी, PIB, Free Press Journal, WeNotice, Tech Informer\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#SancharSaathi #SIMCard #CyberSafety #TAFCOP #KhabarDonoTaraf",
+ "link": "https://sancharsaathi.gov.in/"
+}

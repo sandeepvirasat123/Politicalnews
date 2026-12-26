@@ -1,0 +1,210 @@
+{
+ "category": "jobs",
+ "source": "uppbpb.gov.in, Daily Jagran, अमृत विचार, नवभारत लाइव",
+ "scenes": [
+  {
+   "label": "यूपी पुलिस भर्ती",
+   "icon": "megaphone",
+   "say": "यूपी पुलिस में दरोगा बनना है? एक हज़ार छह सौ अड़सठ पदों पर आवेदन चल रहे हैं।",
+   "lines": [
+    [
+     "UP पुलिस दरोगा",
+     "big",
+     "main"
+    ],
+    [
+     "1,668 पद",
+     "big",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "आखिरी तारीख",
+   "icon": "alarm-clock",
+   "say": "ऑनलाइन आवेदन और फ़ीस की आख़िरी तारीख, चार जनवरी दो हज़ार सत्ताईस है।",
+   "lines": [
+    [
+     "4 जनवरी 2027",
+     "big",
+     "alert"
+    ],
+    [
+     "आवेदन और फीस की",
+     "mid",
+     "main"
+    ],
+    [
+     "आखिरी तारीख",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "योग्यता",
+   "icon": "graduation-cap",
+   "say": "किसी भी मान्यता प्राप्त विश्वविद्यालय से ग्रेजुएशन ज़रूरी है। डिग्री आख़िरी तारीख तक पूरी होनी चाहिए।",
+   "lines": [
+    [
+     "ग्रेजुएशन पास",
+     "big",
+     "main"
+    ],
+    [
+     "फाइनल रिज़ल्ट का इंतज़ार",
+     "small",
+     "alert"
+    ],
+    [
+     "हो, तो आवेदन नहीं",
+     "small",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "उम्र और फीस",
+   "icon": "rupee-notes",
+   "say": "उम्र इक्कीस से अट्ठाईस साल। आरक्षित वर्गों को नियम के अनुसार छूट है। फ़ीस पाँच सौ रुपये, और एस सी, एस टी के लिए चार सौ।",
+   "lines": [
+    [
+     "उम्र: 21 से 28 साल",
+     "mid",
+     "main"
+    ],
+    [
+     "फीस: ₹500",
+     "mid",
+     "main"
+    ],
+    [
+     "SC/ST: ₹400",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "महिलाएं ध्यान दें",
+   "icon": "woman-office-worker",
+   "say": "महिलाएं सिर्फ़ नागरिक पुलिस के एक सौ पंद्रह पदों पर आवेदन कर सकती हैं। बाकी पद पुरुषों के लिए हैं।",
+   "lines": [
+    [
+     "महिला और पुरुष: 115 पद",
+     "mid",
+     "main"
+    ],
+    [
+     "नागरिक पुलिस",
+     "mid",
+     "soft"
+    ],
+    [
+     "बाकी पद सिर्फ पुरुषों के",
+     "small",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "आवेदन कैसे?",
+   "icon": "clipboard",
+   "say": "पहले वन टाइम रजिस्ट्रेशन करें, फिर भर्ती बोर्ड की वेबसाइट पर फ़ॉर्म भरें।",
+   "lines": [
+    [
+     "1. पहले OTR करें",
+     "mid",
+     "main"
+    ],
+    [
+     "2. फिर फॉर्म भरें",
+     "mid",
+     "main"
+    ],
+    [
+     "uppbpb.gov.in",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "UP Police Recruitment and Promotion Board published the Sub-Inspector Civil Police and equivalent posts direct recruitment 2026 notification on 4 December 2026",
+   "urls": [
+    "https://uppbpb.gov.in/Home/Notice",
+    "https://www.thedailyjagran.com/education/news/up-police-si-exam-2026-registrations-begin-today-for-1668-si-platoon-commander-posts-check-application-dates-here-10338767",
+    "https://www.amritvichar.com/special-note/campus/career/up-police-si-bharti-2026-1668-vacancy-online-form-eligibility/article-601298"
+   ]
+  },
+  {
+   "claim": "There are 1,668 posts; online applications opened 5 December 2026 and the last date to apply and pay the fee is 4 January 2027",
+   "urls": [
+    "https://www.thedailyjagran.com/education/news/up-police-si-exam-2026-registrations-begin-today-for-1668-si-platoon-commander-posts-check-application-dates-here-10338767",
+    "https://testbook.com/news/up-police-si-vacancy-2026/",
+    "https://www.amritvichar.com/special-note/campus/career/up-police-si-bharti-2026-1668-vacancy-online-form-eligibility/article-601298",
+    "https://navbharatlive.com/uttar-pradesh/lucknow/uttar-pradesh-police-si-daroga-vacancy-1668-posts-rhv05"
+   ]
+  },
+  {
+   "claim": "A graduate degree from a recognised university is needed and must be in hand by the last date; those still awaiting results cannot apply",
+   "urls": [
+    "https://www.amritvichar.com/special-note/campus/career/up-police-si-bharti-2026-1668-vacancy-online-form-eligibility/article-601298",
+    "https://navbharatlive.com/uttar-pradesh/lucknow/uttar-pradesh-police-si-daroga-vacancy-1668-posts-rhv05"
+   ]
+  },
+  {
+   "claim": "Age 21 to 28 years as on 1 July 2026, with relaxation for reserved categories as per rules",
+   "urls": [
+    "https://www.amritvichar.com/special-note/campus/career/up-police-si-bharti-2026-1668-vacancy-online-form-eligibility/article-601298",
+    "https://navbharatlive.com/uttar-pradesh/lucknow/uttar-pradesh-police-si-daroga-vacancy-1668-posts-rhv05",
+    "https://testbook.com/news/up-police-si-vacancy-2026/"
+   ]
+  },
+  {
+   "claim": "Fee is ₹500 for General, EWS and OBC, and ₹400 for SC and ST",
+   "urls": [
+    "https://www.thedailyjagran.com/education/news/up-police-si-exam-2026-registrations-begin-today-for-1668-si-platoon-commander-posts-check-application-dates-here-10338767",
+    "https://navbharatlive.com/uttar-pradesh/lucknow/uttar-pradesh-police-si-daroga-vacancy-1668-posts-rhv05",
+    "https://testbook.com/news/up-police-si-vacancy-2026/"
+   ]
+  },
+  {
+   "claim": "Only the 115 Civil Police SI posts are open to both women and men; the PAC, Armed Police and Special Security Force posts are for men only",
+   "urls": [
+    "https://www.amritvichar.com/special-note/campus/career/up-police-si-bharti-2026-1668-vacancy-online-form-eligibility/article-601298",
+    "https://navbharatlive.com/uttar-pradesh/lucknow/uttar-pradesh-police-si-daroga-vacancy-1668-posts-rhv05",
+    "https://testbook.com/news/up-police-si-vacancy-2026/"
+   ]
+  },
+  {
+   "claim": "One Time Registration (OTR) is required before applying",
+   "urls": [
+    "https://www.thedailyjagran.com/education/news/up-police-si-exam-2026-registrations-begin-today-for-1668-si-platoon-commander-posts-check-application-dates-here-10338767",
+    "https://www.amritvichar.com/special-note/campus/career/up-police-si-bharti-2026-1668-vacancy-online-form-eligibility/article-601298",
+    "https://navbharatlive.com/uttar-pradesh/lucknow/uttar-pradesh-police-si-daroga-vacancy-1668-posts-rhv05"
+   ]
+  }
+ ],
+ "caption": "यूपी पुलिस में दरोगा और समकक्ष के 1,668 पदों पर आवेदन चल रहे हैं। आखिरी तारीख 4 जनवरी 2027 है।\n\n✅ योग्यता: मान्यता प्राप्त विश्वविद्यालय से ग्रेजुएशन, डिग्री आखिरी तारीख तक पूरी हो\n✅ उम्र: 1 जुलाई 2026 को 21 से 28 साल, आरक्षित वर्गों को नियमानुसार छूट\n✅ फीस: सामान्य, EWS, OBC ₹500 और SC/ST ₹400\n✅ महिलाएं सिर्फ नागरिक पुलिस के 115 पदों पर आवेदन कर सकती हैं, जो पुरुषों के लिए भी खुले हैं\n✅ आवेदन से पहले वन टाइम रजिस्ट्रेशन (OTR) ज़रूरी\n\nआपके घर या दोस्तों में कौन इसकी तैयारी कर रहा है?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nआधिकारिक वेबसाइट पर ज़रूर जांच लें: uppbpb.gov.in\nस्रोत: UPPRPB, Daily Jagran, अमृत विचार, नवभारत लाइव, Testbook\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#UPPoliceSI #UPPolice #SarkariNaukri #UPPRPB #KhabarDonoTaraf",
+ "link": "https://uppbpb.gov.in/Home/Notice"
+}
