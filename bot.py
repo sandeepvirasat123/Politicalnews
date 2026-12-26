@@ -262,11 +262,12 @@ class Graph:
 
     def _ig_publish(self, cid, tries):
         for _ in range(tries):
-            st = self.call("GET", cid, "Instagram status", params={"fields": "status_code"}).get("status_code")
+            info = self.call("GET", cid, "Instagram status", params={"fields": "status_code,status"})
+            st = info.get("status_code")
             if st == "FINISHED":
                 break
             if st in ("ERROR", "EXPIRED"):
-                raise RuntimeError(f"Instagram could not read the file ({st})")
+                raise RuntimeError(f"Instagram could not read the file ({st}: {info.get('status')})")
             time.sleep(5)
         else:
             raise RuntimeError("Instagram took too long")

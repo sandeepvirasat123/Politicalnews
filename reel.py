@@ -266,7 +266,12 @@ def make(r, out):
     sf.write("voice_tmp.wav", a, sr)
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                           "-i", "voice_tmp.wav", "-af", "loudnorm=I=-15:TP=-1.5,aresample=48000,apad", "-t", f"{film.nf / FPS:.3f}",
-                          "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
+                          # Instagram is strict: standard colours, closed groups of frames, stereo 48 kHz sound
+                          "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1",
+                          "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-profile:v", "high", "-level", "4.0", "-g", "60",
+                          "-sc_threshold", "0", "-flags", "+cgop", "-maxrate", "8M", "-bufsize", "16M", "-color_range", "tv",
+                          "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                          "-c:a", "aac", "-profile:a", "aac_low", "-ac", "2", "-ar", "48000", "-b:a", "128k",
                           "-movflags", "+faststart", "tmp_reel.mp4"], stdin=subprocess.PIPE)
     for i in range(film.nf):
         p.stdin.write(film.frame(i).tobytes())
@@ -274,6 +279,8 @@ def make(r, out):
     if p.wait() != 0:
         raise RuntimeError("ffmpeg failed")
     os.replace("tmp_reel.mp4", out)
+    print(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name,profile,level,pix_fmt,width,height,avg_frame_rate,"
+                          "duration,sample_rate,channels:format=duration,size,bit_rate", "-of", "compact", out], capture_output=True, text=True).stdout)
     return film.dur
 
 
