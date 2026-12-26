@@ -217,9 +217,13 @@ def choose(cfg, state, mix, items, pool, slow_ok):
         strong = n >= 2 or it["official"]
         if it["wide"] and not strong and (local or it["group"] != "useful"):
             continue
+        # crime, party politics, deaths: only big stories, and after the useful ones (they wait for the owner's OK anyway)
+        heavy = writer.has(it["title"], [w for w in writer.SENSITIVE if w not in writer.ROUTINE + writer.GOVT_FINE] + writer.CRIME)
+        if heavy and n < 3 and (fresh or it["wide"]):
+            continue
         if fresh and (strong or it["group"] == "useful"):
             it["lane"] = "fast"
-            fast.append((-(2 * min(n - 1, 2) + 2 * (it["group"] == "useful") + 2 * it["official"]), age_min(it), it))
+            fast.append((heavy, -(2 * min(n - 1, 2) + 2 * (it["group"] == "useful") + 2 * it["official"]), age_min(it), it))
         elif slow_ok:
             it["lane"] = "slow"
             slow.append((order.index(it["group"]), -min(n, 3), age_min(it), it))

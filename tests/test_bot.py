@@ -197,3 +197,8 @@ def test_routine_government():
     assert gov_run(GOV | {"summary": GOV["summary"] + " समाजवादी पार्टी ने सवाल उठाए।"}, True) == (0, True)
     assert gov_run(GOV | {"summary": GOV["summary"] + " एक आरोपी गिरफ्तार हुआ।"}, True) == (0, True)
     assert gov_run(GOV | {"category": "crime"}, True) == (0, True) and gov_run(GOV | {"routine_government": False}, True) == (0, True)
+def test_crime_needs_three_papers():
+    a, b, c3 = (story("मॉल में पार्टी के दौरान मारपीट, युवक घायल अस्पताल पहुंचा", m, src) for m, src in ((5, "Aaj Tak"), (9, "Dainik Jagran"), (12, "Amar Ujala")))
+    use = story("बिजली बिल समाधान योजना 1 जनवरी से लागू होगी", 28, "Dainik Jagran")
+    pick = lambda pool: [x["title"] for x in bot.choose(cfg, {}, {}, [dict(a), dict(use)], pool, False)]
+    assert pick([a, b, use]) == [use["title"]] and pick([a, b, c3, use]) == [use["title"], a["title"]]
