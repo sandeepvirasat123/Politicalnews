@@ -34,7 +34,7 @@
   "silence_windows": [],
   "follow_line": "👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।",
   "reels_per_day": 3,
-  "reel_gap_minutes": 150,
+  "reel_gap_minutes": 150, "reel_hours": [9, 13, 19],
   "brand_tag": "#KhabarDonoTaraf",
   "category_tags": {"money": "#PaisaKiBaat", "scheme": "#SarkariYojana", "jobs": "#SarkariNaukri", "tech": "#TechTips", "politics": "#IndianPolitics", "election": "#Election2027", "crime": "#HindiNews", "weather": "#WeatherUpdate", "sports": "#SportsNews", "business": "#BusinessNews", "education": "#EducationNews", "science": "#ScienceNews", "good_news": "#GoodNews", "world": "#WorldNews", "other": "#HindiNews"}
 }

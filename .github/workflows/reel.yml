@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       name:
-        description: "Script name in the reels folder, such as 2026-12-25"
+        description: "Script name in the reels folder, such as 2026-12-25, or auto = the one due now"
         required: true
       mode:
         description: "preview = only make the video, post = make and post it"

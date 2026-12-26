@@ -538,10 +538,29 @@ def manual(cfg):
         sys.exit(1)
 
 
+def due_reel(cfg, done, t):
+    """The first of today's reels whose time has come and is not fully posted yet, or None. Used by outside timers (name = auto)."""
+    if any(v.get("at") and t - datetime.fromisoformat(v["at"]) < timedelta(minutes=cfg["reel_gap_minutes"])
+           and v.get("facebook") and v.get("instagram") for v in done.values()):
+        return None
+    for n, hour in enumerate(cfg["reel_hours"], 1):
+        name = f"{t:%Y-%m-%d}-{n}"
+        mine = done.get(name, {})
+        if t.hour >= hour and not (mine.get("facebook") and mine.get("instagram")) and os.path.exists(os.path.join(HERE, "reels", name + ".json")):
+            return name
+    return None
+
+
 def reel_job(cfg):
     """Makes reels/<name>.json into a video. REEL_MODE=post also posts it: once per name, a few reels a day."""
     import reel
     name, post = env("REEL_NAME"), env("REEL_MODE") == "post"
+    if name == "auto":
+        book = os.path.join(HERE, "reels", "done.json")
+        name = due_reel(cfg, json.load(open(book, encoding="utf-8")) if os.path.exists(book) else {}, now())
+        if not name:
+            return print("No reel is due now: nothing to do")
+        print("Due now:", name)
     if not re.fullmatch(r"[a-z0-9_-]+", name):
         raise SystemExit("Give the script's name, such as 2026-12-25")
     with open(os.path.join(HERE, "reels", name + ".json"), encoding="utf-8") as f:
