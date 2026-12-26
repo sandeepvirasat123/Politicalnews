@@ -232,11 +232,29 @@ class Graph:
             time.sleep(6)
         return s["video_id"]
 
-    def ig_reel(self, path, caption):
+    def ig_reel(self, path, caption, fb_video=None):
+        """Direct upload first; if Instagram refuses the file, it fetches the same video from Facebook."""
+        try:
+            return self._ig_direct(path, caption)
+        except RuntimeError as e:
+            if not fb_video:
+                raise
+            print("  Instagram direct upload failed, using the Facebook copy:", str(e)[:150])
+        url = self.call("GET", fb_video, "Facebook video link", params={"fields": "source"}).get("source")
+        if not url:
+            raise RuntimeError("Facebook gave no link to the video")
+        cid = self.call("POST", f"{self.ig}/media", "Instagram reel from link", data={
+            "media_type": "REELS", "video_url": url, "caption": caption[:2200], "share_to_feed": "true"})["id"]
+        return self._ig_publish(cid, 60)
+
+    def _ig_direct(self, path, caption):
         c = self.call("POST", f"{self.ig}/media", "Instagram reel start", data={
             "media_type": "REELS", "upload_type": "resumable", "caption": caption[:2200], "share_to_feed": "true"})
         self._send_file(c["uri"], path, "Instagram reel upload")
-        return self._ig_publish(c["id"], 60)
+        try:
+            return self._ig_publish(c["id"], 60)
+        except RuntimeError as e:
+            raise SystemExit(f"Instagram reel: {e}. Not tried again, so it cannot post twice.") from None
 
     def instagram(self, image_url, caption):
         cid = self.call("POST", f"{self.ig}/media", "Instagram upload", data={"image_url": image_url, "caption": caption})["id"]
@@ -550,7 +568,7 @@ def reel_job(cfg):
     failed = []
     for key, fn in (("facebook", lambda: g.fb_reel("reel_out.mp4", r["caption"])),
                     ("comment", lambda: g.comment(mine["facebook"], r)),
-                    ("instagram", lambda: g.ig_reel("reel_out.mp4", r["caption"]))):
+                    ("instagram", lambda: g.ig_reel("reel_out.mp4", r["caption"], mine.get("facebook")))):
         if mine.get(key):
             continue
         try:
