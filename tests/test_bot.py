@@ -43,7 +43,7 @@ class FakeNet:
         elif "instagram_business" in p: j = {"id": "PG", "name": "KDT", "instagram_business_account": {"id": "IG", "username": s.user}}
         elif url.endswith("/photos"): j = {"id": "123"}
         elif p == "images": j = {"images": [{"width": 1080, "source": "http://cdn/x.jpg"}]}
-        elif p == "status_code": j = {"status_code": "FINISHED"}
+        elif p.startswith("status_code"): j = {"status_code": "FINISHED"}
         elif url.endswith("/media") and not s.ig_ok: ok, j = False, {"error": {"message": "bad"}}
         else: j = {"id": "9"}
         return mock.Mock(ok=ok, status_code=200 if ok else 400, json=lambda: j, text="")
