@@ -131,3 +131,8 @@ def test_long_description():
     assert "फॉलो करें" not in bot.captions(cfg, s | {"category": "crime"})[0]
     page = '<script type="application/ld+json">{"@graph":[{"@type":"NewsArticle","articleBody":"<p>पूरा लेख</p>"}]}</script>'
     with mock.patch.object(bot.requests, "get", lambda *a, **k: mock.Mock(text=page, raise_for_status=lambda: None)): assert bot.article_text("http://x") == "पूरा लेख"
+def test_copied_point_is_dropped():
+    it = {"title": "बारिश", "summary": LONG, "source": "X", "link": "http://x/1"}
+    d = SAFE | {"points": [LONG[:120], "बादल अगले दिन भी बने रह सकते हैं, ऐसा अनुमान है।"]}
+    with mock.patch.object(writer, "ask", side_effect=[d, {"ok": True}]): s, _ = writer.write_story(cfg, it)
+    assert s and len(s["points"]) == 1
