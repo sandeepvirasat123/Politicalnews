@@ -113,6 +113,7 @@ def test_useful_comes_first():
     st = os.path.join(tempfile.mkdtemp(), "s.json"); one = cfg | {"feeds": cfg["feeds"][:1], "mix": bot.load_cfg()["mix"]}
     net = FakeNet(); go(net, lambda: bot.run(one), state=st)
     assert net.n("media_publish") == 1 and net.issue is None   # everyday story posted, no politics draft yet
+@mock.patch.object(bot.os.path, "exists", lambda p: "2026-12-26-" in p)   # the scripts of that day exist
 def test_due_reel():
     from datetime import datetime
     t = lambda h, d="2026-12-26": datetime.fromisoformat(f"{d}T{h}:00+05:30")
