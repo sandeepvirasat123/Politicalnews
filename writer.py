@@ -157,8 +157,11 @@ def _write(cfg, item, note):
     extra = numbers(out) - numbers(src)
     if extra:
         return None, f"numbers not in source: {sorted(extra)}"
-    if copied(out, src):
+    # a point that copies the article is dropped; a headline or summary that copies means a new try
+    s["points"] = [p for p in s["points"] if not copied(p, src)]
+    if copied(" ".join([s["headline"], s["summary"], s["other_side"]]), src):
         return None, "too close to source wording"
+    out = " ".join([s["headline"], s["summary"], s["other_side"]] + s["points"])
     if CLICKBAIT.search(out):
         return None, "clickbait"
     v = ask(cfg, CHECK, f"SOURCE:\n{src[:4500]}\n\nSUMMARY:\n{out}")
