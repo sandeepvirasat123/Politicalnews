@@ -4,6 +4,7 @@ import base64
 import hashlib
 import html
 import json
+import math
 import os
 import re
 import sys
@@ -76,6 +77,21 @@ def parse_feed(raw, name):
     return out
 
 
+def parse_sitemap(raw, name):
+    """A paper's own list of new stories (made for Google News). It is minutes fresh, but has only title, link and time."""
+    out = []
+    for b in re.findall(r"<url>(.*?)</url>", raw.decode("utf-8", "ignore"), re.S):
+        g = lambda k: clean(re.sub(r"<!\[CDATA\[|\]\]>", "", (re.search(rf"<{k}>(.*?)</{k}>", b, re.S) or ["", ""])[1]))
+        try:
+            d = datetime.fromisoformat(g("news:publication_date").replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if g("news:title") and g("loc").startswith("http") and "/videoshow/" not in g("loc"):
+            out.append({"source": name, "title": g("news:title"), "summary": "", "link": g("loc"),
+                        "date": d if d.tzinfo else d.replace(tzinfo=IST)})
+    return out
+
+
 def key(it):
     return hashlib.sha1(it["link"].split("?")[0].encode()).hexdigest()[:16]
 
@@ -111,13 +127,47 @@ def same_story(a, b):
     return len(a & b) >= 0.55 * max(1, min(len(a), len(b)))
 
 
-def candidates(cfg, state, log=True):
+COMMON = set("""का की के को में से पर ने और है हैं था थे थी हुआ हुई हुए होगा होगी होंगे एक दो तीन यह वह इस उस अब तक भी ही तो या कि जो क्या कैसे क्यों
+लिए बाद साथ आज कल नया नए नई गया गई गए कर करने किया दिया दी मिली मिला मिलेगा मिलेगी बड़ा बड़ी बड़े लोग लोगों साल दिन news live updates today""".split())
+
+
+def related(a, b):
+    """Two headlines, usually from two papers, about the same event."""
+    a, b = set(writer.words(a)) - COMMON, set(writer.words(b)) - COMMON
+    return len(a & b) >= 4 and len(a & b) >= 0.5 * min(len(a), len(b))
+
+
+def age_min(it):
+    return (now() - it["date"]).total_seconds() / 60
+
+
+def official_dates(items, state):
+    """RBI writes 12:00 on everything, so its stories count from the moment we first see them."""
+    known = state.get("first")
+    first = state.setdefault("first", {})
+    for it in items:
+        k = key(it)
+        if k not in first:
+            first[k] = (now() if known is not None else now() - timedelta(days=9)).isoformat(timespec="minutes")
+        it["date"] = datetime.fromisoformat(first[k])
+    keep = {key(it) for it in items}
+    state["first"] = {k: v for k, v in first.items() if k in keep}
+
+
+def candidates(cfg, state, log=True, pool=None):
+    """Usable stories. pool, if given, is filled with every recent story, used to see what other papers report."""
     per_feed = []
     for f in cfg["feeds"]:
         try:
             r = requests.get(f["url"], headers=UA, timeout=30)
             r.raise_for_status()
-            items = parse_feed(r.content, f["name"])
+            items = (parse_sitemap if f.get("sitemap") else parse_feed)(r.content, f["name"])
+            if f.get("only"):
+                items = [it for it in items if re.search(f["only"], it["title"], re.I)]
+            if f.get("official"):
+                official_dates(items, state)
+            items = [it | {"wide": bool(f.get("sitemap")), "official": bool(f.get("official"))} for it in items
+                     if it["date"] <= now() + timedelta(minutes=5)]  # a time in the future is a mistake
         except Exception as e:  # noqa: BLE001 - one broken feed must not stop the others
             print(f"  feed problem: {f['url']}: {str(e)[:120]}")
             continue
@@ -125,10 +175,13 @@ def candidates(cfg, state, log=True):
         newest = max((it["date"] for it in items), default=None)
         for it in sorted(items, key=lambda x: x["date"], reverse=True):
             text = f"{it['title']} {it['summary']}".lower()
+            if pool is not None and age_min(it) < 360:
+                pool.append(it)
             bad = ("old" if now() - it["date"] > timedelta(hours=cfg["max_age_hours"]) else
-                   "short" if len(it["summary"]) < cfg["min_source_chars"] else
+                   "short" if not it["wide"] and len(it["summary"]) < cfg["min_source_chars"] else
                    "skipped word" if any(w in text for w in cfg["always_skip"]) else
-                   "seen" if key(it) in state["seen"] or any(same_story(it["title"], t) for t in state["titles"]) else "")
+                   "seen" if key(it) in state["seen"] or any(same_story(it["title"], t) for t in state["titles"])
+                   or any(related(it["title"], t) for t in state["titles"][-30:]) else "")
             if bad:
                 why[bad] += 1
                 continue
@@ -143,6 +196,45 @@ def candidates(cfg, state, log=True):
         out += [g[i] for g in per_feed if i < len(g)]
         i += 1
     return out
+
+
+def choose(cfg, state, mix, items, pool, slow_ok):
+    """The order to try. First the fast lane: just published and either useful or reported by several papers.
+    Then, only when the page has been quiet for a while (slow_ok), the best of the last hours."""
+    done, fast, slow = set(), [], []
+    order = sorted(cfg["mix"], key=lambda k: (mix.get(k, 0) + 0.5) / cfg["mix"][k])
+    for it in items:
+        if key(it) in done:
+            continue
+        done.add(key(it))
+        it["group"] = writer.guess_group(f"{it['title']} {it['summary']}")
+        fresh = age_min(it) <= cfg["fast_minutes"]
+        if not fresh and not slow_ok:
+            continue
+        it["others"] = [o for o in pool if o["source"] != it["source"] and related(it["title"], o["title"])]
+        n = 1 + len({o["source"] for o in it["others"]})
+        local = it["wide"] and re.match(r"[A-Za-z-]+( [A-Za-z-]+)? News\b", it["title"])  # a town page
+        strong = n >= 2 or it["official"]
+        if it["wide"] and not strong and (local or it["group"] != "useful"):
+            continue
+        # crime, party politics, deaths: only big stories, and after the useful ones (they wait for the owner's OK anyway)
+        heavy = writer.has(it["title"], [w for w in writer.SENSITIVE if w not in writer.ROUTINE + writer.GOVT_FINE] + writer.CRIME)
+        if heavy and n < 3 and (fresh or it["wide"]):
+            continue
+        if fresh and (strong or it["group"] == "useful"):
+            it["lane"] = "fast"
+            fast.append((heavy, -(2 * min(n - 1, 2) + 2 * (it["group"] == "useful") + 2 * it["official"]), age_min(it), it))
+        elif slow_ok:
+            it["lane"] = "slow"
+            slow.append((order.index(it["group"]), -min(n, 3), age_min(it), it))
+    pick = lambda x: x[:-1]
+    return [x[-1] for x in sorted(fast, key=pick)] + [x[-1] for x in sorted(slow, key=pick)]
+
+
+def allowed_now(cfg, limit, t=None):
+    """Part of the day's limit that may be used by this hour, so the evening always has posts left."""
+    h = (t or now()).hour
+    return math.ceil(limit * next((p for until, p in cfg["pace"] if h < until), 1))
 
 
 def silent(cfg, t=None):
@@ -307,6 +399,24 @@ def gh(method, path, **kw):
     return r.json()
 
 
+def confirmed(cfg, s, it):
+    """Routine government news goes out alone only if a second paper's article says the same."""
+    for o in sorted(it["others"], key=lambda o: o["date"], reverse=True)[:2]:
+        text = f"{o['title']}\n{o['summary']}\n{article_text(o['link'])}"
+        if len(text) < 300:
+            continue
+        try:
+            ok, why = writer.agrees(cfg, s, text)
+        except Exception as e:  # noqa: BLE001 - no answer means no: the owner decides
+            print("  second source check failed:", e)
+            return False
+        print(f"  second source {o['source']}: {'agrees' if ok else 'does not confirm: ' + why}")
+        if ok:
+            s["source"] += f", {o['source']}"
+            return True
+    return False
+
+
 def open_draft(cfg, g, s, jpeg):
     fb, _ = captions(cfg, s)
     img = ""
@@ -377,7 +487,9 @@ def run(cfg, preview=False):
     day = state["days"].setdefault(now().strftime("%Y-%m-%d"), {"auto": 0, "drafts": 0})
     last = state.get("last_story")
     if not preview and last and now() - datetime.fromisoformat(last) < timedelta(minutes=cfg["min_gap_minutes"]):
-        return print(f"Last story was at {last[11:16]}, less than {cfg['min_gap_minutes']} minutes ago. Another timer already ran: nothing to do.")
+        return print(f"Last story was at {last[11:16]}, less than {cfg['min_gap_minutes']} minutes ago: nothing to do.")
+    if not preview and not cfg["post_hours"][0] <= now().hour < cfg["post_hours"][1]:
+        return print("Night: nothing is posted now.")
     mix = day.setdefault("mix", {})
     g = None
     if not preview:
@@ -405,17 +517,21 @@ def run(cfg, preview=False):
                 if r["tries"] < 3:
                     keep.append(r)
         state["link_retry"] = keep
-    room = {"auto": min(cfg["auto_posts_per_run"], cfg["auto_posts_per_day"] - day["auto"]),
-            "drafts": min(cfg["drafts_per_run"], cfg["drafts_per_day"] - day["drafts"])}
+    room = {"auto": min(cfg["auto_posts_per_run"], allowed_now(cfg, cfg["auto_posts_per_day"]) - day["auto"]),
+            "drafts": min(cfg["drafts_per_run"], allowed_now(cfg, cfg["drafts_per_day"]) - day["drafts"])}
     if preview:
         room = {"auto": 1, "drafts": 1}  # a preview posts nothing, so the day's limit does not matter
     tries, failed = 0, False
-    # the group that is furthest behind its share today comes first
-    order = sorted(cfg["mix"], key=lambda k: (mix.get(k, 0) + 0.5) / cfg["mix"][k])
-    print("Order now:", ", ".join(order))
-    todo = sorted(candidates(cfg, state), key=lambda x: order.index(writer.guess_group(f"{x['title']} {x['summary']}")))
+    slow_ok = preview or not last or now() - datetime.fromisoformat(last) >= timedelta(minutes=cfg["slow_gap_minutes"])
+    pool, todo = [], []
+    if room["auto"] > 0:
+        items = candidates(cfg, state, pool=pool)
+        todo = choose(cfg, state, mix, items, pool, slow_ok)
+    else:
+        print("The posts for this part of the day are used up.")
+    print(f"To try: {sum(x['lane'] == 'fast' for x in todo)} fast, {sum(x['lane'] == 'slow' for x in todo)} normal")
     for it in todo:
-        if tries >= 8 or room["auto"] <= 0:
+        if tries >= cfg["tries_per_run"] or room["auto"] <= 0:
             break
         # do not spend an AI call on a story there is no room for
         raw = f"{it['title']} {it['summary']}"
@@ -424,9 +540,13 @@ def run(cfg, preview=False):
         if any(same_story(it["title"], t) for t in state["titles"]):
             continue
         tries += 1
-        print(f"- {it['title'][:90]}")
+        print(f"- [{it['lane']}, {age_min(it):.0f} min old, {it['source']} + {len({o['source'] for o in it['others']})} more] {it['title'][:90]}")
         it["body"] = article_text(it["link"])
         print(f"  article text: {len(it['body'])} letters")
+        if it["wide"] and len(it["body"]) < 200:  # a sitemap story has nothing else to go on
+            print("  skipped: the paper gives too little text")
+            state["seen"].append(key(it))
+            continue
         try:
             s, why = writer.write_story(cfg, it)
         except Exception as e:  # noqa: BLE001 - AI down or limit reached: stop, try again next hour
@@ -437,11 +557,19 @@ def run(cfg, preview=False):
             print("  skipped:", why)
             state["seen"].append(key(it))
             continue
+        if s["needs_ok"] and s.get("routine_gov") and day.get("govt", 0) < cfg["auto_govt_per_day"] and confirmed(cfg, s, it):
+            s["needs_ok"], s["govt"] = False, True
+        if s["needs_ok"] and s["category"] == "other" and not s["political"]:
+            print("  skipped: gossip or unclear subject")
+            state["seen"].append(key(it))
+            continue
         kind = "drafts" if s["needs_ok"] else "auto"
         if s["political"] and silent(cfg):
             print("  skipped: election silence period")
+            state["seen"].append(key(it))
             continue
         if room[kind] <= 0:
+            state["seen"].append(key(it))  # or the next run would pay for the same AI answer again
             continue
         try:
             jpeg = poster.make_poster(s, cfg, hindi_date(now()))
@@ -458,11 +586,15 @@ def run(cfg, preview=False):
             continue
         # remembered BEFORE posting: after a timeout we would rather miss a post than post twice
         state["seen"].append(key(it))
-        state["titles"].append(it["title"])
+        state["titles"] += [it["title"], s["headline"]]
         day[kind] += 1
+        if s.get("govt"):
+            day["govt"] = day.get("govt", 0) + 1
         g_name = writer.group_of(s["category"], s["political"])
         mix[g_name] = mix.get(g_name, 0) + 1
-        state["last_story"] = now().isoformat()
+        if kind == "auto":
+            state["last_story"] = now().isoformat()
+            day.setdefault("minutes_old", []).append(round(age_min(it)))
         save_state(state)
         try:
             if kind == "drafts":
