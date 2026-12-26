@@ -113,6 +113,19 @@ def test_useful_comes_first():
     st = os.path.join(tempfile.mkdtemp(), "s.json"); one = cfg | {"feeds": cfg["feeds"][:1], "mix": bot.load_cfg()["mix"]}
     net = FakeNet(); go(net, lambda: bot.run(one), state=st)
     assert net.n("media_publish") == 1 and net.issue is None   # everyday story posted, no politics draft yet
+def test_due_reel():
+    from datetime import datetime
+    t = lambda h, d="2026-12-26": datetime.fromisoformat(f"{d}T{h}:00+05:30")
+    c = cfg | {"reel_hours": [9, 13, 19], "reel_gap_minutes": 150}
+    full = lambda h: {"facebook": "1", "instagram": "2", "at": t(h).isoformat()}
+    assert bot.due_reel(c, {}, t("08:59")) is None
+    assert bot.due_reel(c, {}, t("09:20")) == "2026-12-26-1"
+    assert bot.due_reel(c, {"2026-12-26-1": full("09:20")}, t("11:00")) is None          # too soon
+    assert bot.due_reel(c, {"2026-12-26-1": full("09:20")}, t("12:30")) is None          # second not due yet
+    assert bot.due_reel(c, {"2026-12-26-1": full("09:20")}, t("13:20")) == "2026-12-26-2"
+    half = {"2026-12-26-1": {"facebook": "1", "at": t("09:20").isoformat()}}
+    assert bot.due_reel(c, half, t("10:20")) == "2026-12-26-1"                           # finish a half-posted reel
+    assert bot.due_reel(c, {}, t("20:00", "2030-01-01")) is None                         # no script that day
 def test_reel_rules():
     import copy, reel
     ex = json.load(open(os.path.join(os.path.dirname(bot.__file__), "reels", "example.json"), encoding="utf-8"))
