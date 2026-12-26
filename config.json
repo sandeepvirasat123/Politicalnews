@@ -1,40 +1,197 @@
 {
-  "brand": "खबर दोनों तरफ",
-  "tagline": "अच्छी भी, बुरी भी, पर सच्ची",
-  "instagram_username": "khabardonotaraf",
-  "graph_version": "v25.0",
-  "gemini_models": ["gemini-flash-lite-latest", "gemini-flash-latest"],
-  "feeds": [
-    {"name": "Live Hindustan", "url": "https://api.livehindustan.com/feeds/rss/business/rssfeed.xml"},
-    {"name": "Live Hindustan", "url": "https://api.livehindustan.com/feeds/rss/career/rssfeed.xml"},
-    {"name": "Amar Ujala", "url": "https://www.amarujala.com/rss/utility.xml"},
-    {"name": "Amar Ujala", "url": "https://www.amarujala.com/rss/jobs.xml"},
-    {"name": "Amar Ujala", "url": "https://www.amarujala.com/rss/education.xml"},
-    {"name": "TV9 Hindi", "url": "https://www.tv9hindi.com/business/feed"},
-    {"name": "TV9 Hindi", "url": "https://www.tv9hindi.com/education/feed"},
-    {"name": "TV9 Hindi", "url": "https://www.tv9hindi.com/technology/feed"},
-    {"name": "ABP News", "url": "https://www.abplive.com/education/feed"},
-    {"name": "NDTV", "url": "https://feeds.feedburner.com/ndtvkhabar-business"},
-    {"name": "Live Hindustan", "url": "https://api.livehindustan.com/feeds/rss/uttar-pradesh/rssfeed.xml"},
-    {"name": "TV9 Hindi", "url": "https://www.tv9hindi.com/state/uttar-pradesh/feed"},
-    {"name": "NDTV", "url": "https://feeds.feedburner.com/ndtvkhabar-latest"},
-    {"name": "BBC Hindi", "url": "https://feeds.bbci.co.uk/hindi/rss.xml"}
+ "brand": "खबर दोनों तरफ",
+ "tagline": "अच्छी भी, बुरी भी, पर सच्ची",
+ "instagram_username": "khabardonotaraf",
+ "graph_version": "v25.0",
+ "gemini_models": [
+  "gemini-flash-lite-latest",
+  "gemini-flash-latest"
+ ],
+ "feeds": [
+  {
+   "name": "Live Hindustan",
+   "url": "https://api.livehindustan.com/feeds/rss/business/rssfeed.xml"
+  },
+  {
+   "name": "Live Hindustan",
+   "url": "https://api.livehindustan.com/feeds/rss/career/rssfeed.xml"
+  },
+  {
+   "name": "Amar Ujala",
+   "url": "https://www.amarujala.com/rss/utility.xml"
+  },
+  {
+   "name": "Amar Ujala",
+   "url": "https://www.amarujala.com/rss/jobs.xml"
+  },
+  {
+   "name": "Amar Ujala",
+   "url": "https://www.amarujala.com/rss/education.xml"
+  },
+  {
+   "name": "TV9 Hindi",
+   "url": "https://www.tv9hindi.com/business/feed"
+  },
+  {
+   "name": "TV9 Hindi",
+   "url": "https://www.tv9hindi.com/education/feed"
+  },
+  {
+   "name": "TV9 Hindi",
+   "url": "https://www.tv9hindi.com/technology/feed"
+  },
+  {
+   "name": "ABP News",
+   "url": "https://www.abplive.com/education/feed"
+  },
+  {
+   "name": "NDTV",
+   "url": "https://feeds.feedburner.com/ndtvkhabar-business"
+  },
+  {
+   "name": "Live Hindustan",
+   "url": "https://api.livehindustan.com/feeds/rss/uttar-pradesh/rssfeed.xml"
+  },
+  {
+   "name": "TV9 Hindi",
+   "url": "https://www.tv9hindi.com/state/uttar-pradesh/feed"
+  },
+  {
+   "name": "NDTV",
+   "url": "https://feeds.feedburner.com/ndtvkhabar-latest"
+  },
+  {
+   "name": "BBC Hindi",
+   "url": "https://feeds.bbci.co.uk/hindi/rss.xml"
+  },
+  {
+   "name": "Dainik Jagran",
+   "url": "https://www.jagran.com/news-sitemap.xml",
+   "sitemap": true
+  },
+  {
+   "name": "Aaj Tak",
+   "url": "https://www.aajtak.in/rssfeeds/news-sitemap.xml",
+   "sitemap": true
+  },
+  {
+   "name": "Amar Ujala",
+   "url": "https://www.amarujala.com/sitemap-news-v1.xml",
+   "sitemap": true
+  },
+  {
+   "name": "Live Hindustan",
+   "url": "https://www.livehindustan.com/news-sitemap.xml",
+   "sitemap": true
+  },
+  {
+   "name": "Navbharat Times",
+   "url": "https://navbharattimes.indiatimes.com/staticsitemap/nbt/news/sitemap-48hours.xml",
+   "sitemap": true
+  },
+  {
+   "name": "RBI",
+   "url": "https://rbi.org.in/pressreleases_rss.xml",
+   "official": true,
+   "only": "monetary policy|repo|customer|upi|kyc|digital payment|atm|bank note|banknote|₹|holiday|fraud|deposit insurance|gold loan|loan"
+  }
+ ],
+ "max_age_hours": 6,
+ "min_source_chars": 90,
+ "auto_posts_per_run": 1,
+ "auto_posts_per_day": 10,
+ "drafts_per_run": 1,
+ "drafts_per_day": 3,
+ "min_gap_minutes": 40,
+ "fast_minutes": 30,
+ "slow_gap_minutes": 100,
+ "tries_per_run": 5,
+ "auto_govt_per_day": 3,
+ "post_hours": [
+  6,
+  23
+ ],
+ "pace": [
+  [
+   10,
+   0.3
   ],
-  "max_age_hours": 8,
-  "min_source_chars": 90,
-  "auto_posts_per_run": 1,
-  "auto_posts_per_day": 6,
-  "drafts_per_run": 1,
-  "drafts_per_day": 3,
-  "min_gap_minutes": 40,
-  "mix": {"useful": 70, "good_up": 20, "politics": 10},
-  "draft_valid_hours": 18,
-  "auto_categories": ["money", "scheme", "jobs", "tech", "weather", "sports", "business", "education", "science", "good_news"],
-  "always_skip": ["exit poll", "एग्जिट पोल", "एग्ज़िट पोल", "opinion poll", "ओपिनियन पोल", "सट्टा", "satta", "betting", "राशिफल", "मल्टीबैगर", "टारगेट प्राइस", "शेयर खरीद", "स्टॉक टिप", "multibagger", "target price", "क्रिप्टो", "बिटकॉइन", "horoscope", "प्रायोजित", "sponsored", "live updates", "लाइव अपडेट"],
-  "silence_windows": [],
-  "follow_line": "👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।",
-  "reels_per_day": 3,
-  "reel_gap_minutes": 150, "reel_hours": [9, 13, 19],
-  "brand_tag": "#KhabarDonoTaraf",
-  "category_tags": {"money": "#PaisaKiBaat", "scheme": "#SarkariYojana", "jobs": "#SarkariNaukri", "tech": "#TechTips", "politics": "#IndianPolitics", "election": "#Election2027", "crime": "#HindiNews", "weather": "#WeatherUpdate", "sports": "#SportsNews", "business": "#BusinessNews", "education": "#EducationNews", "science": "#ScienceNews", "good_news": "#GoodNews", "world": "#WorldNews", "other": "#HindiNews"}
+  [
+   14,
+   0.5
+  ],
+  [
+   18,
+   0.7
+  ]
+ ],
+ "mix": {
+  "useful": 70,
+  "good_up": 20,
+  "politics": 10
+ },
+ "draft_valid_hours": 18,
+ "auto_categories": [
+  "money",
+  "scheme",
+  "jobs",
+  "tech",
+  "weather",
+  "sports",
+  "business",
+  "education",
+  "science",
+  "good_news"
+ ],
+ "always_skip": [
+  "exit poll",
+  "एग्जिट पोल",
+  "एग्ज़िट पोल",
+  "opinion poll",
+  "ओपिनियन पोल",
+  "सट्टा",
+  "satta",
+  "betting",
+  "राशिफल",
+  "मल्टीबैगर",
+  "टारगेट प्राइस",
+  "शेयर खरीद",
+  "स्टॉक टिप",
+  "multibagger",
+  "target price",
+  "क्रिप्टो",
+  "बिटकॉइन",
+  "horoscope",
+  "प्रायोजित",
+  "sponsored",
+  "live updates",
+  "लाइव अपडेट"
+ ],
+ "silence_windows": [],
+ "follow_line": "👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।",
+ "reels_per_day": 3,
+ "reel_gap_minutes": 150,
+ "reel_hours": [
+  9,
+  13,
+  19
+ ],
+ "brand_tag": "#KhabarDonoTaraf",
+ "category_tags": {
+  "money": "#PaisaKiBaat",
+  "scheme": "#SarkariYojana",
+  "jobs": "#SarkariNaukri",
+  "tech": "#TechTips",
+  "politics": "#IndianPolitics",
+  "election": "#Election2027",
+  "crime": "#HindiNews",
+  "weather": "#WeatherUpdate",
+  "sports": "#SportsNews",
+  "business": "#BusinessNews",
+  "education": "#EducationNews",
+  "science": "#ScienceNews",
+  "good_news": "#GoodNews",
+  "world": "#WorldNews",
+  "other": "#HindiNews"
+ }
 }

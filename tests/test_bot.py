@@ -4,7 +4,7 @@ from email.utils import format_datetime
 from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import bot, writer, poster
-cfg = bot.load_cfg() | {"min_gap_minutes": 0, "mix": {"politics": 98, "useful": 1, "good_up": 1}}
+cfg = bot.load_cfg() | {"min_gap_minutes": 0, "slow_gap_minutes": 0, "post_hours": [0, 24], "pace": [], "drafts_per_day": 3, "mix": {"politics": 98, "useful": 1, "good_up": 1}}
 SAFE = {"headline": "लखनऊ में बारिश से मौसम हुआ सुहाना", "summary": "राजधानी में सुबह से हल्की बारिश हुई और तापमान गिरकर 18 डिग्री पर आ गया। मौसम विभाग ने कल भी बादल रहने का अनुमान दिया है।", "other_side": "", "category": "weather", "sensitive": False, "tags": ["Lucknow Rain"]}
 POL = {"headline": "सड़क योजना पर दो दलों में बहस तेज", "summary": "एक दल ने दावा किया कि नई सड़क योजना से गांवों को लाभ मिलेगा। दूसरे दल ने इसके बजट पर सवाल उठाए हैं।", "other_side": "दूसरे दल का कहना है कि पुराने काम अभी अधूरे हैं।", "category": "politics", "sensitive": True, "tags": ["UPNews"]}
 def item(title, desc, link, hours=1):
@@ -150,3 +150,50 @@ def test_copied_point_is_dropped():
     d = SAFE | {"points": [LONG[:120], "बादल अगले दिन भी बने रह सकते हैं, ऐसा अनुमान है।"]}
     with mock.patch.object(writer, "ask", side_effect=[d, {"ok": True}]): s, _ = writer.write_story(cfg, it)
     assert s and len(s["points"]) == 1
+def story(title, mins, src, wide=True, official=False, link=None):
+    return {"title": title, "summary": "", "source": src, "link": link or f"http://{src}/{abs(hash(title))}", "date": bot.now() - timedelta(minutes=mins), "wide": wide, "official": official}
+A1 = story("सुप्रीम कोर्ट के रिटायर्ड जज पंकज मित्थल बने उत्तर प्रदेश के नए लोकायुक्त", 12, "Dainik Jagran")
+A2 = story("सुप्रीम कोर्ट के रिटायर्ड जज पंकज मित्थल बने यूपी के नए लोकायुक्त, आदेश जारी", 50, "Navbharat Times")
+def test_related_headlines():
+    assert bot.related(A1["title"], A2["title"])
+    assert not bot.related("छत्तीसगढ़ के बिलासपुर में दर्दनाक हादसा, पानी की बाल्टी में डूबने से एक साल की बच्ची की मौत", "Ghazipur News पिकअप की चपेट में आने से बालक की मौत")
+    assert not bot.related("पुरानी पेंशन के लंबित मामलों पर 15 दिन में होगा फैसला", "Jalaun News कुत्तों ने एक दिन में 15 को काटा")
+def test_fast_lane_choice():
+    use = story("बिजली बिल समाधान योजना 1 जनवरी से लागू होगी", 20, "Dainik Jagran")
+    town = story("Mau News कबड्डी में मधुबन की छात्राओं की टीम जीती", 3, "Amar Ujala")
+    lone = story("मेले में पहुंचे हजारों पर्यटक, बाजार सजे", 5, "Aaj Tak")
+    old = story("पीएफ खाते पर ब्याज की नई दर घोषित हुई", 200, "Dainik Jagran")
+    items = [town, lone, old, use, A1]; pool = items + [A2]
+    got = bot.choose(cfg, {}, {}, [dict(x) for x in items], pool, False)
+    assert [g["title"] for g in got] == [A1["title"], use["title"]] or [g["title"] for g in got] == [use["title"], A1["title"]]
+    got = bot.choose(cfg, {}, {}, [dict(x) for x in items], pool, True)
+    assert got[-1]["title"] == old["title"] and got[-1]["lane"] == "slow" and len(got) == 3   # town page and lone story never
+def test_pace_and_night():
+    from datetime import datetime
+    c = bot.load_cfg(); t = lambda h: datetime(2026, 12, 27, h, 5, tzinfo=bot.IST)
+    assert [bot.allowed_now(c, 10, t(h)) for h in (7, 11, 15, 20)] == [3, 5, 7, 10] and bot.allowed_now(c, 3, t(7)) == 1
+    net = FakeNet(); st = os.path.join(tempfile.mkdtemp(), "s.json")
+    with mock.patch.object(bot, "now", lambda: t(3)): go(net, lambda: bot.run(c), state=st)
+    assert not net.calls
+def test_sitemap_and_rbi():
+    x = '<urlset><url><loc>http://j/1.html</loc><news:news><news:publication_date>2026-12-27T01:10:00+05:30</news:publication_date><news:title><![CDATA[नई खबर &amp; काम]]></news:title></news:news></url><url><loc>http://j/videoshow/2</loc><news:publication_date>2026-12-27T01:10:00+05:30</news:publication_date><news:title>x</news:title></url></urlset>'
+    got = bot.parse_sitemap(x.encode(), "J"); assert len(got) == 1 and got[0]["title"] == "नई खबर & काम"
+    st, a, b = {}, story("RBI UPI rule", 900, "RBI", link="http://r/1"), story("RBI KYC rule", 900, "RBI", link="http://r/2")
+    bot.official_dates([a], st); assert bot.age_min(a) > 1000                 # what was already there is old
+    bot.official_dates([a, b], st); assert bot.age_min(b) < 2 and bot.age_min(a) > 1000
+GOV = {"headline": "यूपी सरकार ने बिजली बिल में छूट की तारीख तय की", "summary": "उत्तर प्रदेश सरकार ने बताया कि बिजली बिल में छूट का लाभ अगले महीने से मिलेगा। उपभोक्ता केंद्र पर पंजीकरण करा सकेंगे।", "other_side": "", "category": "politics", "sensitive": True, "routine_government": True, "tags": ["UttarPradesh"]}
+def gov_run(d, agree, others=True):
+    body = "बिजली विभाग के मुताबिक पुराने बकाये वाले परिवारों के लिए राहत अगले माह शुरू की जाएगी और शिविर लगाए जाएंगे। " * 6
+    it = story("बिजली बिल बकाये पर राहत का ऐलान, शिविर लगेंगे", 9, "Dainik Jagran"); o = story("बिजली बिल बकाये पर राहत का ऐलान हुआ, शिविर तय", 30, "Amar Ujala")
+    def ask(c, system, user): return {"ok": True} if system is writer.CHECK else {"ok": agree} if system is writer.AGREE else dict(d)
+    def cand(c, s, log=True, pool=None): pool += [it, o] if others else [it]; return [dict(it)]
+    net = FakeNet(); st = os.path.join(tempfile.mkdtemp(), "s.json")
+    with mock.patch.object(bot, "candidates", cand), mock.patch.object(bot, "article_text", lambda l: body), mock.patch.dict(os.environ, ENV), mock.patch.object(bot.requests, "request", net.request), mock.patch.object(writer, "ask", ask), mock.patch.object(bot, "STATE", st): bot.run(cfg)
+    return net.n("media_publish"), bool(net.issue)
+def test_routine_government():
+    assert gov_run(GOV, True) == (1, False)                                   # confirmed by a second paper: goes out
+    assert gov_run(GOV, False) == (0, True) and gov_run(GOV, True, False) == (0, False)   # not confirmed: waits; one paper only: not even tried
+    assert gov_run(GOV | {"summary": GOV["summary"] + " भाजपा ने इसे सराहा।"}, True) == (0, True)       # any party: waits
+    assert gov_run(GOV | {"summary": GOV["summary"] + " समाजवादी पार्टी ने सवाल उठाए।"}, True) == (0, True)
+    assert gov_run(GOV | {"summary": GOV["summary"] + " एक आरोपी गिरफ्तार हुआ।"}, True) == (0, True)
+    assert gov_run(GOV | {"category": "crime"}, True) == (0, True) and gov_run(GOV | {"routine_government": False}, True) == (0, True)
