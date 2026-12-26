@@ -1,52 +1,22 @@
-import re,requests,bot
-from datetime import datetime,timedelta
-F="""https://rbi.org.in/pressreleases_rss.xml
-https://rbi.org.in/notifications_rss.xml
-https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=2&Regid=1
-https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1
-https://pib.gov.in/RssMain.aspx?ModId=6&Lang=2&Regid=3
-https://www.amarujala.com/rss/breaking-news.xml
-https://www.aajtak.in/rssfeeds/?id=home
-https://rss.jagran.com/rss/news/national.xml
-https://www.jagran.com/rss/news-national.xml
-https://navbharattimes.indiatimes.com/rssfeedsdefault.cms
-https://hindi.economictimes.com/rssfeedsdefault.cms
-https://www.bhaskar.com/rss-v1--category-1061.xml
-https://www.bhaskar.com/rss-v1--category-7911.xml
-https://zeenews.india.com/hindi/india.xml
-https://hindi.news18.com/commonfeeds/v1/hin/rss/business/business.xml
-https://hindi.news18.com/commonfeeds/v1/hin/rss/nation/nation.xml
-https://www.abplive.com/business/feed
-https://www.abplive.com/news/india/feed
-https://www.tv9hindi.com/india/feed
-https://www.tv9hindi.com/feed
-https://api.livehindustan.com/feeds/rss/national/rssfeed.xml
-https://api.livehindustan.com/feeds/rss/news/rssfeed.xml
-https://api.livehindustan.com/feeds/rss/india-news/rssfeed.xml
-https://feeds.feedburner.com/ndtvkhabar-india
-https://www.indiatv.in/rssnews/topstory-business.xml
-https://www.indiatv.in/rssnews/topstory.xml
-https://www.livehindustan.com/news-sitemap.xml
-https://www.jagran.com/news-sitemap.xml
-https://www.amarujala.com/news-sitemap.xml
-https://www.tv9hindi.com/news-sitemap.xml""".split()
-def ages(raw):
-    try:
-        it=bot.parse_feed(raw,"x")
-        if it: return [bot.now()-i["date"] for i in it],it[0]["title"][:50]+" | "+str(len(it[0]["summary"]))
-    except Exception: pass
-    t=raw.decode("utf-8","ignore"); d=re.findall(r"<news:publication_date>\s*(?:<!\[CDATA\[)?([^<\]]+)",t); out=[]
-    for x in d:
-        try:
-            z=datetime.fromisoformat(x.strip().replace("Z","+00:00")); out.append(bot.now()-(z if z.tzinfo else z.replace(tzinfo=bot.IST)))
-        except ValueError: pass
-    return out,"SITEMAP" if out else t[:80].replace("\n"," ")
+import re,requests,bot,html
+from datetime import datetime
+S={"Dainik Jagran":"https://www.jagran.com/news-sitemap.xml","Navbharat Times":"https://navbharattimes.indiatimes.com/staticsitemap/nbt/news/sitemap-48hours.xml","NBT2":"https://navbharattimes.indiatimes.com/news-sitemap.xml","Aaj Tak":"https://www.aajtak.in/rssfeeds/news-sitemap.xml","Amar Ujala":"https://www.amarujala.com/sitemap-news-v1.xml","Live Hindustan":"https://www.livehindustan.com/news-sitemap.xml"}
 def go():
-    for u in F+[f["url"] for f in bot.load_cfg()["feeds"]]:
+    al=[]
+    for n,u in S.items():
         try:
-            r=requests.get(u,headers=bot.UA,timeout=20); a,x=ages(r.content)
-            m=sorted(int(i.total_seconds()/60) for i in a); print("P",r.status_code,u,"n",len(m),"newest",m[:5],"<30:",sum(i<30 for i in m),"<60:",sum(i<60 for i in m),"|",x)
-        except Exception as e: print("P ERR",u,str(e)[:80])
-    for h in ("www.livehindustan.com","www.jagran.com","www.amarujala.com","ndtv.in","www.aajtak.in","navbharattimes.indiatimes.com","www.pib.gov.in"):
-        try: print("R",h,re.findall(r"(?i)sitemap:\s*(\S*news\S*)",requests.get(f"https://{h}/robots.txt",headers=bot.UA,timeout=20).text)[:6])
-        except Exception as e: print("R ERR",h,str(e)[:60])
+            r=requests.get(u,headers=bot.UA,timeout=25); t=r.content.decode("utf-8","ignore"); it=[]
+            for b in re.findall(r"<url>(.*?)</url>",t,re.S):
+                g=lambda k:html.unescape(re.sub(r"<!\[CDATA\[|\]\]>","",(re.search(rf"<{k}>(.*?)</{k}>",b,re.S) or [0,""])[1])).strip()
+                try: d=datetime.fromisoformat(g("news:publication_date").replace("Z","+00:00"))
+                except ValueError: continue
+                d=d if d.tzinfo else d.replace(tzinfo=bot.IST); it.append((int((bot.now()-d).total_seconds()/60),g("news:title"),g("loc")))
+            it.sort(); al+=[(n,)+x for x in it if 0<=x[0]<240]
+            print("P",r.status_code,n,len(it),"newest",[x[0] for x in it[:8]],"<30",sum(0<=x[0]<30 for x in it), t[:60].replace("\n"," ") if not it else "")
+            for a,ti,l in [x for x in it if x[0]>=0][:4]: print("P   ",a,ti[:90],l[-60:],"BODY",len(bot.article_text(l)))
+        except Exception as e: print("P ERR",n,str(e)[:90])
+    for i,a in enumerate(al):
+        for b in al[i+1:]:
+            if a[0]!=b[0]:
+                x,y=set(bot.writer.words(a[2])),set(bot.writer.words(b[2])); s=len(x&y)/max(1,min(len(x),len(y)))
+                if s>=.4: print(f"P M {s:.2f}",a[0],a[2][:80],"||",b[0],b[2][:80])
