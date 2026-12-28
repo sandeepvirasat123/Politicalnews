@@ -200,7 +200,7 @@ def candidates(cfg, state, log=True, pool=None):
 
 
 def choose(cfg, state, mix, items, pool, slow_ok):
-    """The order to try. First the fast lane: just published and either useful or reported by several papers.
+    """The order to try. First the fast lane: just published and reported by several papers (or by RBI itself).
     Then, only when the page has been quiet for a while (slow_ok), the best of the last hours."""
     done, fast, slow = set(), [], []
     order = sorted(cfg["mix"], key=lambda k: (mix.get(k, 0) + 0.5) / cfg["mix"][k])
@@ -222,7 +222,7 @@ def choose(cfg, state, mix, items, pool, slow_ok):
         heavy = writer.has(it["title"], [w for w in writer.SENSITIVE if w not in writer.ROUTINE + writer.GOVT_FINE] + writer.CRIME)
         if heavy and n < 3 and (fresh or it["wide"]):
             continue
-        if fresh and (strong or it["group"] == "useful"):
+        if fresh and strong:  # few posters a day, so a single paper's story waits for the quiet-time pick
             it["lane"] = "fast"
             fast.append((heavy, -(2 * min(n - 1, 2) + 2 * (it["group"] == "useful") + 2 * it["official"]), age_min(it), it))
         elif slow_ok:
