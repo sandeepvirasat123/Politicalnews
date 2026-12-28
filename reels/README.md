@@ -1,6 +1,6 @@
 # Daily reel script
 
-`reels/<YYYY-MM-DD>-1.json` (morning), `-2` (afternoon) and `-3` (evening), same shape as `example.json`. Checked by `python reel.py reels/<name>.json`; test pictures with `KOKORO_DIR=<folder> python reel.py reels/<name>.json stills.jpg`.
+Five a day: `reels/<YYYY-MM-DD>-1.json` (9 AM), `-2` (12), `-3` (3 PM), `-4` (6 PM) and `-5` (8 PM), same shape as `example.json`. Checked by `python reel.py reels/<name>.json`; test pictures with `KOKORO_DIR=<folder> python reel.py reels/<name>.json stills.jpg`.
 
 - 4 to 7 scenes, 25 to 50 seconds in all. `say` is spoken Hindi (Devanagari only) with every number and short form written as spoken: "पच्चीस हज़ार", "आर बी आई". The first line must make a viewer stop within 2 seconds: a question or the main benefit, no greeting. The last scene asks people to follow: "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।" with a card such as "फॉलो करें" and "@khabardonotaraf".
 - `lines`: 1 to 3 per card, `[text, big|mid|small, main|good|alert|soft]`, digits allowed. `label`: 1 to 3 words. `icon`: a file name in `assets/icons` without `.webp`; a different one in each scene.

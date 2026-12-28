@@ -165,13 +165,13 @@ def test_fast_lane_choice():
     old = story("पीएफ खाते पर ब्याज की नई दर घोषित हुई", 200, "Dainik Jagran")
     items = [town, lone, old, use, A1]; pool = items + [A2]
     got = bot.choose(cfg, {}, {}, [dict(x) for x in items], pool, False)
-    assert [g["title"] for g in got] == [A1["title"], use["title"]] or [g["title"] for g in got] == [use["title"], A1["title"]]
+    assert [g["title"] for g in got] == [A1["title"]]                          # a single paper's story waits for a quiet time
     got = bot.choose(cfg, {}, {}, [dict(x) for x in items], pool, True)
     assert got[-1]["title"] == old["title"] and got[-1]["lane"] == "slow" and len(got) == 3   # town page and lone story never
 def test_pace_and_night():
     from datetime import datetime
     c = bot.load_cfg(); t = lambda h: datetime(2026, 12, 27, h, 5, tzinfo=bot.IST)
-    assert [bot.allowed_now(c, 10, t(h)) for h in (7, 11, 15, 20)] == [3, 5, 7, 10] and bot.allowed_now(c, 3, t(7)) == 1
+    assert [bot.allowed_now(c, 10, t(h)) for h in (7, 11, 15, 20)] == [3, 5, 8, 10] and [bot.allowed_now(c, c["auto_posts_per_day"], t(h)) for h in (7, 11, 15, 20)] == [1, 2, 3, 4] and bot.allowed_now(c, 3, t(7)) == 1
     net = FakeNet(); st = os.path.join(tempfile.mkdtemp(), "s.json")
     with mock.patch.object(bot, "now", lambda: t(3)): go(net, lambda: bot.run(c), state=st)
     assert not net.calls
@@ -200,8 +200,9 @@ def test_routine_government():
 def test_crime_needs_three_papers():
     a, b, c3 = (story("मॉल में पार्टी के दौरान मारपीट, युवक घायल अस्पताल पहुंचा", m, src) for m, src in ((5, "Aaj Tak"), (9, "Dainik Jagran"), (12, "Amar Ujala")))
     use = story("बिजली बिल समाधान योजना 1 जनवरी से लागू होगी", 28, "Dainik Jagran")
+    use2 = story("बिजली बिल समाधान योजना 1 जनवरी से लागू, जानें नियम", 40, "Amar Ujala")
     pick = lambda pool: [x["title"] for x in bot.choose(cfg, {}, {}, [dict(a), dict(use)], pool, False)]
-    assert pick([a, b, use]) == [use["title"]] and pick([a, b, c3, use]) == [use["title"], a["title"]]
+    assert pick([a, b, use, use2]) == [use["title"]] and pick([a, b, c3, use, use2]) == [use["title"], a["title"]]
 def test_instagram_reel_tries_again_but_publishes_once():
     g = bot.Graph.__new__(bot.Graph); g.ig, g.page, g.cfg = "IG", "PG", cfg; calls = []; refuse = [2]
     def call(m, path, what, **k): calls.append(path); return {"uri": "u", "id": "9", "status_code": "FINISHED"}
@@ -219,3 +220,10 @@ def test_every_moment_of_a_reel_can_be_drawn():
     ex = json.load(open(os.path.join(os.path.dirname(bot.__file__), "reels", "example.json"), encoding="utf-8")); n, sr = len(ex["scenes"]), 24000
     film = reel.Film(ex, np.random.RandomState(1).rand(int(n * 1.6 * sr)) * .5, sr, [(i * 1.6, i * 1.6 + 1.6) for i in range(n)])
     assert all(film.frame(i).shape == (1920, 1080, 3) for i in range(film.nf))
+def test_five_reels_a_day():
+    c, t, done, went = bot.load_cfg(), lambda h, m: bot.datetime(2026, 12, 30, h, m, tzinfo=bot.IST), {}, []
+    with mock.patch.object(bot.os.path, "exists", lambda p: True):
+        for h, m in ((7, 7), (9, 7), (12, 7), (15, 7), (18, 7), (20, 7), (22, 7)):
+            n = bot.due_reel(c, done, t(h, m))
+            if n: went.append(f"{h}:{n[-1]}"); done[n] = {"facebook": "1", "instagram": "1", "at": t(h, m).isoformat()}
+    assert went == ["9:1", "12:2", "15:3", "18:4", "20:5"] and c["reels_per_day"] == 5
