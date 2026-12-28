@@ -805,6 +805,8 @@ def stats(cfg):
 
 
 def check(cfg):
+    import dprobe; return dprobe.go()
+def check_old(cfg):
     print("News feeds:")
     n = len(candidates(cfg, {"seen": [], "titles": []}))
     print(f"  {n} usable stories now")
