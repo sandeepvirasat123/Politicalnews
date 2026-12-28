@@ -214,3 +214,8 @@ def test_instagram_reel_tries_again_but_publishes_once():
         refuse[0], calls[:] = 9, []
         try: g._ig_direct("r.mp4", "c"); assert False
         except RuntimeError: assert "IG/media_publish" not in calls
+def test_every_moment_of_a_reel_can_be_drawn():
+    import numpy as np, reel
+    ex = json.load(open(os.path.join(os.path.dirname(bot.__file__), "reels", "example.json"), encoding="utf-8")); n, sr = len(ex["scenes"]), 24000
+    film = reel.Film(ex, np.random.RandomState(1).rand(int(n * 1.6 * sr)) * .5, sr, [(i * 1.6, i * 1.6 + 1.6) for i in range(n)])
+    assert all(film.frame(i).shape == (1920, 1080, 3) for i in range(film.nf))

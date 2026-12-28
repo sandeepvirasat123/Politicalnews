@@ -20,7 +20,7 @@ W, H, FPS = 1080, 1920, 30
 N = INK
 SIZES = {"big": 140, "mid": 100, "small": 66}
 TONES = {"main": INK, "good": "#0B7A5B", "alert": "#B3202E", "soft": "#4A546B"}
-RX, RY, RW, RH = 0, 1010, 800, 650
+RX, RY, RW, RH = -70, 1010, 800, 650
 
 
 def digits(t):
@@ -91,8 +91,11 @@ class Film:
         self.dur = times[-1][1] + .8
         self.nf = int(self.dur * FPS)
         label, bright, deep, _ = CATS[r["category"]]
-        self.bg = self.background(bright, deep, label)
-        self.cards = [bgr(self.card(s)) for s in self.S]
+        self.label = label
+        self.head = [self.header(k, deep) for k in range(2)]
+        self.bgs = [bgr(self.backdrop(bright, deep, k)) for k in range(2)]  # two colours take turns
+        self.discs = [self.disc(bright, deep, k) for k in range(2)]
+        self.strips = [self.make_strips(i, s) for i, s in enumerate(self.S)]
         self.foot = bgr(self.desk(deep))[1640:]
         self.icons = [self.icon(s["icon"]) for s in self.S]
         rms = np.zeros(self.nf)
@@ -114,39 +117,75 @@ class Film:
         self.mast_data = bytearray(o.astype(np.uint8).tobytes())
         self.mast = C.ImageSurface.create_for_data(self.mast_data, C.FORMAT_ARGB32, 600, 150)
 
-    def background(self, bright, deep, label):
-        im = poster.background(bright, deep).resize((W, H), Image.LANCZOS)
-        d = ImageDraw.Draw(im)
-        d.rectangle([0, 0, W, 250], fill=deep)
-        d.text((60, 170), "खबर दोनों तरफ", font=font(76, True), fill="white", anchor="lm")
-        f = font(50, True)
-        w = d.textlength(label, font=f)
-        d.rounded_rectangle([W - 60 - w - 60, 122, W - 60, 214], 46, fill=YELLOW)
-        d.text((W - 90 - w / 2, 170), label, font=f, fill=INK, anchor="mm")
+    @staticmethod
+    def premult(im):
+        a = np.array(im.convert("RGBA")).astype(np.float32)
+        a[..., :3] *= a[..., 3:] / 255
+        return np.ascontiguousarray(a[..., [2, 1, 0, 3]].astype(np.uint8))
+
+    def backdrop(self, bright, deep, k):
+        """Slanting bands of colour, wider than the screen so they can drift. k = 1 is the yellow one."""
+        lo, hi = ("#FFB800", "#FFE169") if k else (deep, poster.mix(deep, bright, .6))
+        big = W + 420
+        ramp = Image.linear_gradient("L").rotate(35, Image.BICUBIC, expand=True).crop((95, 95, 253, 253)).resize((big, H), Image.BICUBIC)
+        im = Image.composite(Image.new("RGB", (big, H), hi), Image.new("RGB", (big, H), lo), ramp)
+        layer = Image.new("RGBA", (big * 2, H * 2), (0, 0, 0, 0))
+        d = ImageDraw.Draw(layer)
+        for q in range(-1, 14):
+            x = q * 420
+            d.polygon([(x, 0), (x + 190, 0), (x - 1346, 3840), (x - 1536, 3840)], fill=(255, 255, 255, 64 if k else 18))
+        layer = layer.resize((big, H), Image.LANCZOS)
+        im.paste(layer, (0, 0), layer)
         return im
 
-    def card(self, s):
-        im = self.bg.copy()
-        sh = Image.new("L", (W, H), 0)
-        ImageDraw.Draw(sh).rounded_rectangle([60, 350, W - 60, 1030], 40, fill=110)
-        im.paste((8, 12, 32), (0, 0), sh.filter(ImageFilter.GaussianBlur(18)))
+    def disc(self, bright, deep, k):
+        im = Image.new("RGBA", (1040, 1040), (0, 0, 0, 0))
         d = ImageDraw.Draw(im)
-        d.rounded_rectangle([60, 330, W - 60, 1010], 40, fill="white")
-        f = font(56, True)
-        w = d.textlength(s["label"], font=f)
-        d.rounded_rectangle([W / 2 - w / 2 - 44, 284, W / 2 + w / 2 + 44, 380], 48, fill=INK)
-        d.text((W / 2, 335), s["label"], font=f, fill=YELLOW, anchor="mm")
-        sized = []
+        d.ellipse([6, 6, 1034, 1034], outline=(255, 255, 255, 150), width=14)
+        d.ellipse([60, 60, 980, 980], fill=(poster.rgb(bright) if k else poster.mix(bright, "#FFFFFF", .15)) + (255,))
+        return self.premult(im.resize((520, 520), Image.LANCZOS))
+
+    def header(self, k, deep):
+        im = Image.new("RGBA", (W, 120), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle([50, 14, 530, 106], 46, fill=INK if k else "white")
+        d.text((290, 62), "खबर दोनों तरफ", font=font(60, True), fill="white" if k else INK, anchor="mm")
+        f = font(48, True)
+        w = d.textlength(self.label, font=f)
+        d.rounded_rectangle([W - 50 - w - 60, 14, W - 50, 106], 46, fill=deep if k else YELLOW)
+        d.text((W - 80 - w / 2, 62), self.label, font=f, fill="white" if k else INK, anchor="mm")
+        return self.premult(im)
+
+    def make_strips(self, i, s):
+        """The label and every line as its own strip: (picture, x, y, delay). They arrive one after another."""
+        k, probe = i % 2, ImageDraw.Draw(Image.new("L", (8, 8)))
+        rows = [(s["label"], 58, INK if k else YELLOW, YELLOW if k else INK)]
         for text, size, tone in s["lines"]:
             z = SIZES[size]
-            while z > 40 and d.textlength(text, font=font(z, True)) > W - 190:
+            while z > 40 and probe.textlength(text, font=font(z, True)) > W - 190:
                 z -= 2
-            sized.append((text, z, TONES[tone]))
-        y = 695 - sum(z * 1.3 for _, z, _ in sized) / 2
-        for text, z, col in sized:
-            d.text((W / 2, y + z * .65), text, font=font(z, True), fill=col, anchor="mm")
-            y += z * 1.3
-        return im
+            fill, ink = {"good": ("#0B8A63", "white"), "alert": ("#D11F33", "white"),
+                         "soft": ("#E9EDF7", "#2C3650")}.get(tone, ("white", INK))
+            rows.append((text, z, fill, ink))
+        hs = [round(z * 1.32) + 22 for _, z, _, _ in rows]
+        gap = min(26, (760 - sum(hs)) // max(1, len(rows) - 1))
+        y, out = 300 + max(0, (740 - sum(hs) - gap * (len(rows) - 1)) // 2), []
+        length = self.T[i][1] - self.T[i][0]
+        beat = min(.8, length * .22)
+        for n, ((text, z, fill, ink), h) in enumerate(zip(rows, hs)):
+            w = int(probe.textlength(text, font=font(z, True))) + 76
+            im = Image.new("RGBA", (w + 60, h + 60), (0, 0, 0, 0))
+            sh = Image.new("L", im.size, 0)
+            ImageDraw.Draw(sh).rounded_rectangle([30, 38, w + 30, h + 38], 26, fill=120)
+            im.paste((8, 12, 32, 255), (0, 0), sh.filter(ImageFilter.GaussianBlur(9)))
+            face = Image.new("L", im.size, 0)
+            ImageDraw.Draw(face).rounded_rectangle([30, 30, w + 30, h + 30], 26, fill=255)
+            im.paste(fill, (0, 0), face)
+            ImageDraw.Draw(im).text((30 + w / 2, 30 + h / 2 + 3), text, font=font(z, True), fill=ink, anchor="mm")
+            im = im.rotate((-1.6, 1.2, -.8, 1.0)[n % 4], Image.BICUBIC, expand=True)
+            out.append((self.premult(im), (W - im.width) // 2, y + h // 2 - im.height // 2, 0 if n == 0 else .15 + (n - 1) * beat))
+            y += h + gap
+        return out
 
     def desk(self, deep):
         im = Image.new("RGB", (W, H), deep)
@@ -174,6 +213,8 @@ class Film:
     def blend(f, m, x, y):
         h, w = m.shape[:2]
         x0, y0, x1, y1 = max(0, x), max(0, y), min(W, x + w), min(H, y + h)
+        if x1 <= x0 or y1 <= y0:
+            return  # still outside the picture
         m = np.ascontiguousarray(m[y0 - y:y1 - y, x0 - x:x1 - x])
         r = np.ascontiguousarray(f[y0:y1, x0:x1])
         al = cv2.bitwise_not(cv2.extractChannel(m, 3))
@@ -232,20 +273,43 @@ class Film:
         limb([(-178,-230),(-300,-170),(-250,-40),(mx-58,my+104)]); ell(mx-52,my+98,34,32); fl("#FFFFFF",N,8)
         return np.frombuffer(s.get_data(),np.uint8).reshape(RH,s.get_stride(),order='C')[:,:RW*4].reshape(RH,RW,4).copy()
 
+    @staticmethod
+    def spring(x):
+        """0 to 1 with a small overshoot."""
+        x = min(1, max(0, x))
+        return 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2
+
     def frame(self, fr):
         t = fr / FPS
         i, loc = self.scene(t)
-        if i and loc < .3:
-            k = loc / .3
-            f = cv2.addWeighted(self.cards[i], k, self.cards[i - 1], 1 - k, 0)
-        else:
-            f = self.cards[i].copy()
-        f[250:262, :int(W * min(1, t / self.dur))] = (63, 210, 255)
-        k = min(1, loc / .45)
-        z = max(.05, 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2)  # small pop when a picture arrives
-        size = max(8, int(360 * z))
-        m = cv2.warpAffine(self.icons[i], np.float32([[size / 360, 0, 0], [0, size / 360, 0]]), (size, size), flags=cv2.INTER_AREA if size < 360 else cv2.INTER_LINEAR)
-        self.blend(f, m, int(840 - size / 2), int(1330 - size / 2 + 12 * math.sin(t * 1.9)))
+        k = i % 2
+        x = int(400 * t / self.dur)  # one slow drift, never a jump back
+        f = self.bgs[k][:, x:x + W].copy()
+        if i and loc < .32:  # the new colour sweeps in from the right
+            edge = int(W * (1 - loc / .32) ** 2)
+            f[:, :edge] = self.bgs[1 - k][:, x:x + edge]
+        n = len(self.S)  # a bar with one part per scene
+        for q, (a, b) in enumerate(self.T):
+            x0, x1 = 50 + q * (W - 100) // n + 4, 50 + (q + 1) * (W - 100) // n - 4
+            part = min(1, max(0, (t - a) / (b - a)))
+            cv2.rectangle(f, (x0, 104), (x1, 114), (160, 160, 160), -1)
+            if part:
+                cv2.rectangle(f, (x0, 104), (x0 + int((x1 - x0) * part), 114), (61, 33, 20) if k else (63, 210, 255), -1)
+        self.blend(f, self.head[k], 0, 130)
+        for pic, px, py, wait in self.strips[i]:
+            if i == 0:
+                wait = 0  # the opening is complete at once: it is also the cover picture
+            p = 1 if i == 0 and loc < .01 else min(1, (loc - wait) / .34)
+            if p <= 0:
+                continue
+            self.blend(f, pic, int(px + (1 - (1 if i == 0 else self.spring(p))) * W * .9), py)
+        z = max(.05, self.spring(loc / .45)) if i else 1
+        beat = 1 + .015 * math.sin(t * 3)
+        for pic, base, cy in ((self.discs[k], 500 * beat, 1350), (self.icons[i], 400, 1350 + 12 * math.sin(t * 1.9))):
+            size = max(8, int(base * z))
+            m = cv2.warpAffine(pic, np.float32([[size / pic.shape[1], 0, 0], [0, size / pic.shape[0], 0]]), (size, size),
+                               flags=cv2.INTER_AREA if size < 360 else cv2.INTER_LINEAR)
+            self.blend(f, m, int(800 - size / 2), int(cy - size / 2))
         self.blend(f, self.mascot(fr), RX, RY)
         f[1640:] = self.foot
         return f

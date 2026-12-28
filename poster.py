@@ -1,4 +1,4 @@
-"""Draws the 1080x1350 news poster on light paper with free-licence illustrations. Never news photos or pictures of real people."""
+"""Draws the 1080x1350 news poster with free-licence illustrations. Never news photos or pictures of real people."""
 import io
 import math
 import os
@@ -148,72 +148,101 @@ def fit_points(d, text, width, height, big, small):
     return None
 
 
+def mix(a, b, k):
+    return tuple(round(x * (1 - k) + y * k) for x, y in zip(rgb(a) if isinstance(a, str) else a, rgb(b) if isinstance(b, str) else b))
+
+
+def sunny(story, cat):
+    """Two looks take turns so the page does not repeat itself. Serious news always gets the calm dark one."""
+    return cat not in SERIOUS and sum(map(ord, story["headline"])) % 2 == 0
+
+
+def stage(bright, deep, sun):
+    """The coloured upper part: slanting bands of colour, a big disc for the pictures, soft dots."""
+    lo, hi = ("#FFC21A", "#FFE169") if sun else (deep, mix(deep, bright, .55))
+    ramp = Image.linear_gradient("L").rotate(35, Image.BICUBIC, expand=True).crop((95, 95, 253, 253)).resize((W, H), Image.BICUBIC)
+    im = Image.composite(Image.new("RGB", (W, H), hi), Image.new("RGB", (W, H), lo), ramp)
+    layer = Image.new("RGBA", (W * 2, H * 2), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    for k in range(-2, 9):
+        x = k * 420
+        d.polygon([(x, 0), (x + 190, 0), (x - 760, 1900), (x - 950, 1900)], fill=(255, 255, 255, 60 if sun else 16))
+    disc = rgb(bright) if sun else mix(bright, "#FFFFFF", .12)
+    d.ellipse([1256, 1096, 1904, 1744], fill=disc + (255,))
+    d.ellipse([1228, 1068, 1932, 1772], outline=(255, 255, 255, 150 if sun else 90), width=10)
+    for r in range(6):
+        for c in range(9):
+            x, y = 90 + c * 52, 1230 + r * 52
+            d.ellipse([x - 9, y - 9, x + 9, y + 9], fill=(rgb(deep) + (45,)) if sun else (255, 255, 255, 45))
+    layer = layer.resize((W, H), Image.LANCZOS)
+    im.paste(layer, (0, 0), layer)
+    return im
+
+
 def make_poster(story, cfg, date_text):
-    """Light paper look: big headline with marked numbers, a picture band, then short points."""
+    """Full colour top with a big headline and large pictures, then a white sheet with numbered points."""
     cat = story["category"] if story["category"] in CATS else "other"
     label, bright, deep, _ = CATS[cat]
-    tone = "#%02X%02X%02X" % tuple(round(a * .4 + b * .6) for a, b in zip(rgb(bright), rgb(deep)))  # dark enough to read on paper
-    im = Image.new("RGB", (W, H), PAPER)
+    tone = "#%02X%02X%02X" % mix(bright, deep, .6)  # dark enough to read on white
+    sun = sunny(story, cat)
+    im = stage(bright, deep, sun)
     d = ImageDraw.Draw(im)
-    d.rectangle([0, 0, W, 16], fill=bright)
-    d.text((M, 78), "खबर दोनों तरफ", font=font(54, True), fill=INK, anchor="lm")
-    f = font(40, True)
+    d.rounded_rectangle([M - 16, 40, M + 386, 118], 39, fill=INK if sun else "white")
+    d.text((M + 185, 81), "खबर दोनों तरफ", font=font(48, True), fill="white" if sun else INK, anchor="mm")
+    f = font(42, True)
     w = d.textlength(label, font=f)
-    d.rounded_rectangle([W - M - w - 52, 42, W - M, 114], 36, fill=deep)
-    d.text((W - M - 26 - w / 2, 79), label, font=f, fill="white", anchor="mm")
-    d.line([M, 140, W - M, 140], fill="#DDD5C4", width=3)
+    d.rounded_rectangle([W - M - w - 44, 40, W - M + 16, 118], 39, fill=deep if sun else YELLOW)
+    d.text((W - M - 14 - w / 2, 81), label, font=f, fill="white" if sun else INK, anchor="mm")
 
-    # headline, numbers and amounts marked in yellow
-    head = fit(d, story["headline"], W - 2 * M, 372, 116, 50, True, 1.2)
+    # headline: numbers and amounts in a coloured box
+    head = fit(d, story["headline"], W - 2 * M, 384, 120, 50, True, 1.2)
     if not head:
         raise ValueError("headline too long for the poster")
     f, lines, step = balance(d, story["headline"], head, W - 2 * M)
-    y, space = 160 + (372 - len(lines) * step) / 2, d.textlength(" ", font=f)
+    y, space = 138 + (384 - len(lines) * step) / 2, d.textlength(" ", font=f)
     for ln in lines:
         x = M
         for word in ln.split():
-            ww = d.textlength(word, font=f)
-            if re.search(r"[\d₹%]", word):
-                d.rounded_rectangle([x - 8, y + step * .2, x + ww + 8, y + step * .95], 12, fill=YELLOW)
-            d.text((x, y), word, font=f, fill=INK, anchor="la")
+            ww, num = d.textlength(word, font=f), re.search(r"[\d₹%]", word)
+            if num:
+                d.rounded_rectangle([x - 8, y + step * .17, x + ww + 8, y + step * 1.0], 14, fill=deep if sun else YELLOW)
+            d.text((x, y), word, font=f, fill=("white" if sun else INK) if num else (INK if sun else "white"), anchor="la")
             x += ww + space
         y += step
 
-    # picture band
-    band = Image.composite(Image.new("RGB", (W, H), deep), Image.new("RGB", (W, H), bright),
-                           Image.linear_gradient("L").rotate(90).resize((W, H)))
-    b = ImageDraw.Draw(band, "RGBA")
-    b.ellipse([250, 390, 830, 970], fill=(255, 255, 255, 22))
-    b.ellipse([330, 470, 750, 890], fill=(255, 255, 255, 38))
+    # white sheet, then the pictures standing on its edge
+    shade = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(shade).rounded_rectangle([0, 806, W, H + 80], 60, fill=120)
+    im.paste((8, 12, 32), (0, 0), shade.filter(ImageFilter.GaussianBlur(16)))
     pics = choose(story)
-    picture(band, pics[1], 235, 686, 170, 8)
-    picture(band, pics[2], 845, 686, 170, -8)
-    picture(band, pics[0], 540, 684, 238)
-    mask = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([M, 552, W - M, 822], 40, fill=255)
-    im.paste(band, (0, 0), mask)
+    picture(im, pics[1], 180, 694, 206, 9)
+    picture(im, pics[2], 446, 680, 186, -7)
+    picture(im, pics[0], 790, 688, 290, -4)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 822, W, H + 80], 60, fill="white")
+    d.rounded_rectangle([W / 2 - 70, 838, W / 2 + 70, 848], 5, fill=bright)
 
-    # short points, then the other side in its own box
-    top, bottom, other = 840, 1246, story.get("other_side", "")
+    top, bottom, other = 862, 1246, story.get("other_side", "")
     if other:
         box = next((x for x in (fit(d, other, W - 2 * M - 40, h, 42, 28) for h in (105, 135, 165)) if x), None)
         if not box:
             raise ValueError("other side too long for the poster")
         y = bottom - 80 - len(box[1]) * box[2]
-        d.rounded_rectangle([M - 20, y, W - M + 20, bottom], 28,
-                            fill=tuple(round(a * .86 + b * .14) for a, b in zip(rgb(PAPER), rgb(bright))))
+        d.rounded_rectangle([M - 20, y, W - M + 20, bottom], 28, fill=mix("#FFFFFF", bright, .15))
         d.rounded_rectangle([M - 20, y, M - 6, bottom], 7, fill=bright)
         d.text((M + 20, y + 36), "दूसरा पक्ष", font=font(36, True), fill=tone, anchor="lm")
         draw_lines(d, M + 20, y + 60, box, "#1F2A44")
         bottom = y - 6
-    body = fit_points(d, story["summary"], W - 2 * M - 62, bottom - top, 52, 28)
+    body = fit_points(d, story["summary"], W - 2 * M - 72, bottom - top, 50, 27)
     if not body:
         raise ValueError("summary too long for the poster")
     f, pts, step, gap, total = body
     y = top + (bottom - top - total) / 2
-    for p in pts:
-        d.rounded_rectangle([M, y + step / 2 - 13, M + 26, y + step / 2 + 13], 8, fill=bright)
-        y = draw_lines(d, M + 62, y, (f, p, step), "#1F2A44", tone) + gap
+    for n, p in enumerate(pts, 1):
+        cy = y + step / 2
+        d.ellipse([M - 14, cy - 27, M + 40, cy + 27], fill=tone)
+        d.text((M + 13, cy + 1), str(n), font=font(36, True), fill="white", anchor="mm")
+        y = draw_lines(d, M + 72, y, (f, p, step), "#1F2A44", tone) + gap
 
     d.rectangle([0, 1262, W, H], fill=deep)
     d.text((M, 1292), f"स्रोत: {story['source']}", font=font(30), fill="white", anchor="lm")
