@@ -202,3 +202,15 @@ def test_crime_needs_three_papers():
     use = story("बिजली बिल समाधान योजना 1 जनवरी से लागू होगी", 28, "Dainik Jagran")
     pick = lambda pool: [x["title"] for x in bot.choose(cfg, {}, {}, [dict(a), dict(use)], pool, False)]
     assert pick([a, b, use]) == [use["title"]] and pick([a, b, c3, use]) == [use["title"], a["title"]]
+def test_instagram_reel_tries_again_but_publishes_once():
+    g = bot.Graph.__new__(bot.Graph); g.ig, g.page, g.cfg = "IG", "PG", cfg; calls = []; refuse = [2]
+    def call(m, path, what, **k): calls.append(path); return {"uri": "u", "id": "9", "status_code": "FINISHED"}
+    def send(u, f, w):
+        assert f == "light.mp4"
+        if refuse[0]: refuse[0] -= 1; raise RuntimeError("ProcessingFailedError")
+    g.call, g._send_file = call, send
+    with mock.patch.object(bot, "light_copy", lambda p: "light.mp4"), mock.patch.object(bot.time, "sleep", lambda s: None):
+        assert g._ig_direct("r.mp4", "c") == "9" and calls.count("IG/media") == 3 and calls.count("IG/media_publish") == 1
+        refuse[0], calls[:] = 9, []
+        try: g._ig_direct("r.mp4", "c"); assert False
+        except RuntimeError: assert "IG/media_publish" not in calls

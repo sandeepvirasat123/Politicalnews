@@ -7,6 +7,7 @@ import json
 import math
 import os
 import re
+import subprocess
 import sys
 import time
 import xml.etree.ElementTree as ET
@@ -340,11 +341,23 @@ class Graph:
         return self._ig_publish(cid, 60)
 
     def _ig_direct(self, path, caption):
-        c = self.call("POST", f"{self.ig}/media", "Instagram reel start", data={
-            "media_type": "REELS", "upload_type": "resumable", "caption": caption[:2200], "share_to_feed": "true"})
-        self._send_file(c["uri"], path, "Instagram reel upload")
+        """Instagram gives up on videos that take it too long to process (28 Dec 2026: the full 49 s file 0 of 6 accepted,
+        this lighter copy 4 of 4), so it gets a 720p copy, up to 3 times. Publishing itself is done once only."""
+        light = light_copy(path)
+        for n in (1, 2, 3):
+            try:
+                c = self.call("POST", f"{self.ig}/media", "Instagram reel start", data={
+                    "media_type": "REELS", "upload_type": "resumable", "caption": caption[:2200], "share_to_feed": "true"})
+                self._send_file(c["uri"], light, "Instagram reel upload")
+                self._ig_wait(c["id"], 60)
+                break
+            except RuntimeError as e:
+                if n == 3:
+                    raise
+                print(f"  Instagram try {n} refused, trying again:", str(e)[:120])
+                time.sleep(10)
         try:
-            return self._ig_publish(c["id"], 60)
+            return self._ig_send(c["id"])
         except RuntimeError as e:
             raise SystemExit(f"Instagram reel: {e}. Not tried again, so it cannot post twice.") from None
 
@@ -353,6 +366,13 @@ class Graph:
         return self._ig_publish(cid, 20)
 
     def _ig_publish(self, cid, tries):
+        self._ig_wait(cid, tries)
+        return self._ig_send(cid)
+
+    def _ig_send(self, cid):
+        return self.call("POST", f"{self.ig}/media_publish", "Instagram publish", data={"creation_id": cid})["id"]
+
+    def _ig_wait(self, cid, tries):
         for _ in range(tries):
             info = self.call("GET", cid, "Instagram status", params={"fields": "status_code,status"})
             st = info.get("status_code")
@@ -363,7 +383,15 @@ class Graph:
             time.sleep(5)
         else:
             raise RuntimeError("Instagram took too long")
-        return self.call("POST", f"{self.ig}/media_publish", "Instagram publish", data={"creation_id": cid})["id"]
+
+
+def light_copy(path):
+    out = path.replace(".mp4", "_ig.mp4")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-vf", "scale=720:1280:flags=lanczos,setsar=1", "-r", "24",
+                    "-c:v", "libx264", "-preset", "slow", "-profile:v", "main", "-level", "3.1", "-b:v", "1500k", "-maxrate", "1500k",
+                    "-bufsize", "4M", "-g", "60", "-sc_threshold", "0", "-flags", "+cgop", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", out], check=True)
+    return out
 
 
 def captions(cfg, s):
