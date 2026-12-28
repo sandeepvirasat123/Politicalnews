@@ -4,9 +4,10 @@ V=["-c:v","libx264","-preset","veryfast","-profile:v","main","-level","4.0","-b:
 A=["-c:a","aac","-b:a","128k","-ar","48000","-ac","2"]
 sp=lambda k:["-filter_complex",f"[0:v]setpts=PTS/{k},fps=30[v];[0:a]atempo={k}[a]","-map","[v]","-map","[a]"]
 def go(g):
-    enc("safe.mp4",*V,*A); enc("t43.mp4","-t","43",*V,*A); enc("t38.mp4","-t","38",*V,*A); enc("t30.mp4","-t","30",*V,*A); enc("x115.mp4",*sp(1.15),*V,*A); enc("x128.mp4",*sp(1.28),*V,*A)
-    for rnd in (1,2,3):
-        for f in ("reel_out.mp4","safe.mp4","t43.mp4","x115.mp4","t38.mp4","x128.mp4","t30.mp4"):
+    L=lambda w,h,b,r=30:["-vf",f"scale={w}:{h}:flags=lanczos,setsar=1","-r",str(r),"-c:v","libx264","-preset","slow","-profile:v","main","-level","3.1","-b:v",b,"-maxrate",b,"-bufsize","4M","-g","60","-sc_threshold","0","-flags","+cgop","-pix_fmt","yuv420p"]
+    enc("p720.mp4",*L(720,1280,"2M"),*A); enc("p720r24.mp4",*L(720,1280,"1500k",24),*A); enc("p720x128.mp4",*sp(1.28),"-s","720x1280",*V[:2],"-preset","slow","-profile:v","main","-b:v","2M","-g","60","-pix_fmt","yuv420p",*A)
+    for rnd in (1,2,3,4):
+        for f in ("p720.mp4","p720r24.mp4","p720x128.mp4"):
             d=subprocess.run(["ffprobe","-v","error","-show_entries","format=duration,size","-of","csv=p=0",f],capture_output=True,text=True).stdout.strip()
             try:
                 c=g.call("POST",f"{g.ig}/media","start",data={"media_type":"REELS","upload_type":"resumable","caption":"test, never published","share_to_feed":"true"})
