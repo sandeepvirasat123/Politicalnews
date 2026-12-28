@@ -1,0 +1,195 @@
+{
+ "category": "money",
+ "source": "RBI, Adda, Times Indian",
+ "scenes": [
+  {
+   "label": "लोन वसूली",
+   "icon": "telephone-receiver",
+   "say": "लोन वसूली वाले देर रात फ़ोन करते हैं? आर बी आई का यह नियम जान लीजिए।",
+   "lines": [
+    [
+     "देर रात वसूली कॉल?",
+     "mid",
+     "alert"
+    ],
+    [
+     "RBI का नियम जानिए",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "कब से लागू?",
+   "icon": "spiral-calendar",
+   "say": "लोन वसूली पर आर बी आई के नए निर्देश, एक जनवरी दो हज़ार सत्ताईस से लागू होंगे।",
+   "lines": [
+    [
+     "1 जनवरी 2027 से",
+     "big",
+     "main"
+    ],
+    [
+     "RBI के नए निर्देश",
+     "mid",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "कॉल का समय",
+   "icon": "alarm-clock",
+   "say": "वसूली का फ़ोन या घर आना, सिर्फ़ सुबह आठ से शाम सात बजे के बीच। इसके बाहर तभी, जब आप खुद कहें।",
+   "lines": [
+    [
+     "सुबह 8 से शाम 7",
+     "big",
+     "good"
+    ],
+    [
+     "फोन और घर आना, दोनों",
+     "mid",
+     "main"
+    ],
+    [
+     "बाकी समय: आपकी अनुमति से",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "घर आने से पहले",
+   "icon": "identification-card",
+   "say": "एजेंट के पहली बार घर आने से कम से कम एक दिन पहले, बैंक को एजेंसी की जानकारी देनी होगी। एजेंट के पास पहचान पत्र भी होना चाहिए।",
+   "lines": [
+    [
+     "1 दिन पहले सूचना",
+     "big",
+     "main"
+    ],
+    [
+     "ID कार्ड ज़रूर देखें",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "क्या मना है?",
+   "icon": "warning",
+   "say": "गाली, धमकी, या सोशल मीडिया पर आपकी जानकारी डालना मना है।",
+   "lines": [
+    [
+     "गाली या धमकी",
+     "mid",
+     "alert"
+    ],
+    [
+     "सोशल मीडिया पर जानकारी",
+     "mid",
+     "alert"
+    ],
+    [
+     "यह सब मना है",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "रसीद लें",
+   "icon": "receipt",
+   "say": "एजेंट को पैसे दें, तो रसीद ज़रूर लें। और याद रखें, यह लोन माफ़ी नहीं है।",
+   "lines": [
+    [
+     "पैसे दें, तो रसीद लें",
+     "mid",
+     "good"
+    ],
+    [
+     "यह लोन माफी नहीं है",
+     "mid",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "RBI's new directions on conduct in loan recovery take effect on 1 January 2027 and cover banks, co-operative banks, NBFCs and housing finance companies",
+   "urls": [
+    "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13665&amp=&Mode=0",
+    "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63305",
+    "https://www.timesindian.com/business/rbi-loan-recovery-rules-from-january-1-2027-8-am-to-7-pm-call-window",
+    "https://currentaffairs.adda247.com/rbi-revises-loan-recovery-rules-new-norms-from-january-2027/"
+   ]
+  },
+  {
+   "claim": "Employees and recovery agents may contact or visit the borrower or guarantor only between 8 am and 7 pm, unless the borrower expressly asks for or authorises another time",
+   "urls": [
+    "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13665&amp=&Mode=0",
+    "https://www.timesindian.com/business/rbi-loan-recovery-rules-from-january-1-2027-8-am-to-7-pm-call-window",
+    "https://www.sonexlabs.com/blog/rbi-recovery-directions"
+   ]
+  },
+  {
+   "claim": "The lender must give the borrower the recovery agency's details at least 1 day before the first visit",
+   "urls": [
+    "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13665&amp=&Mode=0",
+    "https://currentaffairs.adda247.com/rbi-revises-loan-recovery-rules-new-norms-from-january-2027/",
+    "https://www.timesindian.com/business/rbi-loan-recovery-rules-from-january-1-2027-8-am-to-7-pm-call-window"
+   ]
+  },
+  {
+   "claim": "Agents must carry an identity card and an authorisation letter",
+   "urls": [
+    "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13665&amp=&Mode=0",
+    "https://www.timesindian.com/business/rbi-loan-recovery-rules-from-january-1-2027-8-am-to-7-pm-call-window",
+    "https://www.sonexlabs.com/blog/rbi-recovery-directions"
+   ]
+  },
+  {
+   "claim": "Abusive language, threats and posting borrowers' details on social media are prohibited harsh practices",
+   "urls": [
+    "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13665&amp=&Mode=0",
+    "https://www.timesindian.com/business/rbi-loan-recovery-rules-from-january-1-2027-8-am-to-7-pm-call-window"
+   ]
+  },
+  {
+   "claim": "A proper receipt must be given promptly for any payment collected",
+   "urls": [
+    "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13665&amp=&Mode=0",
+    "https://www.timesindian.com/business/rbi-loan-recovery-rules-from-january-1-2027-8-am-to-7-pm-call-window",
+    "https://www.sonexlabs.com/blog/rbi-recovery-directions"
+   ]
+  },
+  {
+   "claim": "Recovery calls must be recorded and records kept for 6 months",
+   "urls": [
+    "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13665&amp=&Mode=0",
+    "https://currentaffairs.adda247.com/rbi-revises-loan-recovery-rules-new-norms-from-january-2027/",
+    "https://www.timesindian.com/business/rbi-loan-recovery-rules-from-january-1-2027-8-am-to-7-pm-call-window"
+   ]
+  }
+ ],
+ "caption": "लोन वसूली वाले देर रात फोन करते हैं? RBI का यह नियम जान लीजिए।\n\n✅ कब से: 1 जनवरी 2027 से RBI के नए निर्देश\n✅ किन पर: बैंक, सहकारी बैंक, NBFC और हाउसिंग फाइनेंस कंपनियां\n✅ समय: फोन और घर आना सिर्फ सुबह 8 से शाम 7 बजे के बीच, बाकी समय सिर्फ आपकी अनुमति से\n✅ पहली बार आने से कम से कम 1 दिन पहले एजेंसी की जानकारी देनी होगी\n✅ गाली, धमकी और सोशल मीडिया पर जानकारी डालना मना है\n\nयह नियम वसूली के तरीके पर है, लोन माफी नहीं।\n\nक्या आपको कभी देर रात ऐसी कॉल आई है?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nRBI की आधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: RBI, Adda, Times Indian\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#RBI #LoanRecovery #BankLoan #PersonalLoan #KhabarDonoTaraf",
+ "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63305"
+}

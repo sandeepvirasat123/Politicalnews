@@ -1,0 +1,215 @@
+{
+ "category": "jobs",
+ "source": "ETV Bharat, दैनिक भास्कर UP, Newstrack, PW",
+ "scenes": [
+  {
+   "label": "यूपी सिपाही भर्ती",
+   "icon": "megaphone",
+   "say": "बारहवीं पास हैं? यूपी पुलिस में सिपाही के दो हज़ार नौ सौ चौवन पदों पर आवेदन चल रहे हैं।",
+   "lines": [
+    [
+     "UP पुलिस सिपाही",
+     "big",
+     "main"
+    ],
+    [
+     "2,954 पद",
+     "big",
+     "good"
+    ],
+    [
+     "12वीं पास",
+     "mid",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "आखिरी तारीख",
+   "icon": "alarm-clock",
+   "say": "आवेदन और फ़ीस की आख़िरी तारीख, दस जनवरी दो हज़ार सत्ताईस है।",
+   "lines": [
+    [
+     "10 जनवरी 2027",
+     "big",
+     "alert"
+    ],
+    [
+     "आवेदन और फीस की",
+     "mid",
+     "main"
+    ],
+    [
+     "आखिरी तारीख",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "उम्र कितनी?",
+   "icon": "spiral-calendar",
+   "say": "पुरुषों की उम्र अठारह से बाईस साल, और महिलाओं की अठारह से पच्चीस साल। यूपी के एस सी, एस टी, ओ बी सी को पाँच साल की छूट है।",
+   "lines": [
+    [
+     "पुरुष: 18 से 22 साल",
+     "mid",
+     "main"
+    ],
+    [
+     "महिला: 18 से 25 साल",
+     "mid",
+     "main"
+    ],
+    [
+     "UP के SC/ST/OBC: 5 साल छूट",
+     "small",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "महिलाएं ध्यान दें",
+   "icon": "woman-student",
+   "say": "महिलाएं नागरिक पुलिस के दो हज़ार साठ पदों पर आवेदन कर सकती हैं। बाकी पद सिर्फ़ पुरुषों के हैं।",
+   "lines": [
+    [
+     "महिला और पुरुष: 2,060 पद",
+     "mid",
+     "main"
+    ],
+    [
+     "सिर्फ पुरुष: 894 पद",
+     "mid",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "फीस और शर्त",
+   "icon": "rupee-notes",
+   "say": "फ़ीस पाँच सौ रुपये, एस सी, एस टी के लिए चार सौ। बारहवीं के रिज़ल्ट का इंतज़ार है, तो आवेदन नहीं कर सकते।",
+   "lines": [
+    [
+     "फीस ₹500, SC/ST ₹400",
+     "mid",
+     "main"
+    ],
+    [
+     "12वीं का रिज़ल्ट बाकी?",
+     "mid",
+     "alert"
+    ],
+    [
+     "तो आवेदन नहीं",
+     "mid",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "आवेदन कैसे?",
+   "icon": "clipboard",
+   "say": "पहले वन टाइम रजिस्ट्रेशन करें, फिर भर्ती बोर्ड की वेबसाइट पर फ़ॉर्म भरें।",
+   "lines": [
+    [
+     "1. पहले OTR करें",
+     "mid",
+     "main"
+    ],
+    [
+     "2. फिर फॉर्म भरें",
+     "mid",
+     "main"
+    ],
+    [
+     "uppbpb.gov.in",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "UP Police Recruitment and Promotion Board published the Constable Civil Police and equivalent posts direct recruitment 2026 notice on 10 December 2026",
+   "urls": [
+    "https://uppbpb.gov.in/Home/Notice",
+    "https://www.pw.live/news/up-police-constable-recruitment-2026-apply-online",
+    "https://newstrack.com/education-jobs/up-police-constable-recruitment-2026-2954-vacancies-654038"
+   ]
+  },
+  {
+   "claim": "There are 2,954 posts; applications opened 11 December 2026 and the last date to apply and pay the fee is 10 January 2027",
+   "urls": [
+    "https://www.etvbharat.com/hi/state/up-police-constable-recruitment-2954-posts-applications-begin-11-12-2026-ups26121003388",
+    "https://dainikbhaskarup.com/a-major-boost-for-police-recruitment-in-up-advertisement-released-for-2954-constable-posts-online-applications-to-begin-tomorrow/",
+    "https://newstrack.com/education-jobs/up-police-constable-recruitment-2026-2954-vacancies-654038",
+    "https://www.pw.live/news/up-police-constable-recruitment-2026-apply-online",
+    "https://www.adda247.com/exams/up/up-police-constable-recruitment-2026/"
+   ]
+  },
+  {
+   "claim": "2,060 Civil Police posts are open to men and women; the 894 Special Security Force posts are for men only",
+   "urls": [
+    "https://www.etvbharat.com/hi/state/up-police-constable-recruitment-2954-posts-applications-begin-11-12-2026-ups26121003388",
+    "https://newstrack.com/education-jobs/up-police-constable-recruitment-2026-2954-vacancies-654038",
+    "https://www.pw.live/news/up-police-constable-recruitment-2026-apply-online",
+    "https://www.adda247.com/exams/up/up-police-constable-recruitment-2026/"
+   ]
+  },
+  {
+   "claim": "Age as on 1 July 2026: men 18 to 22, women 18 to 25; 5 years relaxation for SC, ST and OBC candidates of Uttar Pradesh",
+   "urls": [
+    "https://www.etvbharat.com/hi/state/up-police-constable-recruitment-2954-posts-applications-begin-11-12-2026-ups26121003388",
+    "https://www.pw.live/news/up-police-constable-recruitment-2026-apply-online",
+    "https://www.adda247.com/exams/up/up-police-constable-recruitment-2026/"
+   ]
+  },
+  {
+   "claim": "Class 12 pass from a recognised board is needed; candidates awaiting the 12th result are not eligible",
+   "urls": [
+    "https://www.etvbharat.com/hi/state/up-police-constable-recruitment-2954-posts-applications-begin-11-12-2026-ups26121003388",
+    "https://www.pw.live/news/up-police-constable-recruitment-2026-apply-online",
+    "https://www.adda247.com/exams/up/up-police-constable-recruitment-2026/"
+   ]
+  },
+  {
+   "claim": "Fee is ₹500 for General, EWS and OBC and ₹400 for SC and ST",
+   "urls": [
+    "https://www.etvbharat.com/hi/state/up-police-constable-recruitment-2954-posts-applications-begin-11-12-2026-ups26121003388",
+    "https://newstrack.com/education-jobs/up-police-constable-recruitment-2026-2954-vacancies-654038",
+    "https://www.pw.live/news/up-police-constable-recruitment-2026-apply-online",
+    "https://www.adda247.com/exams/up/up-police-constable-recruitment-2026/"
+   ]
+  },
+  {
+   "claim": "One Time Registration (OTR) is mandatory before applying",
+   "urls": [
+    "https://www.etvbharat.com/hi/state/up-police-constable-recruitment-2954-posts-applications-begin-11-12-2026-ups26121003388",
+    "https://newstrack.com/education-jobs/up-police-constable-recruitment-2026-2954-vacancies-654038",
+    "https://www.pw.live/news/up-police-constable-recruitment-2026-apply-online",
+    "https://www.adda247.com/exams/up/up-police-constable-recruitment-2026/"
+   ]
+  }
+ ],
+ "caption": "12वीं पास के लिए यूपी पुलिस में सिपाही के 2,954 पदों पर आवेदन चल रहे हैं। आखिरी तारीख 10 जनवरी 2027 है।\n\n✅ योग्यता: 12वीं पास, रिज़ल्ट का इंतज़ार हो तो पात्र नहीं\n✅ उम्र (1 जुलाई 2026 को): पुरुष 18 से 22, महिला 18 से 25 साल\n✅ यूपी के SC, ST, OBC को 5 साल की छूट\n✅ महिलाएं नागरिक पुलिस के 2,060 पदों पर आवेदन कर सकती हैं, जो पुरुषों के लिए भी खुले हैं\n✅ फीस: ₹500, SC/ST ₹400\n✅ आवेदन से पहले वन टाइम रजिस्ट्रेशन (OTR) ज़रूरी\n\nआपके घर में कौन तैयारी कर रहा है?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nआधिकारिक वेबसाइट पर ज़रूर जांच लें: uppbpb.gov.in\nस्रोत: UPPRPB, ETV Bharat, दैनिक भास्कर UP, Newstrack, PW\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#UPPoliceConstable #UPPolice #SarkariNaukri #UPPRPB #KhabarDonoTaraf",
+ "link": "https://uppbpb.gov.in/Home/Notice"
+}

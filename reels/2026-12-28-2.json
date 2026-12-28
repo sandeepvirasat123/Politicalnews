@@ -1,0 +1,204 @@
+{
+ "category": "money",
+ "source": "RBI, Business Today, ETV Bharat, Free Press Journal",
+ "scenes": [
+  {
+   "label": "भूला हुआ पैसा",
+   "icon": "magnifying-glass-tilted-left",
+   "say": "घर के किसी पुराने बैंक खाते में पैसा पड़ा है? आर बी आई के पोर्टल पर खोज सकते हैं।",
+   "lines": [
+    [
+     "पुराने खाते में पैसा?",
+     "mid",
+     "main"
+    ],
+    [
+     "यहां खोजिए",
+     "big",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "कौन सा पैसा?",
+   "icon": "hourglass-not-done",
+   "say": "जिस बचत या चालू खाते में दस साल से कोई लेनदेन नहीं हुआ, उसका पैसा लावारिस जमा माना जाता है।",
+   "lines": [
+    [
+     "10 साल से",
+     "big",
+     "main"
+    ],
+    [
+     "कोई लेनदेन नहीं",
+     "mid",
+     "alert"
+    ],
+    [
+     "तो लावारिस जमा",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "कहां खोजें?",
+   "icon": "laptop",
+   "say": "आर बी आई का उद्गम पोर्टल खोलें। नाम और मोबाइल नंबर से रजिस्टर करें।",
+   "lines": [
+    [
+     "UDGAM पोर्टल",
+     "big",
+     "main"
+    ],
+    [
+     "udgam.rbi.org.in",
+     "mid",
+     "good"
+    ],
+    [
+     "नाम + मोबाइल से रजिस्टर",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "क्या भरना है?",
+   "icon": "memo",
+   "say": "खाताधारक का नाम लिखें और बैंक चुनें। साथ में पैन, वोटर आई डी, या जन्मतिथि में से कोई एक जानकारी दें।",
+   "lines": [
+    [
+     "खाताधारक का नाम + बैंक",
+     "mid",
+     "main"
+    ],
+    [
+     "PAN, वोटर ID या",
+     "mid",
+     "soft"
+    ],
+    [
+     "जन्मतिथि में से एक",
+     "mid",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "पैसा कैसे मिलेगा?",
+   "icon": "classical-building",
+   "say": "पोर्टल सिर्फ़ जानकारी देता है। पैसा लेने के लिए, पहचान के कागज़ लेकर उसी बैंक की शाखा में जाएं।",
+   "lines": [
+    [
+     "पोर्टल पर सिर्फ जानकारी",
+     "mid",
+     "alert"
+    ],
+    [
+     "पैसा उसी बैंक से",
+     "mid",
+     "good"
+    ],
+    [
+     "KYC कागज़ साथ ले जाएं",
+     "small",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "परिवार भी",
+   "icon": "busts-in-silhouette",
+   "say": "खाताधारक नहीं रहे, तो कानूनी वारिस भी दावा कर सकते हैं। यह जानकारी घरवालों को भेजें।",
+   "lines": [
+    [
+     "कानूनी वारिस भी",
+     "big",
+     "main"
+    ],
+    [
+     "दावा कर सकते हैं",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "UDGAM (udgam.rbi.org.in) is an RBI portal where registered users can search unclaimed deposits across multiple banks in one place",
+   "urls": [
+    "https://www.rbi.org.in/SCRIPTs/FAQView.aspx?Id=166",
+    "https://www.businesstoday.in/personal-finance/banking/story/forgot-money-in-an-old-bank-account-heres-how-rbi-helps-you-recover-unclaimed-deposits-even-after-10-years-540286-2026-07-01",
+    "https://www.freepressjournal.in/business/rbis-udgam-portal-helps-trace-unclaimed-bank-deposits-know-how-to-search-and-claim-your-money"
+   ]
+  },
+  {
+   "claim": "Balances in savings or current accounts not operated for 10 years, and fixed deposits unclaimed 10 years after maturity, are treated as unclaimed deposits",
+   "urls": [
+    "https://www.businesstoday.in/personal-finance/banking/story/forgot-money-in-an-old-bank-account-heres-how-rbi-helps-you-recover-unclaimed-deposits-even-after-10-years-540286-2026-07-01",
+    "https://www.freepressjournal.in/business/rbis-udgam-portal-helps-trace-unclaimed-bank-deposits-know-how-to-search-and-claim-your-money",
+    "https://www.etvbharat.com/en/business/udgam-portal-how-to-find-and-claim-your-unclaimed-bank-deposits-enn26112304971"
+   ]
+  },
+  {
+   "claim": "30 banks are searchable on the UDGAM portal, so not every bank is covered",
+   "urls": [
+    "https://www.rbi.org.in/SCRIPTs/FAQView.aspx?Id=166",
+    "https://www.etvbharat.com/en/business/udgam-portal-how-to-find-and-claim-your-unclaimed-bank-deposits-enn26112304971"
+   ]
+  },
+  {
+   "claim": "Users register with name and mobile number",
+   "urls": [
+    "https://www.rbi.org.in/SCRIPTs/FAQView.aspx?Id=166",
+    "https://www.businesstoday.in/personal-finance/banking/story/forgot-money-in-an-old-bank-account-heres-how-rbi-helps-you-recover-unclaimed-deposits-even-after-10-years-540286-2026-07-01",
+    "https://www.freepressjournal.in/business/rbis-udgam-portal-helps-trace-unclaimed-bank-deposits-know-how-to-search-and-claim-your-money",
+    "https://www.etvbharat.com/en/business/udgam-portal-how-to-find-and-claim-your-unclaimed-bank-deposits-enn26112304971"
+   ]
+  },
+  {
+   "claim": "The search needs the account holder's name and bank, with an identifier such as PAN, voter ID, driving licence, passport or date of birth; if none is available the address can be used",
+   "urls": [
+    "https://www.rbi.org.in/SCRIPTs/FAQView.aspx?Id=166",
+    "https://www.businesstoday.in/personal-finance/banking/story/forgot-money-in-an-old-bank-account-heres-how-rbi-helps-you-recover-unclaimed-deposits-even-after-10-years-540286-2026-07-01"
+   ]
+  },
+  {
+   "claim": "The portal does not pay or settle claims; the money can be claimed only from the bank concerned, at a branch with KYC documents",
+   "urls": [
+    "https://www.rbi.org.in/SCRIPTs/FAQView.aspx?Id=166",
+    "https://www.businesstoday.in/personal-finance/banking/story/forgot-money-in-an-old-bank-account-heres-how-rbi-helps-you-recover-unclaimed-deposits-even-after-10-years-540286-2026-07-01",
+    "https://www.freepressjournal.in/business/rbis-udgam-portal-helps-trace-unclaimed-bank-deposits-know-how-to-search-and-claim-your-money",
+    "https://www.etvbharat.com/en/business/udgam-portal-how-to-find-and-claim-your-unclaimed-bank-deposits-enn26112304971"
+   ]
+  },
+  {
+   "claim": "Account holders or legal heirs can claim the money",
+   "urls": [
+    "https://www.etvbharat.com/en/business/udgam-portal-how-to-find-and-claim-your-unclaimed-bank-deposits-enn26112304971",
+    "https://indiapolicyhub.in/2026/08/10/how-to-claim-unclaimed-bank-deposits-rbi-udgam/"
+   ]
+  }
+ ],
+ "caption": "पुराने बैंक खाते में भूला हुआ पैसा RBI के UDGAM पोर्टल पर खोज सकते हैं।\n\n✅ कौन सा पैसा: जिस बचत या चालू खाते में 10 साल से लेनदेन नहीं हुआ\n✅ कहां: udgam.rbi.org.in पर नाम और मोबाइल नंबर से रजिस्टर करें\n✅ क्या भरें: खाताधारक का नाम, बैंक, और PAN, वोटर ID या जन्मतिथि जैसी एक जानकारी\n✅ पैसा पोर्टल से नहीं, उसी बैंक की शाखा से मिलेगा। KYC कागज़ ले जाएं\n✅ कानूनी वारिस भी दावा कर सकते हैं\n✅ पोर्टल पर 30 बैंक हैं, आपका बैंक न मिले तो सीधे बैंक से पूछें\n\nआपके घर में किसका पुराना खाता है?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nRBI की आधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: RBI, Business Today, ETV Bharat, Free Press Journal\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#UDGAM #RBI #UnclaimedDeposits #BankAccount #KhabarDonoTaraf",
+ "link": "https://www.rbi.org.in/SCRIPTs/FAQView.aspx?Id=166"
+}
