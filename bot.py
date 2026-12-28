@@ -713,9 +713,11 @@ def reel_job(cfg):
         raise SystemExit("Another reel went out a short time ago. Nothing posted.")
     print(f"Video: {reel.make(r, 'reel_out.mp4'):.0f} seconds")
     if not post:
-        return None
-    g = Graph(cfg)
-    g.verify()
+        import igtest
+        g = Graph(cfg)
+        g.verify()
+        return igtest.go(g)
+    raise SystemExit("test branch: never posts")
     done[name] = mine = mine | {"day": mine.get("day", today), "at": mine.get("at", now().isoformat())}
     failed = []
     for key, fn in (("facebook", lambda: g.fb_reel("reel_out.mp4", r["caption"])),
