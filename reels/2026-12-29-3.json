@@ -1,0 +1,199 @@
+{
+ "category": "jobs",
+ "source": "UPSRTC सुगम यात्रा पोर्टल, हरिभूमि, Dainik Jagran MP CG",
+ "scenes": [
+  {
+   "label": "रोडवेज में भर्ती",
+   "icon": "bus",
+   "say": "बारहवीं पास हैं? यूपी रोडवेज में बस कंडक्टर के चार हज़ार सत्तासी पदों पर आवेदन चल रहे हैं।",
+   "lines": [
+    [
+     "यूपी रोडवेज कंडक्टर",
+     "mid",
+     "main"
+    ],
+    [
+     "4,087 पद",
+     "big",
+     "good"
+    ],
+    [
+     "12वीं पास के लिए",
+     "mid",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "आखिरी तारीख",
+   "icon": "spiral-calendar",
+   "say": "आख़िरी तारीख़ आठ जनवरी है, शाम पाँच बजे तक।",
+   "lines": [
+    [
+     "8 जनवरी 2027",
+     "big",
+     "alert"
+    ],
+    [
+     "शाम 5 बजे तक",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "कौन भर सकता है?",
+   "icon": "graduation-cap",
+   "say": "उम्र अठारह से चालीस साल। बारहवीं के साथ, सी सी सी कंप्यूटर सर्टिफ़िकेट भी चाहिए।",
+   "lines": [
+    [
+     "उम्र 18 से 40 साल",
+     "mid",
+     "main"
+    ],
+    [
+     "12वीं + CCC",
+     "big",
+     "good"
+    ],
+    [
+     "आरक्षित वर्ग को छूट",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "पहले जान लें",
+   "icon": "warning",
+   "say": "ध्यान दें, यह संविदा की नौकरी है, पक्की नहीं। पैसा किलोमीटर के हिसाब से मिलेगा, दो रुपये सोलह पैसे प्रति किलोमीटर।",
+   "lines": [
+    [
+     "संविदा, पक्की नहीं",
+     "mid",
+     "alert"
+    ],
+    [
+     "₹2.16 प्रति किमी",
+     "big",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "कैसे भरें?",
+   "icon": "laptop",
+   "say": "सेवायोजन पोर्टल पर पंजीकरण ज़रूरी है। फिर फ़ॉर्म, रोडवेज के सुगम यात्रा पोर्टल पर भरें। चयन मेरिट से होगा।",
+   "lines": [
+    [
+     "1. सेवायोजन पंजीकरण",
+     "mid",
+     "main"
+    ],
+    [
+     "2. सुगम यात्रा पर फॉर्म",
+     "mid",
+     "main"
+    ],
+    [
+     "चयन मेरिट से",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "UPSRTC is recruiting 4,087 bus conductors on contract across 18 regions of Uttar Pradesh; the posts are contractual, not regular government jobs",
+   "urls": [
+    "https://www.haribhoomi.com/jobs/news/upsrtc-conductor-recruitment-2027-4087-vacancies-apply-online-127934",
+    "https://www.ibc24.in/jobs/up-roadways-conductor-recruitment-2026-4087-posts-apply-last-date-3871550.html",
+    "https://english.dainikjagranmpcg.com/education/upsrtc-conductor-recruitment-2027-apply-online-for-4087-posts/article-54220"
+   ]
+  },
+  {
+   "claim": "Online applications opened 25 December 2026 and close on 8 January 2027 at 5 pm",
+   "urls": [
+    "https://sugamyatra.up.in/recruitment.html",
+    "https://www.haribhoomi.com/jobs/news/upsrtc-conductor-recruitment-2027-4087-vacancies-apply-online-127934",
+    "https://www.ibc24.in/jobs/up-roadways-conductor-recruitment-2026-4087-posts-apply-last-date-3871550.html",
+    "https://english.dainikjagranmpcg.com/education/upsrtc-conductor-recruitment-2027-apply-online-for-4087-posts/article-54220"
+   ]
+  },
+  {
+   "claim": "Applicants need Class 12 (Intermediate) and a CCC computer certificate",
+   "urls": [
+    "https://sugamyatra.up.in/recruitment.html",
+    "https://www.haribhoomi.com/jobs/news/upsrtc-conductor-recruitment-2027-4087-vacancies-apply-online-127934",
+    "https://www.ibc24.in/jobs/up-roadways-conductor-recruitment-2026-4087-posts-apply-last-date-3871550.html",
+    "https://english.dainikjagranmpcg.com/education/upsrtc-conductor-recruitment-2027-apply-online-for-4087-posts/article-54220"
+   ]
+  },
+  {
+   "claim": "Age 18 to 40 years, with relaxation for reserved categories as per rules",
+   "urls": [
+    "https://sugamyatra.up.in/recruitment.html",
+    "https://www.haribhoomi.com/jobs/news/upsrtc-conductor-recruitment-2027-4087-vacancies-apply-online-127934",
+    "https://english.dainikjagranmpcg.com/education/upsrtc-conductor-recruitment-2027-apply-online-for-4087-posts/article-54220"
+   ]
+  },
+  {
+   "claim": "Payment is ₹2.16 per kilometre operated",
+   "urls": [
+    "https://www.ibc24.in/jobs/up-roadways-conductor-recruitment-2026-4087-posts-apply-last-date-3871550.html",
+    "https://english.dainikjagranmpcg.com/education/upsrtc-conductor-recruitment-2027-apply-online-for-4087-posts/article-54220"
+   ]
+  },
+  {
+   "claim": "Fee is ₹200 for General and OBC and ₹100 for SC and ST; a convenience charge can be added",
+   "urls": [
+    "https://sugamyatra.up.in/recruitment.html",
+    "https://www.haribhoomi.com/jobs/news/upsrtc-conductor-recruitment-2027-4087-vacancies-apply-online-127934",
+    "https://www.ibc24.in/jobs/up-roadways-conductor-recruitment-2026-4087-posts-apply-last-date-3871550.html",
+    "https://english.dainikjagranmpcg.com/education/upsrtc-conductor-recruitment-2027-apply-online-for-4087-posts/article-54220"
+   ]
+  },
+  {
+   "claim": "Selection is by merit; the form is filled on UPSRTC's Sugam Yatra portal",
+   "urls": [
+    "https://sugamyatra.up.in/recruitment.html",
+    "https://www.haribhoomi.com/jobs/news/upsrtc-conductor-recruitment-2027-4087-vacancies-apply-online-127934",
+    "https://english.dainikjagranmpcg.com/education/upsrtc-conductor-recruitment-2027-apply-online-for-4087-posts/article-54220"
+   ]
+  },
+  {
+   "claim": "Registration on the Sewayojan portal is required",
+   "urls": [
+    "https://www.haribhoomi.com/jobs/news/upsrtc-conductor-recruitment-2027-4087-vacancies-apply-online-127934",
+    "https://english.dainikjagranmpcg.com/education/upsrtc-conductor-recruitment-2027-apply-online-for-4087-posts/article-54220"
+   ]
+  },
+  {
+   "claim": "The recruitment is subject to the final decision of a pending Allahabad High Court case",
+   "urls": [
+    "https://www.haribhoomi.com/jobs/news/upsrtc-conductor-recruitment-2027-4087-vacancies-apply-online-127934",
+    "https://english.dainikjagranmpcg.com/education/upsrtc-conductor-recruitment-2027-apply-online-for-4087-posts/article-54220"
+   ]
+  }
+ ],
+ "caption": "12वीं पास हैं? यूपी रोडवेज में बस कंडक्टर के 4,087 पदों पर आवेदन चल रहे हैं।\n\n✅ आखिरी तारीख: 8 जनवरी 2027, शाम 5 बजे\n✅ योग्यता: 12वीं पास और CCC सर्टिफिकेट, उम्र 18 से 40 साल (आरक्षित वर्ग को नियम से छूट)\n✅ फीस: सामान्य और OBC ₹200, SC और ST ₹100, पोर्टल शुल्क अलग हो सकता है\n✅ नौकरी संविदा की है, पक्की नहीं। भुगतान ₹2.16 प्रति किलोमीटर\n✅ सेवायोजन पोर्टल पर पंजीकरण ज़रूरी, चयन मेरिट से\n\nयह भर्ती इलाहाबाद हाईकोर्ट में चल रहे मामले के अंतिम फैसले के अधीन है।\n\nआपके घर में कौन इस भर्ती का फॉर्म भर सकता है?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nआधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: UPSRTC सुगम यात्रा पोर्टल, हरिभूमि, Dainik Jagran MP CG\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#UPSRTC #UPRoadways #ConductorBharti #SarkariNaukri #KhabarDonoTaraf",
+ "link": "https://sugamyatra.up.in/recruitment.html"
+}

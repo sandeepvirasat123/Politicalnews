@@ -1,0 +1,182 @@
+{
+ "category": "money",
+ "source": "RBI, Informist, Corp Law Updates",
+ "scenes": [
+  {
+   "label": "ऑनलाइन ठगी",
+   "icon": "warning",
+   "say": "ऑनलाइन ठगी में पैसा गया? एक जनवरी से, पच्चीस हज़ार रुपये तक मुआवज़ा मिल सकता है।",
+   "lines": [
+    [
+     "ठगी में पैसा गया?",
+     "mid",
+     "alert"
+    ],
+    [
+     "₹25,000 तक मुआवज़ा",
+     "mid",
+     "good"
+    ],
+    [
+     "RBI का नियम, 1 जनवरी से",
+     "small",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "किसे मिलेगा?",
+   "icon": "rupee-notes",
+   "say": "नियम आर बी आई का है। नुकसान पचास हज़ार रुपये तक का हो, तभी यह मुआवज़ा मिलेगा।",
+   "lines": [
+    [
+     "₹50,000 तक का नुकसान",
+     "mid",
+     "main"
+    ],
+    [
+     "इससे ज़्यादा पर नहीं",
+     "mid",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "कितना मिलेगा?",
+   "icon": "abacus",
+   "say": "वापस मिली रकम घटाकर, बाकी नुकसान का पचासी प्रतिशत, या पच्चीस हज़ार रुपये, जो भी कम हो।",
+   "lines": [
+    [
+     "बाकी नुकसान का 85%",
+     "big",
+     "good"
+    ],
+    [
+     "या ₹25,000",
+     "mid",
+     "main"
+    ],
+    [
+     "जो भी कम हो",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "5 दिन में शिकायत",
+   "icon": "telephone-receiver",
+   "say": "सबसे ज़रूरी बात। ठगी के पाँच दिन के अंदर, उन्नीस सौ तीस नंबर पर, और अपने बैंक में भी शिकायत करें।",
+   "lines": [
+    [
+     "5 दिन के अंदर",
+     "mid",
+     "alert"
+    ],
+    [
+     "1930 पर शिकायत",
+     "mid",
+     "main"
+    ],
+    [
+     "और बैंक में भी",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "शर्तें",
+   "icon": "clipboard",
+   "say": "यह मुआवज़ा जीवन में एक ही बार मिलेगा, और बैंक की जाँच में ठगी सही पाई जानी चाहिए। पुरानी ठगी इसमें नहीं आएगी।",
+   "lines": [
+    [
+     "जीवन में 1 ही बार",
+     "mid",
+     "main"
+    ],
+    [
+     "बैंक पहले जाँच करेगा",
+     "mid",
+     "soft"
+    ],
+    [
+     "पुरानी ठगी शामिल नहीं",
+     "mid",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "RBI's amendment directions of 24 June 2026 add compensation for small-value digital fraud and apply to electronic banking transactions on or after 1 January 2027",
+   "urls": [
+    "https://www.rbi.org.in/scripts/notificationuser.aspx?Id=13543",
+    "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63011",
+    "https://www.informistmedia.com/EquityWire/53433/Digital-Frauds-RBI-OKs-compensation-mechanism-for-small-value-digital-fraud-in-new-norms",
+    "https://www.corplawupdates.in/updates/rbi-fraudulent-ebt-customer-protection-compensation-directions"
+   ]
+  },
+  {
+   "claim": "Compensation covers frauds occurring up to 1 year from 1 January 2027, so earlier frauds are not covered",
+   "urls": [
+    "https://www.rbi.org.in/scripts/notificationuser.aspx?Id=13543",
+    "https://www.informistmedia.com/EquityWire/53433/Digital-Frauds-RBI-OKs-compensation-mechanism-for-small-value-digital-fraud-in-new-norms",
+    "https://www.corplawupdates.in/updates/rbi-fraudulent-ebt-customer-protection-compensation-directions"
+   ]
+  },
+  {
+   "claim": "An individual victim (including a sole proprietor) with a gross loss up to ₹50,000 gets 85% of the net loss or ₹25,000, whichever is less",
+   "urls": [
+    "https://www.rbi.org.in/scripts/notificationuser.aspx?Id=13543",
+    "https://www.informistmedia.com/EquityWire/53433/Digital-Frauds-RBI-OKs-compensation-mechanism-for-small-value-digital-fraud-in-new-norms",
+    "https://www.corplawupdates.in/updates/rbi-fraudulent-ebt-customer-protection-compensation-directions",
+    "https://rmaindia.org/rbis-digital-fraud-compensation-framework-what-the-%E2%82%B925000-cap-and-85-payout-rule-actually-mean/"
+   ]
+  },
+  {
+   "claim": "The fraud must be reported within 5 calendar days of its occurrence to the National Cyber Crime Reporting Portal or helpline 1930, and also to the bank",
+   "urls": [
+    "https://www.rbi.org.in/scripts/notificationuser.aspx?Id=13543",
+    "https://www.corplawupdates.in/updates/rbi-fraudulent-ebt-customer-protection-compensation-directions",
+    "https://rmaindia.org/rbis-digital-fraud-compensation-framework-what-the-%E2%82%B925000-cap-and-85-payout-rule-actually-mean/"
+   ]
+  },
+  {
+   "claim": "The compensation is payable only 1 time in a victim's lifetime",
+   "urls": [
+    "https://www.rbi.org.in/scripts/notificationuser.aspx?Id=13543",
+    "https://www.informistmedia.com/EquityWire/53433/Digital-Frauds-RBI-OKs-compensation-mechanism-for-small-value-digital-fraud-in-new-norms",
+    "https://www.corplawupdates.in/updates/rbi-fraudulent-ebt-customer-protection-compensation-directions",
+    "https://rmaindia.org/rbis-digital-fraud-compensation-framework-what-the-%E2%82%B925000-cap-and-85-payout-rule-actually-mean/"
+   ]
+  },
+  {
+   "claim": "The bank must first find the loss bona fide; it then pays within 5 calendar days of receiving the application",
+   "urls": [
+    "https://www.rbi.org.in/scripts/notificationuser.aspx?Id=13543",
+    "https://www.informistmedia.com/EquityWire/53433/Digital-Frauds-RBI-OKs-compensation-mechanism-for-small-value-digital-fraud-in-new-norms"
+   ]
+  }
+ ],
+ "caption": "ऑनलाइन ठगी में पैसा गया? 1 जनवरी 2027 से ₹25,000 तक मुआवज़ा मिल सकता है।\n\n✅ किसे: जिस व्यक्ति का ₹50,000 तक का नुकसान हो\n✅ कितना: वापस मिली रकम घटाकर बाकी नुकसान का 85% या ₹25,000, जो भी कम हो\n✅ क्या करें: ठगी के 5 दिन के अंदर 1930 या साइबर क्राइम पोर्टल पर, और बैंक में भी शिकायत करें\n✅ शर्त: बैंक की जाँच में ठगी सही पाई जाए, और यह जीवन में 1 ही बार मिलेगा\n✅ कब की ठगी: 1 जनवरी 2027 से 1 साल के अंदर हुई ठगी, उससे पहले की नहीं\n\nक्या आपके घर में सबको 1930 नंबर याद है?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nRBI की आधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: RBI, Informist, Corp Law Updates\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#RBI #CyberFraud #OnlineFraud #UPIFraud #KhabarDonoTaraf",
+ "link": "https://www.rbi.org.in/scripts/notificationuser.aspx?Id=13543"
+}

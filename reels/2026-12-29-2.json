@@ -1,0 +1,190 @@
+{
+ "category": "tech",
+ "source": "संचार साथी (CEIR), Digit, India TV",
+ "scenes": [
+  {
+   "label": "फोन खो गया?",
+   "icon": "mobile-phone",
+   "say": "फ़ोन खो गया या चोरी हो गया? सरकारी पोर्टल से उसे ब्लॉक कर सकते हैं।",
+   "lines": [
+    [
+     "फोन खोया या चोरी?",
+     "mid",
+     "alert"
+    ],
+    [
+     "ऐसे ब्लॉक करें",
+     "big",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "क्या फायदा?",
+   "icon": "locked",
+   "say": "ब्लॉक होने के बाद, उस फ़ोन में भारत का कोई भी मोबाइल नेटवर्क नहीं चलेगा। दूसरी सिम डालने पर भी नहीं।",
+   "lines": [
+    [
+     "कोई नेटवर्क नहीं चलेगा",
+     "mid",
+     "good"
+    ],
+    [
+     "दूसरी सिम पर भी नहीं",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "पहले 2 काम",
+   "icon": "police-car-light",
+   "say": "पहले पुलिस में शिकायत करें, और उसकी कॉपी रखें। फिर उसी नंबर की नई सिम लें, क्योंकि ओ टी पी उसी पर आएगा।",
+   "lines": [
+    [
+     "1. पुलिस में शिकायत",
+     "mid",
+     "main"
+    ],
+    [
+     "2. उसी नंबर की नई सिम",
+     "mid",
+     "main"
+    ],
+    [
+     "OTP इसी पर आएगा",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "फिर ब्लॉक करें",
+   "icon": "laptop",
+   "say": "अब संचार साथी पोर्टल पर, खोए फ़ोन को ब्लॉक करने वाला फ़ॉर्म भरें। शिकायत की कॉपी और पहचान पत्र लगाएँ।",
+   "lines": [
+    [
+     "संचार साथी पोर्टल",
+     "mid",
+     "good"
+    ],
+    [
+     "sancharsaathi.gov.in",
+     "mid",
+     "main"
+    ],
+    [
+     "शिकायत और ID लगाएं",
+     "mid",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "संभाल कर रखें",
+   "icon": "key",
+   "say": "जो रिक्वेस्ट आई डी मिले, उसे संभाल कर रखें। फ़ोन मिल जाए, तो उसी से अनब्लॉक होगा।",
+   "lines": [
+    [
+     "Request ID लिख लें",
+     "mid",
+     "alert"
+    ],
+    [
+     "इसी से अनब्लॉक होगा",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "आज ही करें",
+   "icon": "package",
+   "say": "और आज ही, डिब्बे या बिल से अपना आई एम ई आई नंबर लिख लें।",
+   "lines": [
+    [
+     "IMEI नंबर लिख लें",
+     "mid",
+     "good"
+    ],
+    [
+     "डिब्बे या बिल पर देखें",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "The government's CEIR service on the Sanchar Saathi portal (sancharsaathi.gov.in) lets users block a lost or stolen mobile handset",
+   "urls": [
+    "https://ceir.sancharsaathi.gov.in/Home/index.jsp",
+    "https://ceir.sancharsaathi.gov.in/HelpDocuments/English/CEIR_Mobile_User_Manual_English_v02.pdf",
+    "https://www.digit.in/how-to/general/how-to-block-unblock-and-check-status-of-your-lost-or-stolen-device-on-sanchar-saathi.html",
+    "https://www.indiatvnews.com/technology/news/how-to-trace-your-lost-mobile-phone-by-imei-number-in-india-guide-2025-09-03-1006459"
+   ]
+  },
+  {
+   "claim": "A blocked phone cannot get mobile service on any network in India, even with a different SIM",
+   "urls": [
+    "https://ceir.sancharsaathi.gov.in/HelpDocuments/English/CEIR_Mobile_User_Manual_English_v02.pdf",
+    "https://telanganatoday.com/cyber-talk-lost-your-mobile-phone-heres-what-to-do",
+    "https://croma.com/unboxed/how-to-track-and-block-lost-or-stolen-smartphone-with-sanchar-saathi-portal"
+   ]
+  },
+  {
+   "claim": "Before the request 2 things are needed: a police complaint (keep the copy) and a new SIM of the same number, on which the OTP comes",
+   "urls": [
+    "https://ceir.sancharsaathi.gov.in/HelpDocuments/English/CEIR_Mobile_User_Manual_English_v02.pdf",
+    "https://www.digit.in/how-to/general/how-to-block-unblock-and-check-status-of-your-lost-or-stolen-device-on-sanchar-saathi.html",
+    "https://www.indiatvnews.com/technology/news/how-to-trace-your-lost-mobile-phone-by-imei-number-in-india-guide-2025-09-03-1006459",
+    "https://croma.com/unboxed/how-to-track-and-block-lost-or-stolen-smartphone-with-sanchar-saathi-portal"
+   ]
+  },
+  {
+   "claim": "The form needs the police complaint and an identity proof; the purchase invoice is optional in the official manual",
+   "urls": [
+    "https://ceir.sancharsaathi.gov.in/HelpDocuments/English/CEIR_Mobile_User_Manual_English_v02.pdf",
+    "https://www.digit.in/how-to/general/how-to-block-unblock-and-check-status-of-your-lost-or-stolen-device-on-sanchar-saathi.html",
+    "https://www.indiatvnews.com/technology/news/how-to-trace-your-lost-mobile-phone-by-imei-number-in-india-guide-2025-09-03-1006459",
+    "https://croma.com/unboxed/how-to-track-and-block-lost-or-stolen-smartphone-with-sanchar-saathi-portal"
+   ]
+  },
+  {
+   "claim": "The portal gives a Request ID, which is needed to check status and to unblock the phone if it is found",
+   "urls": [
+    "https://ceir.sancharsaathi.gov.in/HelpDocuments/English/CEIR_Mobile_User_Manual_English_v02.pdf",
+    "https://www.digit.in/how-to/general/how-to-block-unblock-and-check-status-of-your-lost-or-stolen-device-on-sanchar-saathi.html",
+    "https://telanganatoday.com/cyber-talk-lost-your-mobile-phone-heres-what-to-do",
+    "https://croma.com/unboxed/how-to-track-and-block-lost-or-stolen-smartphone-with-sanchar-saathi-portal"
+   ]
+  },
+  {
+   "claim": "The IMEI number can be found on the phone's box or purchase bill",
+   "urls": [
+    "https://www.indiatvnews.com/technology/news/how-to-trace-your-lost-mobile-phone-by-imei-number-in-india-guide-2025-09-03-1006459",
+    "https://www.gizbot.com/how-to/tips-tricks/how-to-track-a-lost-mobile-phone-in-india-step-by-step-guide-118237.html"
+   ]
+  }
+ ],
+ "caption": "फोन खो गया या चोरी हो गया? सरकारी पोर्टल से उसे ब्लॉक कर सकते हैं।\n\n✅ सबसे पहले पुलिस में शिकायत करें और कॉपी रखें\n✅ उसी नंबर की नई सिम लें, OTP उसी पर आएगा\n✅ संचार साथी पोर्टल (sancharsaathi.gov.in) पर खोए फोन को ब्लॉक करने का फॉर्म भरें, शिकायत की कॉपी और पहचान पत्र लगाएं\n✅ Request ID संभाल कर रखें, फोन मिलने पर उसी से अनब्लॉक होगा\n✅ ब्लॉक फोन में भारत का कोई भी मोबाइल नेटवर्क नहीं चलता\n\nध्यान रहे, ब्लॉक करने से फोन वापस मिलने की गारंटी नहीं है।\n\nक्या आपको अपने फोन का IMEI नंबर पता है?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nआधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: संचार साथी (CEIR), Digit, India TV, Telangana Today\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#SancharSaathi #CEIR #LostPhone #IMEI #KhabarDonoTaraf",
+ "link": "https://ceir.sancharsaathi.gov.in/Home/index.jsp"
+}
