@@ -1,0 +1,215 @@
+{
+ "category": "education",
+ "source": "प्रभात खबर, हरिभूमि, IBC24",
+ "scenes": [
+  {
+   "label": "यूपी के लिए",
+   "icon": "school",
+   "say": "यूपी में प्राइवेट स्कूल में मुफ़्त पढ़ाई। आवेदन एक जनवरी से।",
+   "lines": [
+    [
+     "प्राइवेट स्कूल में",
+     "mid",
+     "main"
+    ],
+    [
+     "मुफ्त पढ़ाई",
+     "big",
+     "good"
+    ],
+    [
+     "आवेदन 1 जनवरी से",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "क्या मिलेगा?",
+   "icon": "books",
+   "say": "आर टी ई कानून में, पच्चीस प्रतिशत सीटें ज़रूरतमंद बच्चों के लिए हैं। दाखिला प्री प्राइमरी या पहली कक्षा में, और पढ़ाई आठवीं तक मुफ़्त।",
+   "lines": [
+    [
+     "25% सीटें",
+     "big",
+     "main"
+    ],
+    [
+     "कक्षा 8 तक मुफ्त",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "किसे मिलेगा?",
+   "icon": "busts-in-silhouette",
+   "say": "सालाना आय एक लाख रुपये तक वाले परिवार आवेदन कर सकते हैं। एस सी, एस टी, ओ बी सी और दिव्यांग बच्चे भी।",
+   "lines": [
+    [
+     "आय ₹1 लाख तक",
+     "mid",
+     "main"
+    ],
+    [
+     "या SC, ST, OBC",
+     "mid",
+     "main"
+    ],
+    [
+     "या दिव्यांग बच्चे",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "पहला चरण",
+   "icon": "spiral-calendar",
+   "say": "पहले चरण के फ़ॉर्म, एक से बारह जनवरी तक। लॉटरी चौबीस जनवरी को।",
+   "lines": [
+    [
+     "1 से 12 जनवरी",
+     "big",
+     "alert"
+    ],
+    [
+     "लॉटरी 24 जनवरी",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "कागज़ तैयार रखें",
+   "icon": "clipboard",
+   "say": "जन्म प्रमाण पत्र, निवास प्रमाण पत्र, और आय या जाति प्रमाण पत्र अभी तैयार रखें।",
+   "lines": [
+    [
+     "जन्म प्रमाण पत्र",
+     "mid",
+     "main"
+    ],
+    [
+     "निवास प्रमाण पत्र",
+     "mid",
+     "main"
+    ],
+    [
+     "आय या जाति प्रमाण पत्र",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "ध्यान रखें",
+   "icon": "laptop",
+   "say": "सीट लॉटरी से मिलती है, इसलिए दाखिला पक्का नहीं। उम्र की शर्त आर टी ई पोर्टल पर देख लें।",
+   "lines": [
+    [
+     "सीट लॉटरी से",
+     "mid",
+     "alert"
+    ],
+    [
+     "rte25.upsdc.gov.in",
+     "mid",
+     "main"
+    ],
+    [
+     "उम्र की शर्त यहां देखें",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "UP RTE admission 2027-28: phase 1 online applications 1 to 12 January 2027, verification by 22 January, lottery 24 January",
+   "urls": [
+    "https://www.prabhatkhabar.com/state/uttar-pradesh/up-rte-admission-2027-online-application-date-eligibility-free-private-school-admission",
+    "https://www.haribhoomi.com/education/news/up-rte-admission-2027-28-application-dates-eligibility-126321",
+    "https://www.ibc24.in/uttar-pradesh/lucknow/rte-admission-2027-28-january-1-application-lottery-schedule-eligibility-3870198.html",
+    "https://testbook.com/news/up-rte-admission-2027-28/",
+    "https://www.careerindia.com/news/admissions/up-rte-admission-2027-28-online-applications-begin-january-1-070179.html"
+   ]
+  },
+  {
+   "claim": "Phase 2 applications 1 to 12 February 2027 and phase 3 applications 1 to 12 March 2027",
+   "urls": [
+    "https://www.prabhatkhabar.com/state/uttar-pradesh/up-rte-admission-2027-online-application-date-eligibility-free-private-school-admission",
+    "https://www.haribhoomi.com/education/news/up-rte-admission-2027-28-application-dates-eligibility-126321",
+    "https://www.ibc24.in/uttar-pradesh/lucknow/rte-admission-2027-28-january-1-application-lottery-schedule-eligibility-3870198.html",
+    "https://testbook.com/news/up-rte-admission-2027-28/",
+    "https://www.careerindia.com/news/admissions/up-rte-admission-2027-28-online-applications-begin-january-1-070179.html"
+   ]
+  },
+  {
+   "claim": "25% of entry-level seats in recognised unaided private schools are reserved under section 12(1)(c) of the RTE Act; entry is at pre-primary or class 1",
+   "urls": [
+    "https://www.prabhatkhabar.com/state/uttar-pradesh/up-rte-admission-2027-online-application-date-eligibility-free-private-school-admission",
+    "https://www.haribhoomi.com/education/news/up-rte-admission-2027-28-application-dates-eligibility-126321",
+    "https://testbook.com/news/up-rte-admission-2027-28/"
+   ]
+  },
+  {
+   "claim": "Education is free up to class 8",
+   "urls": [
+    "https://www.prabhatkhabar.com/state/uttar-pradesh/up-rte-admission-2027-online-application-date-eligibility-free-private-school-admission",
+    "https://testbook.com/news/up-rte-admission-2027-28/"
+   ]
+  },
+  {
+   "claim": "Eligible: families with annual income up to ₹1 lakh; also SC, ST, OBC children and children with disabilities",
+   "urls": [
+    "https://www.haribhoomi.com/education/news/up-rte-admission-2027-28-application-dates-eligibility-126321",
+    "https://www.ibc24.in/uttar-pradesh/lucknow/rte-admission-2027-28-january-1-application-lottery-schedule-eligibility-3870198.html",
+    "https://testbook.com/news/up-rte-admission-2027-28/"
+   ]
+  },
+  {
+   "claim": "Documents: birth certificate, residence certificate, income certificate or caste certificate as applicable",
+   "urls": [
+    "https://www.prabhatkhabar.com/state/uttar-pradesh/up-rte-admission-2027-online-application-date-eligibility-free-private-school-admission",
+    "https://www.ibc24.in/uttar-pradesh/lucknow/rte-admission-2027-28-january-1-application-lottery-schedule-eligibility-3870198.html",
+    "https://testbook.com/news/up-rte-admission-2027-28/"
+   ]
+  },
+  {
+   "claim": "Seats are allotted by online lottery; the portal is rte25.upsdc.gov.in",
+   "urls": [
+    "https://www.prabhatkhabar.com/state/uttar-pradesh/up-rte-admission-2027-online-application-date-eligibility-free-private-school-admission",
+    "https://testbook.com/news/up-rte-admission-2027-28/",
+    "https://www.careerindia.com/news/admissions/up-rte-admission-2027-28-online-applications-begin-january-1-070179.html"
+   ]
+  },
+  {
+   "claim": "School must be within the family's ward or gram panchayat limits (urban: mapped schools)",
+   "urls": [
+    "https://www.haribhoomi.com/education/news/up-rte-admission-2027-28-application-dates-eligibility-126321",
+    "https://www.ibc24.in/uttar-pradesh/lucknow/rte-admission-2027-28-january-1-application-lottery-schedule-eligibility-3870198.html"
+   ]
+  }
+ ],
+ "caption": "यूपी में प्राइवेट स्कूल में मुफ्त पढ़ाई के लिए आवेदन 1 जनवरी 2027 से।\n\n✅ किसे: सालाना आय ₹1 लाख तक वाले परिवार, और SC, ST, OBC या दिव्यांग बच्चे\n✅ क्या: प्री-प्राइमरी या कक्षा 1 में दाखिला, कक्षा 8 तक पढ़ाई मुफ्त\n✅ पहला चरण: 1 से 12 जनवरी, लॉटरी 24 जनवरी\n✅ अगले चरण: 1 से 12 फरवरी और 1 से 12 मार्च\n✅ कागज़: जन्म, निवास, और आय या जाति प्रमाण पत्र\n✅ स्कूल: अपने वार्ड या ग्राम पंचायत के हिसाब से\n\nसीट लॉटरी से मिलती है, दाखिला पक्का नहीं। उम्र की शर्त rte25.upsdc.gov.in पर देखें।\n\nयह जानकारी किस बच्चे के काम आएगी?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nआधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: प्रभात खबर, हरिभूमि, IBC24, Testbook\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#RTEAdmission #UPRTE #UPNews #SarkariYojana #KhabarDonoTaraf",
+ "link": "https://www.prabhatkhabar.com/state/uttar-pradesh/up-rte-admission-2027-online-application-date-eligibility-free-private-school-admission"
+}

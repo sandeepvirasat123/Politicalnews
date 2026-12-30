@@ -1,0 +1,191 @@
+{
+ "category": "money",
+ "source": "RBI के निर्देश, Business Standard, The Tribune",
+ "scenes": [
+  {
+   "label": "पैसे कट गए?",
+   "icon": "credit-card",
+   "say": "ए टी एम से कैश नहीं निकला, पर खाते से पैसे कट गए? यह नियम याद रखें।",
+   "lines": [
+    [
+     "कैश नहीं निकला",
+     "mid",
+     "main"
+    ],
+    [
+     "पर पैसे कट गए?",
+     "big",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "कब लौटेंगे?",
+   "icon": "calendar",
+   "say": "आर बी आई के नियम से, बैंक को पाँच दिन के अंदर पैसे खुद लौटाने हैं।",
+   "lines": [
+    [
+     "5 दिन के अंदर",
+     "big",
+     "good"
+    ],
+    [
+     "बैंक खुद लौटाए",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "देर हुई तो?",
+   "icon": "rupee-notes",
+   "say": "इससे ज़्यादा देर हुई, तो हर दिन के सौ रुपये मुआवज़ा। यह बिना मांगे खाते में आना चाहिए।",
+   "lines": [
+    [
+     "₹100 रोज़",
+     "big",
+     "good"
+    ],
+    [
+     "देरी पर मुआवज़ा",
+     "mid",
+     "main"
+    ],
+    [
+     "बिना मांगे खाते में",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "UPI अटका?",
+   "icon": "mobile-phone-with-arrow",
+   "say": "यू पी आई से किसी को भेजे पैसे कटे, पर पहुँचे नहीं? तो अगले दिन तक लौटने चाहिए। दुकान का पेमेंट अटके, तो पाँच दिन में।",
+   "lines": [
+    [
+     "किसी को भेजे: 1 दिन",
+     "mid",
+     "main"
+    ],
+    [
+     "दुकान पर: 5 दिन",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "शर्त क्या है?",
+   "icon": "balance-scale",
+   "say": "शर्त यह है, कि लेनदेन आपकी गलती से फेल न हुआ हो।",
+   "lines": [
+    [
+     "गलती आपकी न हो",
+     "mid",
+     "alert"
+    ],
+    [
+     "तभी यह नियम लागू",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "पैसे न आएं तो",
+   "icon": "memo",
+   "say": "पैसे न आएं, तो बैंक या ऐप में शिकायत करें, और नंबर संभालें। एक महीने में हल न हो, तो आर बी आई लोकपाल के पास जाएं।",
+   "lines": [
+    [
+     "बैंक या ऐप में शिकायत",
+     "mid",
+     "main"
+    ],
+    [
+     "शिकायत नंबर रखें",
+     "mid",
+     "good"
+    ],
+    [
+     "1 महीने बाद RBI लोकपाल",
+     "mid",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "RBI (Digital Payments – Customer Protection) Directions, 2026, issued 24 December 2026, effective immediately, for domestic transactions; TAT counted in calendar days",
+   "urls": [
+    "https://www.business-standard.com/finance/news/new-rbi-rules-100-daily-compensation-delayed-digital-payment-reversals-126122500111_1.html",
+    "https://upstox.com/news/personal-finance/financial-regulations/failed-upi-atm-transactions-rbi-mandates-100-per-day-compensation-for-delayed-refunds/article-205649/",
+    "https://cacult.com/rbi-digital-payments-customer-protection-directions-2026/",
+    "https://www.tribuneindia.com/news/business/rbi-consolidates-digital-payment-protection-norms-mandates-automatic-compensation-for-delays-in-reversing-failed-transactions/",
+    "https://www.caclubindia.com/notice_circulars/rbi-notification-no-rbi-dpss-2026-27-484-digital-payments-customer-protection-failed-transactions-and-dispute-resolution-11845.asp"
+   ]
+  },
+  {
+   "claim": "ATM: account debited but cash not dispensed must be reversed by the bank within 5 days (T+5)",
+   "urls": [
+    "https://www.business-standard.com/finance/news/new-rbi-rules-100-daily-compensation-delayed-digital-payment-reversals-126122500111_1.html",
+    "https://upstox.com/news/personal-finance/financial-regulations/failed-upi-atm-transactions-rbi-mandates-100-per-day-compensation-for-delayed-refunds/article-205649/",
+    "https://cacult.com/rbi-digital-payments-customer-protection-directions-2026/"
+   ]
+  },
+  {
+   "claim": "Delay beyond the time limit: ₹100 per day compensation, credited automatically without a complaint or claim",
+   "urls": [
+    "https://www.business-standard.com/finance/news/new-rbi-rules-100-daily-compensation-delayed-digital-payment-reversals-126122500111_1.html",
+    "https://upstox.com/news/personal-finance/financial-regulations/failed-upi-atm-transactions-rbi-mandates-100-per-day-compensation-for-delayed-refunds/article-205649/",
+    "https://www.tribuneindia.com/news/business/rbi-consolidates-digital-payment-protection-norms-mandates-automatic-compensation-for-delays-in-reversing-failed-transactions/",
+    "https://cacult.com/rbi-digital-payments-customer-protection-directions-2026/"
+   ]
+  },
+  {
+   "claim": "UPI transfer debited but beneficiary not credited: reversal within 1 day; UPI merchant payment without confirmation: within 5 days",
+   "urls": [
+    "https://www.business-standard.com/finance/news/new-rbi-rules-100-daily-compensation-delayed-digital-payment-reversals-126122500111_1.html",
+    "https://upstox.com/news/personal-finance/financial-regulations/failed-upi-atm-transactions-rbi-mandates-100-per-day-compensation-for-delayed-refunds/article-205649/",
+    "https://www.tribuneindia.com/news/business/rbi-consolidates-digital-payment-protection-norms-mandates-automatic-compensation-for-delays-in-reversing-failed-transactions/",
+    "https://cacult.com/rbi-digital-payments-customer-protection-directions-2026/"
+   ]
+  },
+  {
+   "claim": "A failed transaction is one not completed for a reason not attributable to the customer",
+   "urls": [
+    "https://upstox.com/news/personal-finance/financial-regulations/failed-upi-atm-transactions-rbi-mandates-100-per-day-compensation-for-delayed-refunds/article-205649/",
+    "https://www.caclubindia.com/notice_circulars/rbi-notification-no-rbi-dpss-2026-27-484-digital-payments-customer-protection-failed-transactions-and-dispute-resolution-11845.asp"
+   ]
+  },
+  {
+   "claim": "Complaints can be made to the bank or in the UPI app with a unique reference number; if unresolved for up to 1 month, the customer can approach the RBI Integrated Ombudsman Scheme",
+   "urls": [
+    "https://www.tribuneindia.com/news/business/rbi-consolidates-digital-payment-protection-norms-mandates-automatic-compensation-for-delays-in-reversing-failed-transactions/",
+    "https://cacult.com/rbi-digital-payments-customer-protection-directions-2026/",
+    "https://www.caclubindia.com/notice_circulars/rbi-notification-no-rbi-dpss-2026-27-484-digital-payments-customer-protection-failed-transactions-and-dispute-resolution-11845.asp",
+    "https://www.business-standard.com/finance/news/new-rbi-rules-100-daily-compensation-delayed-digital-payment-reversals-126122500111_1.html"
+   ]
+  }
+ ],
+ "caption": "ATM से कैश नहीं निकला, पर खाते से पैसे कट गए? यह नियम याद रखें।\n\n✅ ATM: बैंक को 5 दिन के अंदर पैसे खुद लौटाने हैं\n✅ UPI से किसी को भेजे पैसे नहीं पहुंचे: 1 दिन में वापसी\n✅ UPI से दुकान का पेमेंट अटका: 5 दिन में वापसी\n✅ देरी पर ₹100 रोज़ मुआवज़ा, बिना मांगे\n✅ शर्त: लेनदेन ग्राहक की गलती से फेल न हुआ हो\n✅ 1 महीने में हल न हो तो RBI लोकपाल से शिकायत कर सकते हैं\n\nRBI के ये निर्देश 24 दिसंबर 2026 से लागू हैं।\n\nक्या कभी आपके पैसे ऐसे अटके हैं?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nआधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: RBI के निर्देश, Business Standard, The Tribune, Upstox\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#RBI #UPI #ATM #BankingNews #KhabarDonoTaraf",
+ "link": "https://www.business-standard.com/finance/news/new-rbi-rules-100-daily-compensation-delayed-digital-payment-reversals-126122500111_1.html"
+}

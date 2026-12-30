@@ -1,0 +1,186 @@
+{
+ "category": "money",
+ "source": "PIB (UIDAI), आज तक, Angel One",
+ "scenes": [
+  {
+   "label": "आधार अपडेट",
+   "icon": "identification-card",
+   "say": "आधार ऐप से ईमेल जोड़ना, इकत्तीस दिसंबर तक मुफ़्त है।",
+   "lines": [
+    [
+     "आधार ऐप से ईमेल",
+     "big",
+     "main"
+    ],
+    [
+     "31 दिसंबर तक मुफ्त",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "उसके बाद?",
+   "icon": "rupee-coin",
+   "say": "एक जनवरी से इसी काम के पचहत्तर रुपये लग सकते हैं।",
+   "lines": [
+    [
+     "1 जनवरी से",
+     "mid",
+     "main"
+    ],
+    [
+     "₹75 शुल्क",
+     "big",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "क्या फायदा?",
+   "icon": "shield",
+   "say": "ईमेल जुड़ा हो, तो आधार के इस्तेमाल की सूचना ईमेल पर मिल सकती है। इससे गलत इस्तेमाल जल्दी पकड़ में आता है।",
+   "lines": [
+    [
+     "आधार के इस्तेमाल की",
+     "mid",
+     "main"
+    ],
+    [
+     "सूचना ईमेल पर",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "कैसे करें?",
+   "icon": "mobile-phone",
+   "say": "सरकारी आधार ऐप खोलें। सर्विसेज़ में, ईमेल ऐड या अपडेट चुनें।",
+   "lines": [
+    [
+     "आधार ऐप खोलें",
+     "mid",
+     "main"
+    ],
+    [
+     "Services में जाएं",
+     "mid",
+     "main"
+    ],
+    [
+     "Email Add/Update",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "फिर क्या?",
+   "icon": "camera",
+   "say": "ईमेल लिखें, ओ टी पी डालें, और कैमरे से चेहरा दिखाकर पुष्टि करें। आधार केंद्र जाने की ज़रूरत नहीं।",
+   "lines": [
+    [
+     "OTP डालें",
+     "mid",
+     "main"
+    ],
+    [
+     "चेहरा दिखाकर पुष्टि",
+     "mid",
+     "main"
+    ],
+    [
+     "केंद्र जाना ज़रूरी नहीं",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "ध्यान रखें",
+   "icon": "warning",
+   "say": "ध्यान रहे, यह छूट सिर्फ़ ईमेल के लिए है। नाम, जन्मतिथि या मोबाइल नंबर के लिए नहीं।",
+   "lines": [
+    [
+     "छूट सिर्फ ईमेल पर",
+     "mid",
+     "alert"
+    ],
+    [
+     "नाम, जन्मतिथि, मोबाइल",
+     "mid",
+     "main"
+    ],
+    [
+     "इनके नियम अलग हैं",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Adding or changing the email in Aadhaar through the Aadhaar App is free till 31 December 2026",
+   "urls": [
+    "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2350463&lang=1&reg=3",
+    "https://www.aajtak.in/business/utility/photo/rule-change-1st-january-new-year-2027-lpg-price-bank-credit-card-to-ac-price-hike-tutc-2729853-2026-12-25",
+    "https://www.angelone.in/news/economy/uidai-provides-free-email-update-on-aadhaar-accounts-until-december-31-2026",
+    "https://www.gizbot.com/news/this-aadhaar-update-is-free-until-december-31-2026-how-to-do-it-from-your-phone-130551.html"
+   ]
+  },
+  {
+   "claim": "From 1 January 2027 the usual fee of ₹75 applies to an email update",
+   "urls": [
+    "https://www.aajtak.in/business/utility/photo/rule-change-1st-january-new-year-2027-lpg-price-bank-credit-card-to-ac-price-hike-tutc-2729853-2026-12-25",
+    "https://www.angelone.in/news/economy/uidai-provides-free-email-update-on-aadhaar-accounts-until-december-31-2026",
+    "https://patnapress.com/aadhaar-email-id-update-free-until-december-31-2026-fee-from-january-1/",
+    "https://www.gizbot.com/news/this-aadhaar-update-is-free-until-december-31-2026-how-to-do-it-from-your-phone-130551.html"
+   ]
+  },
+  {
+   "claim": "With an email linked, the holder can get notifications of Aadhaar authentication activity, which helps spot misuse",
+   "urls": [
+    "https://www.angelone.in/news/economy/uidai-provides-free-email-update-on-aadhaar-accounts-until-december-31-2026",
+    "https://patnapress.com/aadhaar-email-id-update-free-until-december-31-2026-fee-from-january-1/",
+    "https://www.gizbot.com/news/this-aadhaar-update-is-free-until-december-31-2026-how-to-do-it-from-your-phone-130551.html"
+   ]
+  },
+  {
+   "claim": "Steps: Aadhaar App, Services, Email Add/Update, enter email, OTP, face authentication; no Aadhaar centre visit needed",
+   "urls": [
+    "https://www.angelone.in/news/economy/uidai-provides-free-email-update-on-aadhaar-accounts-until-december-31-2026",
+    "https://www.gizbot.com/news/this-aadhaar-update-is-free-until-december-31-2026-how-to-do-it-from-your-phone-130551.html",
+    "https://patnapress.com/aadhaar-email-id-update-free-until-december-31-2026-fee-from-january-1/"
+   ]
+  },
+  {
+   "claim": "The waiver covers only email; name, date of birth and mobile number follow separate rules and charges",
+   "urls": [
+    "https://www.angelone.in/news/economy/uidai-provides-free-email-update-on-aadhaar-accounts-until-december-31-2026",
+    "https://www.gizbot.com/news/this-aadhaar-update-is-free-until-december-31-2026-how-to-do-it-from-your-phone-130551.html",
+    "https://patnapress.com/aadhaar-email-id-update-free-until-december-31-2026-fee-from-january-1/"
+   ]
+  }
+ ],
+ "caption": "आधार में ईमेल जोड़ना या बदलना 31 दिसंबर 2026 तक मुफ्त है।\n\n✅ यह छूट सरकारी आधार ऐप (Aadhaar App) से करने पर है\n✅ 1 जनवरी 2027 से इसी काम का ₹75 शुल्क लग सकता है\n✅ ऐप में Services, फिर Email Add/Update चुनें\n✅ ईमेल लिखें, OTP डालें और चेहरा दिखाकर पुष्टि करें\n✅ ईमेल जुड़ने पर आधार के इस्तेमाल की सूचना मिल सकती है\n✅ नाम, जन्मतिथि और मोबाइल नंबर इस छूट में शामिल नहीं हैं\n\nऐप सिर्फ Play Store या App Store से ही लें और OTP किसी को न बताएं।\n\nक्या आपके आधार में ईमेल जुड़ा है?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nआधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: PIB (UIDAI), आज तक, Angel One, Gizbot\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#Aadhaar #UIDAI #AadhaarUpdate #AadhaarApp #KhabarDonoTaraf",
+ "link": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2350463&lang=1&reg=3"
+}
