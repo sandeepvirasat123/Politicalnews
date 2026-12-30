@@ -829,6 +829,8 @@ def stats(cfg):
 
 
 def check(cfg):
+    import dups; g = Graph(cfg); g.verify(); return dups.go(g)
+def check_old(cfg):
     print("News feeds:")
     n = len(candidates(cfg, {"seen": [], "titles": []}))
     print(f"  {n} usable stories now")
