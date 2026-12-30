@@ -244,6 +244,10 @@ def silent(cfg, t=None):
 
 
 # ------------------------------------------------------------ Facebook + Instagram
+class Unsure(Exception):
+    """Instagram gave an error on the last step, so the post may be up already. Never tried again by itself."""
+
+
 class Graph:
     def __init__(self, cfg):
         self.base = f"https://graph.facebook.com/{cfg['graph_version']}"
@@ -356,10 +360,7 @@ class Graph:
                     raise
                 print(f"  Instagram try {n} refused, trying again:", str(e)[:120])
                 time.sleep(10)
-        try:
-            return self._ig_send(c["id"])
-        except RuntimeError as e:
-            raise SystemExit(f"Instagram reel: {e}. Not tried again, so it cannot post twice.") from None
+        return self._ig_send(c["id"])
 
     def instagram(self, image_url, caption):
         cid = self.call("POST", f"{self.ig}/media", "Instagram upload", data={"image_url": image_url, "caption": caption})["id"]
@@ -370,7 +371,21 @@ class Graph:
         return self._ig_send(cid)
 
     def _ig_send(self, cid):
-        return self.call("POST", f"{self.ig}/media_publish", "Instagram publish", data={"creation_id": cid})["id"]
+        """Publishes once. Instagram can answer "limit reached" although the post went up (29 and 30 Dec 2026: the same
+        posters went out several times), so after an error it is asked what really happened."""
+        try:
+            return self.call("POST", f"{self.ig}/media_publish", "Instagram publish", data={"creation_id": cid})["id"]
+        except (RuntimeError, requests.RequestException) as e:
+            why = str(e)[:150]
+        for pause in (10, 20, 40):
+            time.sleep(pause)
+            try:
+                if self.call("GET", cid, "Instagram status", params={"fields": "status_code"}).get("status_code") == "PUBLISHED":
+                    print("  Instagram gave an error, but the post is up:", why)
+                    return "published"
+            except (RuntimeError, requests.RequestException):
+                pass
+        raise Unsure(f"{why}. It may be up already: look at Instagram before posting it again")
 
     def _ig_wait(self, cid, tries):
         for _ in range(tries):
@@ -503,6 +518,8 @@ def approve(cfg):
             say(f"The link comment did not go up: {e}\n\nAdd it by hand: {s['link']}")
     try:
         g.instagram(g.photo_url(pid), ig_cap)
+    except Unsure as e:
+        return say(f"Posted on Facebook. Instagram gave an error, so please look there: {e}", True)
     except Exception as e:  # noqa: BLE001
         say(f"Instagram did not post: {e}\n\nReply **ok** to retry Instagram only.")
         raise
@@ -528,6 +545,8 @@ def run(cfg, preview=False):
             try:
                 g.instagram(g.photo_url(r["photo"]), r["caption"])
                 print("Instagram retry worked")
+            except Unsure as e:
+                print("Instagram retry not sure, not repeated:", e)
             except Exception as e:  # noqa: BLE001
                 print("Instagram retry failed:", e)
                 r["tries"] += 1
@@ -640,6 +659,8 @@ def run(cfg, preview=False):
             try:
                 g.instagram(g.photo_url(pid), ig_cap)
                 print("  Instagram posted")
+            except Unsure as e:
+                print("  Instagram not sure, not repeated:", e)
             except Exception as e:  # noqa: BLE001
                 print("  Instagram failed, will retry next run:", e)
                 state["ig_retry"].append({"photo": pid, "caption": ig_cap, "tries": 0})
@@ -754,6 +775,9 @@ def reel_job(cfg):
         try:
             mine[key] = fn() or "yes"
             print(f"  {key}: done")
+        except Unsure as e:
+            mine[key] = "unsure"  # counts as posted, so it can never go out twice
+            print(f"  {key}: UNSURE {e}")
         except Exception as e:  # noqa: BLE001
             print(f"  {key}: FAILED {e}")
             failed.append(key)

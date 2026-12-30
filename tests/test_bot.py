@@ -227,3 +227,19 @@ def test_five_reels_a_day():
             n = bot.due_reel(c, done, t(h, m))
             if n: went.append(f"{h}:{n[-1]}"); done[n] = {"facebook": "1", "instagram": "1", "at": t(h, m).isoformat()}
     assert went == ["9:1", "12:2", "15:3", "18:4", "20:5"] and c["reels_per_day"] == 5
+def limit_net(status):
+    net = FakeNet(); old = net.request
+    def request(m, url, **k):
+        if url.endswith("/media_publish"): net.calls.append((m, url, k)); return mock.Mock(ok=False, status_code=403, json=lambda: {"error": {"message": "Application request limit reached"}}, text="")
+        if (k.get("params") or {}).get("fields") == "status_code": return mock.Mock(ok=True, status_code=200, json=lambda: {"status_code": status}, text="")
+        return old(m, url, **k)
+    net.request = request; return net
+def test_instagram_error_never_posts_twice():
+    one = cfg | {"feeds": cfg["feeds"][:1]}
+    for status in ("PUBLISHED", "FINISHED"):
+        st = os.path.join(tempfile.mkdtemp(), "s.json"); net = limit_net(status)
+        with mock.patch.object(bot.time, "sleep", lambda s: None):
+            go(net, lambda: bot.run(one), state=st); go(net, lambda: bot.run(one), state=st)
+            assert net.n("media_publish") == 1 and json.load(open(st))["ig_retry"] == []
+            go(net, lambda: bot.approve(one), "ok", st); go(net, lambda: bot.approve(one), "ok", st)
+            assert net.n("media_publish") == 2 and net.issue["state"] == "closed"
