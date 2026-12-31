@@ -1,0 +1,177 @@
+{
+ "category": "tech",
+ "source": "गृह मंत्रालय का I4C, आज तक, The Tribune",
+ "scenes": [
+  {
+   "label": "फोन पर ठगी",
+   "icon": "mobile-phone-with-arrow",
+   "say": "डिलीवरी वाला फ़ोन पर कोई कोड डायल करने को कहे? रुकिए। यह ठगी हो सकती है।",
+   "lines": [
+    [
+     "कोड डायल करो?",
+     "big",
+     "alert"
+    ],
+    [
+     "यह ठगी हो सकती है",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "कौन सा कोड?",
+   "icon": "warning",
+   "say": "स्टार दो एक स्टार, या स्टार चार शून्य एक हैश। इसके बाद, ठग अपना नंबर जोड़ने को कहते हैं।",
+   "lines": [
+    [
+     "*21* या *401#",
+     "big",
+     "main"
+    ],
+    [
+     "और आगे ठग का नंबर",
+     "mid",
+     "main"
+    ],
+    [
+     "डायल न करें",
+     "mid",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "क्या होता है?",
+   "icon": "telephone-receiver",
+   "say": "इससे कॉल फ़ॉरवर्डिंग चालू हो सकती है। आपकी कॉल, और कॉल पर आने वाला ओ टी पी, ठग के पास पहुँच सकता है।",
+   "lines": [
+    [
+     "आपकी कॉल और OTP",
+     "mid",
+     "main"
+    ],
+    [
+     "ठग के पास",
+     "big",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "बंद कैसे करें?",
+   "icon": "check-mark-button",
+   "say": "बंद करना आसान है। हैश हैश, शून्य शून्य दो, हैश डायल करने से, सारी कॉल फ़ॉरवर्डिंग बंद की जा सकती है।",
+   "lines": [
+    [
+     "##002#",
+     "big",
+     "good"
+    ],
+    [
+     "डायल करें",
+     "mid",
+     "main"
+    ],
+    [
+     "कॉल फॉरवर्डिंग बंद",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "ठगी हो जाए तो",
+   "icon": "shield",
+   "say": "पैसे कट जाएं, तो तुरंत एक नौ तीन शून्य पर कॉल करें। यह वीडियो घर में सबको भेजें।",
+   "lines": [
+    [
+     "1930 पर कॉल करें",
+     "mid",
+     "alert"
+    ],
+    [
+     "cybercrime.gov.in",
+     "mid",
+     "main"
+    ],
+    [
+     "घर में सबको बताएं",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "I4C (Home Ministry) warned that callers posing as delivery or courier agents ask people to dial a USSD code starting with *21* followed by the fraudster's number",
+   "urls": [
+    "https://newsable.asianetnews.com/india/cybercriminals-exploit-call-forwarding-for-financial-fraud-i4c-warns-articleshow-2bgh0ie",
+    "https://www.newkerala.com/news/a/cyber-alert-scammers-reroute-calls-alerts-381.htm",
+    "https://the420.in/i4c-warning-ussd-call-forwarding-scam-bank-otp-india/",
+    "https://www.aajtak.in/technology/tech-tips-and-tricks-/story/call-forwarding-scam-mha-i4c-cyber-fraud-alert-ttecm-dskc-2433601-2026-01-08"
+   ]
+  },
+  {
+   "claim": "DoT warned against dialling *401# followed by an unknown number; it forwards all incoming calls to that number",
+   "urls": [
+    "https://www.tribuneindia.com/news/india/malicious-calls-centre-warns-users-against-dialling-401-followed-by-unknown-mobile-number-580387",
+    "https://www.scanmyshadow.com/blog/2026/09/call-forwarding-scam-401-ussd-how-to-check-and-cancel.html"
+   ]
+  },
+  {
+   "claim": "Call forwarding lets the fraudster receive calls including bank OTP and verification calls",
+   "urls": [
+    "https://newsable.asianetnews.com/india/cybercriminals-exploit-call-forwarding-for-financial-fraud-i4c-warns-articleshow-2bgh0ie",
+    "https://www.newkerala.com/news/a/cyber-alert-scammers-reroute-calls-alerts-381.htm",
+    "https://the420.in/i4c-warning-ussd-call-forwarding-scam-bank-otp-india/",
+    "https://www.aajtak.in/technology/tech-tips-and-tricks-/story/call-forwarding-scam-mha-i4c-cyber-fraud-alert-ttecm-dskc-2433601-2026-01-08"
+   ]
+  },
+  {
+   "claim": "Dialling ##002# deactivates all call forwarding",
+   "urls": [
+    "https://newsable.asianetnews.com/india/cybercriminals-exploit-call-forwarding-for-financial-fraud-i4c-warns-articleshow-2bgh0ie",
+    "https://www.newkerala.com/news/a/cyber-alert-scammers-reroute-calls-alerts-381.htm",
+    "https://the420.in/i4c-warning-ussd-call-forwarding-scam-bank-otp-india/",
+    "https://www.aajtak.in/technology/tech-tips-and-tricks-/story/call-forwarding-scam-mha-i4c-cyber-fraud-alert-ttecm-dskc-2433601-2026-01-08"
+   ]
+  },
+  {
+   "claim": "Report fraud on 1930 or cybercrime.gov.in",
+   "urls": [
+    "https://newsable.asianetnews.com/india/cybercriminals-exploit-call-forwarding-for-financial-fraud-i4c-warns-articleshow-2bgh0ie",
+    "https://www.newkerala.com/news/a/cyber-alert-scammers-reroute-calls-alerts-381.htm"
+   ]
+  },
+  {
+   "claim": "Codes starting with *61* and *67* from unknown callers are also risky",
+   "urls": [
+    "https://newsable.asianetnews.com/india/cybercriminals-exploit-call-forwarding-for-financial-fraud-i4c-warns-articleshow-2bgh0ie",
+    "https://www.newkerala.com/news/a/cyber-alert-scammers-reroute-calls-alerts-381.htm",
+    "https://the420.in/i4c-warning-ussd-call-forwarding-scam-bank-otp-india/",
+    "https://www.aajtak.in/technology/tech-tips-and-tricks-/story/call-forwarding-scam-mha-i4c-cyber-fraud-alert-ttecm-dskc-2433601-2026-01-08"
+   ]
+  }
+ ],
+ "caption": "डिलीवरी वाला फोन पर कोई कोड डायल करने को कहे, तो रुकिए। यह ठगी हो सकती है।\n\n✅ अनजान के कहने पर *21*, *61*, *67* या *401# से शुरू कोड डायल न करें\n✅ इससे कॉल फॉरवर्डिंग चालू हो सकती है, और OTP वाली कॉल ठग के पास जा सकती है\n✅ बंद करने के लिए ##002# डायल करें\n✅ ठगी हो जाए तो तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर शिकायत करें\n\nइसे सेव करें और घर के बुज़ुर्गों को ज़रूर भेजें।\n\nक्या आपके पास कभी ऐसी कॉल आई है?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nआधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: गृह मंत्रालय के I4C और दूरसंचार विभाग की चेतावनी पर The Tribune, आज तक, Asianet News\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#CyberFraud #OTPFraud #CallForwarding #CyberSafety #KhabarDonoTaraf",
+ "link": "https://newsable.asianetnews.com/india/cybercriminals-exploit-call-forwarding-for-financial-fraud-i4c-warns-articleshow-2bgh0ie"
+}

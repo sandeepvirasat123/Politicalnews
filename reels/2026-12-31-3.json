@@ -1,0 +1,210 @@
+{
+ "category": "scheme",
+ "source": "अमर उजाला, Dynamite News, जनवार्ता",
+ "scenes": [
+  {
+   "label": "यूपी बिजली बिल",
+   "icon": "electric-plug",
+   "say": "यूपी में बिजली बिल बकाया है? जनवरी में चुकाने पर, पूरा सरचार्ज माफ़ हो सकता है।",
+   "lines": [
+    [
+     "UP: बिजली बिल बाकी?",
+     "mid",
+     "main"
+    ],
+    [
+     "सरचार्ज 100% माफ",
+     "big",
+     "good"
+    ],
+    [
+     "सिर्फ जनवरी में, शर्तों पर",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "कब तक?",
+   "icon": "calendar",
+   "say": "बिजली बिल समाधान योजना, एक जनवरी से इकत्तीस मार्च तक चलेगी।",
+   "lines": [
+    [
+     "1 जनवरी से",
+     "mid",
+     "main"
+    ],
+    [
+     "31 मार्च 2027",
+     "big",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "कितनी छूट?",
+   "icon": "chart-decreasing",
+   "say": "जनवरी में सरचार्ज पर सौ प्रतिशत छूट। फ़रवरी में पचास, और मार्च में सिर्फ़ पच्चीस प्रतिशत।",
+   "lines": [
+    [
+     "जनवरी: 100%",
+     "mid",
+     "good"
+    ],
+    [
+     "फरवरी: 50%",
+     "mid",
+     "main"
+    ],
+    [
+     "मार्च: 25%",
+     "mid",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "ध्यान रखें",
+   "icon": "warning",
+   "say": "छूट सिर्फ़ सरचार्ज पर है। बिल की मूल रकम पूरी देनी होगी, और उसी महीने में चुकानी होगी।",
+   "lines": [
+    [
+     "मूल बिल माफ नहीं",
+     "mid",
+     "alert"
+    ],
+    [
+     "पूरी रकम उसी",
+     "mid",
+     "main"
+    ],
+    [
+     "महीने में चुकाएं",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "कौन और कैसे?",
+   "icon": "house",
+   "say": "यह तय लोड तक के घर और दुकान के कनेक्शन पर है। पंजीकरण के दो हज़ार रुपये, बकाया बिल में ही गिने जाएंगे।",
+   "lines": [
+    [
+     "तय लोड तक के",
+     "mid",
+     "main"
+    ],
+    [
+     "घर और दुकान",
+     "mid",
+     "main"
+    ],
+    [
+     "₹2,000 पंजीकरण",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "कहां जाएं?",
+   "icon": "office-building",
+   "say": "बिजली दफ़्तर, जन सेवा केंद्र, या यू पी पी सी एल की वेबसाइट पर पंजीकरण करें। जानकारी के लिए एक नौ एक दो पर कॉल करें।",
+   "lines": [
+    [
+     "बिजली दफ्तर या CSC",
+     "mid",
+     "main"
+    ],
+    [
+     "हेल्पलाइन 1912",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "UP Bijli Bill Samadhan Yojana 2026-27 runs 1 January to 31 March 2027",
+   "urls": [
+    "https://www.amarujala.com/uttar-pradesh/varanasi/crime/surcharge-waiver-payment-outstanding-electricity-bills-january-6-million-consumers-purvanchal-benefit-2026-12-28",
+    "https://www.amarujala.com/uttar-pradesh/bijnor/electricity-bill-settlement-scheme-comes-into-effect-today-bijnor-news-c-27-1-smrt1008-199589-2026-12-31",
+    "https://hindi.dynamitenews.com/uttar-pradesh/up-electricity-bill-ots-scheme-2027-surcharge-waiver",
+    "https://bhaskardigital.com/electricity-bill-settlement-scheme-2026-27-la/",
+    "https://janwarta.com/varanasi/electricity-bill-solution-scheme-100-rebate-on-surcharge-of-dues-in-the-first-phase"
+   ]
+  },
+  {
+   "claim": "Surcharge waiver is 100% in January, 50% in February, 25% in March",
+   "urls": [
+    "https://www.amarujala.com/uttar-pradesh/varanasi/crime/surcharge-waiver-payment-outstanding-electricity-bills-january-6-million-consumers-purvanchal-benefit-2026-12-28",
+    "https://www.amarujala.com/uttar-pradesh/bijnor/electricity-bill-settlement-scheme-comes-into-effect-today-bijnor-news-c-27-1-smrt1008-199589-2026-12-31",
+    "https://hindi.dynamitenews.com/uttar-pradesh/up-electricity-bill-ots-scheme-2027-surcharge-waiver",
+    "https://bhaskardigital.com/electricity-bill-settlement-scheme-2026-27-la/",
+    "https://janwarta.com/varanasi/electricity-bill-solution-scheme-100-rebate-on-surcharge-of-dues-in-the-first-phase"
+   ]
+  },
+  {
+   "claim": "Only surcharge/interest is waived; the principal must be paid in full, and the waiver rate depends on clearing the full amount in that month",
+   "urls": [
+    "https://www.amarujala.com/uttar-pradesh/bijnor/electricity-bill-settlement-scheme-comes-into-effect-today-bijnor-news-c-27-1-smrt1008-199589-2026-12-31",
+    "https://hindi.dynamitenews.com/uttar-pradesh/up-electricity-bill-ots-scheme-2027-surcharge-waiver",
+    "https://bhaskardigital.com/electricity-bill-settlement-scheme-2026-27-la/"
+   ]
+  },
+  {
+   "claim": "For domestic (LMV-1) and commercial (LMV-2) connections within a sanctioned load limit",
+   "urls": [
+    "https://www.amarujala.com/uttar-pradesh/varanasi/crime/surcharge-waiver-payment-outstanding-electricity-bills-january-6-million-consumers-purvanchal-benefit-2026-12-28",
+    "https://www.amarujala.com/uttar-pradesh/bijnor/electricity-bill-settlement-scheme-comes-into-effect-today-bijnor-news-c-27-1-smrt1008-199589-2026-12-31",
+    "https://hindi.dynamitenews.com/uttar-pradesh/up-electricity-bill-ots-scheme-2027-surcharge-waiver",
+    "https://janwarta.com/varanasi/electricity-bill-solution-scheme-100-rebate-on-surcharge-of-dues-in-the-first-phase"
+   ]
+  },
+  {
+   "claim": "Registration amount ₹2,000 is adjusted against the bill",
+   "urls": [
+    "https://www.amarujala.com/uttar-pradesh/varanasi/crime/surcharge-waiver-payment-outstanding-electricity-bills-january-6-million-consumers-purvanchal-benefit-2026-12-28",
+    "https://www.amarujala.com/uttar-pradesh/bijnor/electricity-bill-settlement-scheme-comes-into-effect-today-bijnor-news-c-27-1-smrt1008-199589-2026-12-31",
+    "https://hindi.dynamitenews.com/uttar-pradesh/up-electricity-bill-ots-scheme-2027-surcharge-waiver",
+    "https://bhaskardigital.com/electricity-bill-settlement-scheme-2026-27-la/",
+    "https://janwarta.com/varanasi/electricity-bill-solution-scheme-100-rebate-on-surcharge-of-dues-in-the-first-phase"
+   ]
+  },
+  {
+   "claim": "Register at department offices, Jan Seva Kendra, UPPCL app or website; helpline 1912",
+   "urls": [
+    "https://janwarta.com/varanasi/electricity-bill-solution-scheme-100-rebate-on-surcharge-of-dues-in-the-first-phase",
+    "https://bhaskardigital.com/electricity-bill-settlement-scheme-2026-27-la/"
+   ]
+  },
+  {
+   "claim": "Regular monthly bills after registration must also be paid",
+   "urls": [
+    "https://www.amarujala.com/uttar-pradesh/bijnor/electricity-bill-settlement-scheme-comes-into-effect-today-bijnor-news-c-27-1-smrt1008-199589-2026-12-31",
+    "https://bhaskardigital.com/electricity-bill-settlement-scheme-2026-27-la/"
+   ]
+  }
+ ],
+ "caption": "यूपी में बिजली बिल बकाया है? जनवरी में चुकाने पर पूरा सरचार्ज माफ हो सकता है।\n\n✅ बिजली बिल समाधान योजना: 1 जनवरी से 31 मार्च 2027\n✅ सरचार्ज पर छूट: जनवरी 100%, फरवरी 50%, मार्च 25%\n✅ मूल बिल माफ नहीं है, पूरी रकम उसी महीने में चुकानी होगी\n✅ तय लोड तक के घरेलू और दुकान वाले कनेक्शन पात्र हैं, अपनी पात्रता पहले जांचें\n✅ पंजीकरण के ₹2,000 बिल में ही समायोजित होंगे\n✅ आगे का मासिक बिल भी समय पर भरें\n\nबिजली दफ्तर, जन सेवा केंद्र, UPPCL ऐप या वेबसाइट पर पंजीकरण करें। हेल्पलाइन 1912।\n\nक्या आपके बिल में भी सरचार्ज जुड़ा है?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nआधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: अमर उजाला, Dynamite News, जनवार्ता\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#UPPCL #BijliBill #UPNews #SarkariYojana #KhabarDonoTaraf",
+ "link": "https://www.amarujala.com/uttar-pradesh/varanasi/crime/surcharge-waiver-payment-outstanding-electricity-bills-january-6-million-consumers-purvanchal-benefit-2026-12-28"
+}

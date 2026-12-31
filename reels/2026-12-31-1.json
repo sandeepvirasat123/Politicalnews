@@ -1,0 +1,166 @@
+{
+ "category": "money",
+ "source": "Business Standard, Outlook Business, Upstox",
+ "scenes": [
+  {
+   "label": "लोन और बीमा",
+   "icon": "rupee-notes",
+   "say": "लोन चाहिए, तो यह बीमा भी लो। एक जनवरी से, बैंक ऐसी ज़बरदस्ती नहीं कर सकेंगे।",
+   "lines": [
+    [
+     "लोन के साथ",
+     "mid",
+     "main"
+    ],
+    [
+     "जबरन बीमा?",
+     "big",
+     "alert"
+    ],
+    [
+     "1 जनवरी से रोक",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "नियम क्या है?",
+   "icon": "classical-building",
+   "say": "आर बी आई का नियम है। बैंक, दूसरी कंपनी का बीमा या निवेश, लोन या खाते की शर्त नहीं बना सकता।",
+   "lines": [
+    [
+     "RBI का नया नियम",
+     "mid",
+     "main"
+    ],
+    [
+     "बीमा या निवेश",
+     "mid",
+     "main"
+    ],
+    [
+     "लोन की शर्त नहीं",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "ध्यान रखें",
+   "icon": "umbrella-with-rain-drops",
+   "say": "कुछ लोन में, सुरक्षा के लिए बीमा ज़रूरी हो सकता है। पर कंपनी आप खुद चुन सकते हैं।",
+   "lines": [
+    [
+     "बीमा ज़रूरी हो, तो भी",
+     "mid",
+     "main"
+    ],
+    [
+     "कंपनी आप चुनें",
+     "big",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "गलत बेचा तो?",
+   "icon": "rupee-coin",
+   "say": "गलत जानकारी देकर कुछ बेचा, और यह साबित हुआ, तो बैंक को पूरा पैसा लौटाना होगा।",
+   "lines": [
+    [
+     "गलत बिक्री साबित हो",
+     "mid",
+     "main"
+    ],
+    [
+     "पूरा पैसा वापस",
+     "big",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "आप क्या करें?",
+   "icon": "memo",
+   "say": "साइन करने से पहले हर कागज़ पढ़ें। शिकायत हो, तो कागज़ मिलने के तीस दिन के अंदर बैंक को लिखकर दें।",
+   "lines": [
+    [
+     "पढ़कर ही साइन करें",
+     "mid",
+     "main"
+    ],
+    [
+     "30 दिन के अंदर",
+     "big",
+     "alert"
+    ],
+    [
+     "बैंक को शिकायत दें",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "From 1 January 2027 RBI directions bar banks from compulsorily bundling third-party products such as insurance or investments with a loan, account or other bank product",
+   "urls": [
+    "https://www.business-standard.com/industry/banking/rbi-tightens-norms-on-compulsory-bundling-of-third-party-products-126061501221_1.html",
+    "https://www.outlookbusiness.com/economy-and-policy/rbis-new-mis-selling-rules-explained-what-changes-for-bank-customers-from-2027",
+    "https://upstox.com/news/personal-finance/financial-regulations/new-rbi-rules-to-stop-mis-selling-and-compulsory-bundling-by-banks-from-january-2027-4-key-points/article-195376/",
+    "https://www.aajtak.in/business/utility/photo/rule-change-1st-january-2027-from-bank-sms-alert-upi-credit-card-to-digital-fraud-atoz-detail-tutc-2734499-2026-12-30"
+   ]
+  },
+  {
+   "claim": "Where a bank product needs a third-party product as risk mitigation (such as term insurance for a home loan), the customer can buy it from any provider of choice",
+   "urls": [
+    "https://www.business-standard.com/industry/banking/rbi-tightens-norms-on-compulsory-bundling-of-third-party-products-126061501221_1.html",
+    "https://www.outlookbusiness.com/economy-and-policy/rbis-new-mis-selling-rules-explained-what-changes-for-bank-customers-from-2027",
+    "https://upstox.com/news/personal-finance/financial-regulations/new-rbi-rules-to-stop-mis-selling-and-compulsory-bundling-by-banks-from-january-2027-4-key-points/article-195376/"
+   ]
+  },
+  {
+   "claim": "If mis-selling is established the bank must refund the full amount paid and compensate loss as per its policy; misleading information counts as mis-selling",
+   "urls": [
+    "https://www.business-standard.com/industry/banking/rbi-tightens-norms-on-compulsory-bundling-of-third-party-products-126061501221_1.html",
+    "https://www.outlookbusiness.com/economy-and-policy/rbis-new-mis-selling-rules-explained-what-changes-for-bank-customers-from-2027",
+    "https://upstox.com/news/personal-finance/financial-regulations/new-rbi-rules-to-stop-mis-selling-and-compulsory-bundling-by-banks-from-january-2027-4-key-points/article-195376/"
+   ]
+  },
+  {
+   "claim": "Complaint window is 30 days from receiving the signed agreement where the sector regulator has set no other time limit",
+   "urls": [
+    "https://www.outlookbusiness.com/economy-and-policy/rbis-new-mis-selling-rules-explained-what-changes-for-bank-customers-from-2027",
+    "https://upstox.com/news/personal-finance/financial-regulations/new-rbi-rules-to-stop-mis-selling-and-compulsory-bundling-by-banks-from-january-2027-4-key-points/article-195376/"
+   ]
+  },
+  {
+   "claim": "The bank cannot fund a product from the customer's loan without explicit consent",
+   "urls": [
+    "https://www.business-standard.com/industry/banking/rbi-tightens-norms-on-compulsory-bundling-of-third-party-products-126061501221_1.html",
+    "https://upstox.com/news/personal-finance/financial-regulations/new-rbi-rules-to-stop-mis-selling-and-compulsory-bundling-by-banks-from-january-2027-4-key-points/article-195376/"
+   ]
+  }
+ ],
+ "caption": "लोन चाहिए, तो यह बीमा भी लो? 1 जनवरी 2027 से बैंक ऐसी ज़बरदस्ती नहीं कर सकेंगे।\n\n✅ बैंक दूसरी कंपनी का बीमा या निवेश, लोन या खाते की शर्त नहीं बना सकता\n✅ कुछ लोन में बीमा ज़रूरी हो सकता है, पर कंपनी आप चुन सकते हैं\n✅ गलत बिक्री साबित हुई तो बैंक को पूरा पैसा लौटाना होगा\n✅ शिकायत कागज़ मिलने के 30 दिन के अंदर करें, कुछ उत्पादों की समय सीमा अलग हो सकती है\n\nक्या आपको भी कभी लोन के साथ बीमा लेने को कहा गया?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nआधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: RBI के निर्देशों पर Business Standard, Outlook Business, Upstox\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#RBI #BankLoan #HomeLoan #Insurance #KhabarDonoTaraf",
+ "link": "https://www.business-standard.com/industry/banking/rbi-tightens-norms-on-compulsory-bundling-of-third-party-products-126061501221_1.html"
+}

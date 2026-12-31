@@ -1,0 +1,208 @@
+{
+ "category": "jobs",
+ "source": "RRB का नोटिस, अमर उजाला, IBC24",
+ "scenes": [
+  {
+   "label": "रेलवे भर्ती",
+   "icon": "locomotive",
+   "say": "रेलवे ग्रुप डी में, करीब पैंतीस हज़ार छह सौ पदों पर भर्ती आ रही है।",
+   "lines": [
+    [
+     "रेलवे ग्रुप D",
+     "mid",
+     "main"
+    ],
+    [
+     "35,600 पद",
+     "big",
+     "good"
+    ],
+    [
+     "करीब, संख्या बदल सकती है",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "आवेदन कब?",
+   "icon": "spiral-calendar",
+   "say": "आवेदन पाँच जनवरी से तीन फ़रवरी तक होने हैं। ये तारीखें अभी संभावित हैं।",
+   "lines": [
+    [
+     "5 जनवरी से",
+     "mid",
+     "main"
+    ],
+    [
+     "3 फरवरी 2027",
+     "big",
+     "alert"
+    ],
+    [
+     "तारीखें संभावित",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "कौन से पद?",
+   "icon": "wrench",
+   "say": "सबसे ज़्यादा पद, ट्रैक मेंटेनर और पॉइंट्समैन के हैं। शुरुआती मूल वेतन अठारह हज़ार रुपये है।",
+   "lines": [
+    [
+     "ट्रैक मेंटेनर",
+     "mid",
+     "main"
+    ],
+    [
+     "पॉइंट्समैन",
+     "mid",
+     "main"
+    ],
+    [
+     "मूल वेतन ₹18,000",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "अभी यह करें",
+   "icon": "identification-card",
+   "say": "अभी से आधार जांच लें। नाम और जन्मतिथि, दसवीं के सर्टिफ़िकेट से बिल्कुल मिलनी चाहिए।",
+   "lines": [
+    [
+     "आधार = 10वीं की",
+     "mid",
+     "main"
+    ],
+    [
+     "नाम और जन्मतिथि",
+     "mid",
+     "good"
+    ],
+    [
+     "बिल्कुल एक जैसी हो",
+     "mid",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "योग्यता और उम्र",
+   "icon": "open-book",
+   "say": "पिछली भर्ती में दसवीं पास आवेदन कर सकते थे। इस बार की योग्यता, उम्र और फ़ीस पूरे नोटिस में आएगी।",
+   "lines": [
+    [
+     "पिछली बार: 10वीं पास",
+     "mid",
+     "main"
+    ],
+    [
+     "इस बार के नियम",
+     "mid",
+     "main"
+    ],
+    [
+     "पूरे नोटिस में",
+     "mid",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "कहां भरें?",
+   "icon": "laptop",
+   "say": "फ़ॉर्म सिर्फ़ आर आर बी अप्लाई की सरकारी वेबसाइट पर भरें। नौकरी दिलाने वाले दलालों से बचें।",
+   "lines": [
+    [
+     "rrbapply.gov.in",
+     "mid",
+     "good"
+    ],
+    [
+     "दलालों से बचें",
+     "mid",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "RRB indicative notice CEN 10/2026: about 35,600 tentative Level-1 (Group D) vacancies",
+   "urls": [
+    "https://www.careerpower.in/blog/wp-content/uploads/2026/12/30111415/Level1-IndicativeNotice.pdf",
+    "https://www.amarujala.com/education/rrb-group-d-recruitment-2026-short-notice-released-for-35600-level-1-vacancies-applications-from-january-5-2026-12-28",
+    "https://www.ibc24.in/jobs/a-short-notice-has-been-issued-for-the-recruitment-of-approximately-35600-posts-under-the-rrb-group-d-level-1-category-3873662.html"
+   ]
+  },
+  {
+   "claim": "Online applications tentatively 5 January 2027 to 3 February 2027",
+   "urls": [
+    "https://www.careerpower.in/blog/wp-content/uploads/2026/12/30111415/Level1-IndicativeNotice.pdf",
+    "https://www.amarujala.com/education/rrb-group-d-recruitment-2026-short-notice-released-for-35600-level-1-vacancies-applications-from-january-5-2026-12-28",
+    "https://www.ibc24.in/jobs/a-short-notice-has-been-issued-for-the-recruitment-of-approximately-35600-posts-under-the-rrb-group-d-level-1-category-3873662.html"
+   ]
+  },
+  {
+   "claim": "Most posts are Track Maintainer (14,000) and Pointsman (12,000)",
+   "urls": [
+    "https://www.ibc24.in/jobs/a-short-notice-has-been-issued-for-the-recruitment-of-approximately-35600-posts-under-the-rrb-group-d-level-1-category-3873662.html",
+    "https://testbook.com/news/rrb-group-d-short-notice-2026-27-out/"
+   ]
+  },
+  {
+   "claim": "Initial pay ₹18,000 (basic, Level-1)",
+   "urls": [
+    "https://www.careerpower.in/blog/wp-content/uploads/2026/12/30111415/Level1-IndicativeNotice.pdf",
+    "https://www.amarujala.com/education/rrb-group-d-recruitment-2026-short-notice-released-for-35600-level-1-vacancies-applications-from-january-5-2026-12-28",
+    "https://www.ibc24.in/jobs/a-short-notice-has-been-issued-for-the-recruitment-of-approximately-35600-posts-under-the-rrb-group-d-level-1-category-3873662.html"
+   ]
+  },
+  {
+   "claim": "Name and date of birth in Aadhaar must match the 10th (Class 10) certificate; keep photo and biometrics updated",
+   "urls": [
+    "https://www.careerpower.in/blog/wp-content/uploads/2026/12/30111415/Level1-IndicativeNotice.pdf",
+    "https://www.amarujala.com/education/rrb-group-d-recruitment-2026-short-notice-released-for-35600-level-1-vacancies-applications-from-january-5-2026-12-28",
+    "https://www.ibc24.in/jobs/a-short-notice-has-been-issued-for-the-recruitment-of-approximately-35600-posts-under-the-rrb-group-d-level-1-category-3873662.html"
+   ]
+  },
+  {
+   "claim": "Qualification, age and fee will be in the detailed notice; the previous cycle was open to 10th pass; age counted on 1 January 2027",
+   "urls": [
+    "https://www.amarujala.com/education/rrb-group-d-recruitment-2026-short-notice-released-for-35600-level-1-vacancies-applications-from-january-5-2026-12-28",
+    "https://www.ibc24.in/jobs/a-short-notice-has-been-issued-for-the-recruitment-of-approximately-35600-posts-under-the-rrb-group-d-level-1-category-3873662.html",
+    "https://www.careerpower.in/rrb-group-d.html"
+   ]
+  },
+  {
+   "claim": "Apply only at rrbapply.gov.in; the notice warns against touts",
+   "urls": [
+    "https://www.careerpower.in/blog/wp-content/uploads/2026/12/30111415/Level1-IndicativeNotice.pdf",
+    "https://www.amarujala.com/education/rrb-group-d-recruitment-2026-short-notice-released-for-35600-level-1-vacancies-applications-from-january-5-2026-12-28"
+   ]
+  }
+ ],
+ "caption": "रेलवे ग्रुप D में करीब 35,600 पदों पर भर्ती आ रही है। आवेदन 5 जनवरी 2027 से होने हैं।\n\n✅ आखिरी तारीख 3 फरवरी 2027, तारीखें और पदों की संख्या अभी संभावित हैं\n✅ ट्रैक मेंटेनर और पॉइंट्समैन के पद सबसे ज़्यादा\n✅ शुरुआती मूल वेतन ₹18,000, भत्ते अलग\n✅ आधार में नाम और जन्मतिथि 10वीं के सर्टिफिकेट जैसी ही रखें\n✅ उम्र 1 जनवरी 2027 के हिसाब से गिनी जाएगी\n✅ योग्यता, उम्र सीमा और फीस पूरे नोटिस (CEN 10/2026) में आएगी\n\nआवेदन सिर्फ rrbapply.gov.in पर करें।\n\nआपके घर में कौन तैयारी कर रहा है?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nआधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: RRB का नोटिस, अमर उजाला\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#RRBGroupD #RailwayBharti #SarkariNaukri #RailwayJobs #KhabarDonoTaraf",
+ "link": "https://www.amarujala.com/education/rrb-group-d-recruitment-2026-short-notice-released-for-35600-level-1-vacancies-applications-from-january-5-2026-12-28"
+}

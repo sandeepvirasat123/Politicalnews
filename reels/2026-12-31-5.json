@@ -1,0 +1,187 @@
+{
+ "category": "money",
+ "source": "RBI, SCC Online, Ujjivan Bank",
+ "scenes": [
+  {
+   "label": "जीरो बैलेंस",
+   "icon": "credit-card",
+   "say": "खाते में मिनिमम बैलेंस नहीं रख पाते? एक ऐसा खाता है, जिसमें यह झंझट ही नहीं।",
+   "lines": [
+    [
+     "मिनिमम बैलेंस?",
+     "big",
+     "alert"
+    ],
+    [
+     "इस खाते में नहीं चाहिए",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "कौन सा खाता?",
+   "icon": "classical-building",
+   "say": "इसका नाम है, बेसिक सेविंग्स खाता, यानी बी एस बी डी। आर बी आई के नियम से, बैंकों को यह देना होता है।",
+   "lines": [
+    [
+     "BSBD खाता",
+     "big",
+     "main"
+    ],
+    [
+     "बेसिक सेविंग्स खाता",
+     "mid",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "क्या मुफ्त है?",
+   "icon": "wrapped-gift",
+   "say": "मांगने पर ए टी एम कार्ड मुफ़्त, सालाना फ़ीस भी नहीं। साल में कम से कम पच्चीस पन्नों की चेकबुक भी मुफ़्त।",
+   "lines": [
+    [
+     "ATM कार्ड मुफ्त",
+     "mid",
+     "good"
+    ],
+    [
+     "चेकबुक: 25 पन्ने",
+     "mid",
+     "good"
+    ],
+    [
+     "मांगने पर मिलेंगे",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "कितनी निकासी?",
+   "icon": "rupee-notes",
+   "say": "महीने में कम से कम चार बार पैसे निकालना मुफ़्त। यू पी आई पेमेंट, इस गिनती में नहीं आते।",
+   "lines": [
+    [
+     "महीने में 4 निकासी",
+     "mid",
+     "good"
+    ],
+    [
+     "UPI गिनती में नहीं",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "कैसे मिलेगा?",
+   "icon": "memo",
+   "say": "पुराना सेविंग्स खाता भी बदलवा सकते हैं। बैंक में लिखकर दें, सात दिन में बदलना होगा।",
+   "lines": [
+    [
+     "पुराना खाता बदलें",
+     "mid",
+     "main"
+    ],
+    [
+     "7 दिन में",
+     "big",
+     "good"
+    ],
+    [
+     "लिखकर आवेदन दें",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "शर्त क्या है?",
+   "icon": "warning",
+   "say": "शर्त यह है, कि ऐसा खाता सभी बैंकों में मिलाकर, सिर्फ़ एक ही रख सकते हैं।",
+   "lines": [
+    [
+     "सभी बैंकों में मिलाकर",
+     "mid",
+     "main"
+    ],
+    [
+     "सिर्फ 1 खाता",
+     "big",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Banks must offer a Basic Savings Bank Deposit (BSBD) account with no minimum balance",
+   "urls": [
+    "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13173",
+    "https://www.scconline.com/blog/post/2025/12/10/rbi-amendment-directions-bsbd-account-rules-2026/",
+    "https://www.ujjivansfb.bank.in/banking-blogs/personal-finance/new-bsbd-rules"
+   ]
+  },
+  {
+   "claim": "ATM/debit card free with no annual fee, and at least 25 cheque leaves a year free, given on request",
+   "urls": [
+    "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13173",
+    "https://www.scconline.com/blog/post/2025/12/10/rbi-amendment-directions-bsbd-account-rules-2026/",
+    "https://www.ujjivansfb.bank.in/banking-blogs/personal-finance/new-bsbd-rules"
+   ]
+  },
+  {
+   "claim": "At least 4 free withdrawals a month including ATM and transfers; UPI and other digital payments are not counted",
+   "urls": [
+    "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13173",
+    "https://www.scconline.com/blog/post/2025/12/10/rbi-amendment-directions-bsbd-account-rules-2026/",
+    "https://www.ujjivansfb.bank.in/banking-blogs/personal-finance/new-bsbd-rules"
+   ]
+  },
+  {
+   "claim": "An existing savings account can be converted within 7 days of a written request",
+   "urls": [
+    "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13173",
+    "https://www.scconline.com/blog/post/2025/12/10/rbi-amendment-directions-bsbd-account-rules-2026/",
+    "https://www.ujjivansfb.bank.in/banking-blogs/personal-finance/new-bsbd-rules"
+   ]
+  },
+  {
+   "claim": "A person can hold only 1 BSBD account across all banks and must give a declaration",
+   "urls": [
+    "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13173",
+    "https://www.scconline.com/blog/post/2025/12/10/rbi-amendment-directions-bsbd-account-rules-2026/",
+    "https://www.ujjivansfb.bank.in/banking-blogs/personal-finance/new-bsbd-rules"
+   ]
+  },
+  {
+   "claim": "The rules apply from 1 April 2026",
+   "urls": [
+    "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13173",
+    "https://www.scconline.com/blog/post/2025/12/10/rbi-amendment-directions-bsbd-account-rules-2026/",
+    "https://www.ujjivansfb.bank.in/banking-blogs/personal-finance/new-bsbd-rules"
+   ]
+  }
+ ],
+ "caption": "मिनिमम बैलेंस नहीं रख पाते? BSBD यानी बेसिक सेविंग्स खाते में इसकी ज़रूरत ही नहीं।\n\n✅ ATM कार्ड मुफ्त, सालाना फीस भी नहीं\n✅ साल में कम से कम 25 पन्नों की चेकबुक मुफ्त, मांगने पर\n✅ महीने में कम से कम 4 निकासी मुफ्त, UPI इसमें नहीं गिना जाता\n✅ पुराना सेविंग्स खाता लिखित आवेदन पर 7 दिन में बदला जा सकता है\n✅ शर्त: सभी बैंकों में मिलाकर ऐसा सिर्फ 1 खाता, KYC ज़रूरी\n\nRBI के ये नियम 1 अप्रैल 2026 से लागू हैं।\n\nआपका बैंक मिनिमम बैलेंस पर कितना काटता है?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nआधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: RBI के निर्देश, SCC Online, Ujjivan Small Finance Bank\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#RBI #ZeroBalanceAccount #BankAccount #BSBD #KhabarDonoTaraf",
+ "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13173"
+}
