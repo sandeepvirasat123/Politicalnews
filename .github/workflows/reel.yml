@@ -43,7 +43,7 @@ jobs:
         run: python -u bot.py reel
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: reel, path: reel_out.mp4, if-no-files-found: ignore, retention-days: 3}
+        with: {name: reel, path: "*_out.*", if-no-files-found: ignore, retention-days: 3}
       - name: Remember what was posted
         if: always() && (inputs.mode || 'post') == 'post'
         run: |

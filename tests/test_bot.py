@@ -243,3 +243,13 @@ def test_instagram_error_never_posts_twice():
             assert net.n("media_publish") == 1 and json.load(open(st))["ig_retry"] == []
             go(net, lambda: bot.approve(one), "ok", st); go(net, lambda: bot.approve(one), "ok", st)
             assert net.n("media_publish") == 2 and net.issue["state"] == "closed"
+def test_greeting():
+    import reel
+    r = json.load(open(os.path.join(os.path.dirname(bot.__file__), "reels", "new-year-2027.json"), encoding="utf-8"))
+    assert reel.check_script(r) == []
+    assert reel.check_script(r | {"caption": r["caption"] + " ₹500"}) and reel.check_script(r | {"caption": "नमस्ते"})
+    t = bot.datetime(2026, 12, 31, 20, 7, tzinfo=bot.IST)
+    with mock.patch.object(bot.os.path, "exists", lambda p: True):
+        four = {f"2026-12-31-{n}": {"facebook": "1", "instagram": "1", "at": "2026-12-31T09:00:00+05:30"} for n in (1, 2, 3, 4)}
+        ny = {"new-year-2027": {"extra": True, "facebook": "1", "instagram": "1", "at": "2026-12-31T19:00:00+05:30"}}
+        assert bot.due_reel(bot.load_cfg(), four | ny, t) == "2026-12-31-5"

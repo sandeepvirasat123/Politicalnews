@@ -27,8 +27,30 @@ def digits(t):
     return set(re.findall(r"\d+(?:\.\d+)?", (t or "").replace(",", "")))
 
 
+def check_greeting(r):
+    """A greeting states no facts, so it may show no number except its own year and the one before."""
+    year = (r.get("banner") or {}).get("year", "")
+    texts = [r.get("caption", ""), r.get("banner_caption", "")] + list((r.get("banner") or {}).values())
+    bad = []
+    for s in r.get("scenes") or []:
+        texts += [s.get("label", "")] + [ln[0] for ln in s.get("lines", [])]
+        if not s.get("say") or digits(s["say"]) or s.get("icon") not in poster.ICONS:
+            bad.append("a scene needs say (numbers as words) and a known icon")
+        if any(len(ln) != 3 or ln[1] not in SIZES or ln[2] not in list(TONES) + ["gold"] for ln in s.get("lines", [])):
+            bad.append("a line has a wrong size or tone")
+    if not re.fullmatch(r"20\d\d", year) or not 4 <= len(r.get("scenes") or []) <= 8:
+        bad.append("needs the banner year and 4 to 8 scenes")
+    elif digits(" ".join(texts)) - digits(f"{year} {int(year) - 1}"):
+        bad.append("a greeting may not contain other numbers")
+    if any("AI" not in r.get(k, "") for k in ("caption", "banner_caption")):
+        bad.append("both captions must say AI was used")
+    return bad
+
+
 def check_script(r):
     """Refuses a reel whose facts are not backed by two different websites."""
+    if r.get("kind") == "greeting":
+        return check_greeting(r)
     bad = []
     if r.get("category") not in ("money", "scheme", "jobs", "education", "tech", "business", "good_news", "weather", "science"):
         bad.append("category not allowed for automatic reels")
@@ -158,7 +180,7 @@ class Film:
 
     def make_strips(self, i, s):
         """The label and every line as its own strip: (picture, x, y, delay). They arrive one after another."""
-        k, probe = i % 2, ImageDraw.Draw(Image.new("L", (8, 8)))
+        k, probe = 0 if self.r.get("kind") == "greeting" else i % 2, ImageDraw.Draw(Image.new("L", (8, 8)))
         rows = [(s["label"], 58, INK if k else YELLOW, YELLOW if k else INK)]
         for text, size, tone in s["lines"]:
             z = SIZES[size]
@@ -318,7 +340,13 @@ class Film:
 def make(r, out):
     import soundfile as sf
     a, sr, times = voice(r["scenes"])
-    film = Film(r, a, sr, times)
+    if r.get("kind") == "greeting":
+        import festive
+        film = festive.Party(r, a, sr, times)
+        festive.banner(festive.Party(r, a, sr, times), r["banner"]).save("banner_out.jpg", quality=93)
+        a = film.music(a, sr)
+    else:
+        film = Film(r, a, sr, times)
     if not 15 <= film.dur <= 75:
         raise SystemExit(f"Reel is {film.dur:.0f} seconds; it must be 15 to 75")
     if out.endswith(".jpg"):

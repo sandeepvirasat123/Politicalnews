@@ -6,3 +6,4 @@ voice_tmp.wav
 voice/
 *.onnx
 *.bin
+banner_out.jpg

@@ -721,7 +721,7 @@ def manual(cfg):
 
 def due_reel(cfg, done, t):
     """The first of today's reels whose time has come and is not fully posted yet, or None. Used by outside timers (name = auto)."""
-    if any(v.get("at") and t - datetime.fromisoformat(v["at"]) < timedelta(minutes=cfg["reel_gap_minutes"])
+    if any(v.get("at") and not v.get("extra") and t - datetime.fromisoformat(v["at"]) < timedelta(minutes=cfg["reel_gap_minutes"])
            and v.get("facebook") and v.get("instagram") for v in done.values()):
         return None
     for n, hour in enumerate(cfg["reel_hours"], 1):
@@ -753,9 +753,10 @@ def reel_job(cfg):
     done = json.load(open(book, encoding="utf-8")) if os.path.exists(book) else {}
     today = now().strftime("%Y-%m-%d")
     mine = done.get(name, {})
-    if post and mine.get("facebook") and mine.get("instagram"):
+    if post and mine.get("facebook") and mine.get("instagram") and (r.get("kind") != "greeting" or mine.get("banner_instagram")):
         return print("Already posted: nothing to do")
-    others = [v for k, v in done.items() if k != name]
+    extra = r.get("kind") == "greeting"  # a greeting goes out on top of the day's reels and does not hold them up
+    others = [] if extra else [v for k, v in done.items() if k != name and not v.get("extra")]
     if post and sum(v.get("day") == today for v in others) >= cfg["reels_per_day"]:
         raise SystemExit("Today's reels are already posted. Nothing posted.")
     if post and any(now() - datetime.fromisoformat(v["at"]) < timedelta(minutes=cfg["reel_gap_minutes"]) for v in others if v.get("at")):
@@ -765,10 +766,18 @@ def reel_job(cfg):
         return None
     g = Graph(cfg)
     g.verify()
+    if extra:
+        mine = mine | {"extra": True}
     done[name] = mine = mine | {"day": mine.get("day", today), "at": mine.get("at", now().isoformat())}
     failed = []
-    for key, fn in (("facebook", lambda: g.fb_reel("reel_out.mp4", r["caption"])),
-                    ("comment", lambda: g.comment(mine["facebook"], r)),
+    steps = []
+    if extra:
+        with open("banner_out.jpg", "rb") as f:
+            picture = f.read()
+        steps = [("banner_facebook", lambda: g.photo(picture, r["banner_caption"])),
+                 ("banner_instagram", lambda: g.instagram(g.photo_url(mine["banner_facebook"]), r["banner_caption"]))]
+    for key, fn in (*steps, ("facebook", lambda: g.fb_reel("reel_out.mp4", r["caption"])),
+                    ("comment", lambda: "none" if extra else g.comment(mine["facebook"], r)),
                     ("instagram", lambda: g.ig_reel("reel_out.mp4", r["caption"], mine.get("facebook")))):
         if mine.get(key):
             continue
