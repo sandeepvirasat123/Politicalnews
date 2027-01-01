@@ -1,0 +1,170 @@
+{
+ "category": "money",
+ "source": "RBI, Business Today, Outlook Money",
+ "scenes": [
+  {
+   "label": "बैंक की शिकायत",
+   "icon": "megaphone",
+   "say": "बैंक आपकी शिकायत नहीं सुन रहा? आर बी आई के लोकपाल से, मुफ़्त में शिकायत कर सकते हैं।",
+   "lines": [
+    [
+     "बैंक नहीं सुन रहा?",
+     "big",
+     "alert"
+    ],
+    [
+     "RBI लोकपाल से कहें",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "पहला कदम",
+   "icon": "memo",
+   "say": "पहले अपने बैंक में शिकायत करें, और उसका सबूत संभाल कर रखें।",
+   "lines": [
+    [
+     "पहले बैंक में शिकायत",
+     "mid",
+     "main"
+    ],
+    [
+     "सबूत संभाल कर रखें",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "कब जाएं?",
+   "icon": "hourglass-not-done",
+   "say": "तीस दिन में जवाब न मिले, या जवाब से संतुष्ट न हों, तब लोकपाल के पास जाएं।",
+   "lines": [
+    [
+     "30 दिन में जवाब नहीं?",
+     "mid",
+     "main"
+    ],
+    [
+     "तब लोकपाल के पास",
+     "mid",
+     "good"
+    ],
+    [
+     "कुछ मामलों में समय ज़्यादा",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "देर न करें",
+   "icon": "alarm-clock",
+   "say": "इसके बाद, नब्बे दिन के अंदर शिकायत करनी होती है। देर हुई, तो शिकायत ख़ारिज हो सकती है।",
+   "lines": [
+    [
+     "90 दिन के अंदर",
+     "big",
+     "alert"
+    ],
+    [
+     "शिकायत करनी होगी",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "कहां करें?",
+   "icon": "laptop",
+   "say": "वेबसाइट है, सी एम एस डॉट आर बी आई डॉट ओ आर जी डॉट इन। जानकारी के लिए, एक चार चार चार आठ पर कॉल करें।",
+   "lines": [
+    [
+     "cms.rbi.org.in",
+     "mid",
+     "main"
+    ],
+    [
+     "जानकारी: 14448",
+     "mid",
+     "good"
+    ],
+    [
+     "कोई फीस नहीं",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "The Reserve Bank - Integrated Ombudsman Scheme, 2026 is in force from 1 July 2026",
+   "urls": [
+    "https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/RBIOS01072026.pdf",
+    "https://www.businesstoday.in/personal-finance/banking/story/rbi-revamps-customer-grievance-redressal-heres-what-changes-for-bank-nbfc-customers-541259-2026-07-06",
+    "https://www.outlookmoney.com/banking/rbi-integrated-ombudsman-scheme-takes-effect-from-july-1-expands-customer-complaint-redressal"
+   ]
+  },
+  {
+   "claim": "Complain to the bank first; go to the Ombudsman if there is no reply in 30 days (or a longer period set by RBI, NPCI or card network rules) or the reply is not satisfactory",
+   "urls": [
+    "https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/RBIOS01072026.pdf",
+    "https://www.outlookmoney.com/banking/rbi-integrated-ombudsman-scheme-takes-effect-from-july-1-expands-customer-complaint-redressal",
+    "https://www.finfod.com/guides/rbi-ombudsman-complaint"
+   ]
+  },
+  {
+   "claim": "The complaint must be filed within 90 days after that",
+   "urls": [
+    "https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/RBIOS01072026.pdf",
+    "https://www.businesstoday.in/personal-finance/banking/story/rbi-revamps-customer-grievance-redressal-heres-what-changes-for-bank-nbfc-customers-541259-2026-07-06",
+    "https://www.outlookmoney.com/banking/rbi-integrated-ombudsman-scheme-takes-effect-from-july-1-expands-customer-complaint-redressal"
+   ]
+  },
+  {
+   "claim": "There is no fee",
+   "urls": [
+    "https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/RBIOS01072026.pdf",
+    "https://www.businesstoday.in/personal-finance/banking/story/rbi-revamps-customer-grievance-redressal-heres-what-changes-for-bank-nbfc-customers-541259-2026-07-06",
+    "https://www.finfod.com/guides/rbi-ombudsman-complaint"
+   ]
+  },
+  {
+   "claim": "File on cms.rbi.org.in, by email or by post; helpline 14448 gives information",
+   "urls": [
+    "https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/RBIOS01072026.pdf",
+    "https://www.finfod.com/guides/rbi-ombudsman-complaint",
+    "https://www.businesstoday.in/personal-finance/banking/story/rbi-revamps-customer-grievance-redressal-heres-what-changes-for-bank-nbfc-customers-541259-2026-07-06"
+   ]
+  },
+  {
+   "claim": "The Ombudsman can award up to ₹30 lakh for consequential loss and up to ₹3 lakh for loss of time, expenses, harassment and mental anguish",
+   "urls": [
+    "https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/RBIOS01072026.pdf",
+    "https://www.businesstoday.in/personal-finance/banking/story/rbi-revamps-customer-grievance-redressal-heres-what-changes-for-bank-nbfc-customers-541259-2026-07-06",
+    "https://www.outlookmoney.com/banking/rbi-integrated-ombudsman-scheme-takes-effect-from-july-1-expands-customer-complaint-redressal"
+   ]
+  }
+ ],
+ "caption": "बैंक आपकी शिकायत नहीं सुन रहा? RBI लोकपाल से मुफ्त में शिकायत कर सकते हैं।\n\n✅ पहले अपने बैंक में शिकायत करें और सबूत रखें\n✅ 30 दिन में जवाब न मिले या जवाब से संतुष्ट न हों, तो लोकपाल के पास जाएं। कुछ मामलों में यह समय ज़्यादा है\n✅ इसके बाद 90 दिन के अंदर शिकायत करनी होगी\n✅ वेबसाइट: cms.rbi.org.in, जानकारी के लिए 14448\n✅ सेवा में कमी से हुए नुकसान पर लोकपाल ₹30 लाख तक, और परेशानी के लिए ₹3 लाख तक मुआवज़ा दिला सकता है\n✅ कोई फीस नहीं\n\nबैंक से आपकी सबसे बड़ी शिकायत क्या है?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nआधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: RBI के FAQ, Business Today, Outlook Money\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#RBI #BankComplaint #RBIOmbudsman #ConsumerRights #KhabarDonoTaraf",
+ "link": "https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/RBIOS01072026.pdf"
+}

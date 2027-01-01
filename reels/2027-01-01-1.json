@@ -1,0 +1,164 @@
+{
+ "category": "money",
+ "source": "वित्त मंत्रालय की घोषणा पर Business Today, IANS; PIB",
+ "scenes": [
+  {
+   "label": "ब्याज दरें",
+   "icon": "rupee-coin",
+   "say": "पोस्ट ऑफ़िस या पी पी एफ़ में पैसा रखते हैं? आज से मार्च तक कितना ब्याज मिलेगा, जान लीजिए।",
+   "lines": [
+    [
+     "PPF, पोस्ट ऑफिस",
+     "big",
+     "main"
+    ],
+    [
+     "ब्याज कितना मिलेगा?",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "क्या बदला?",
+   "icon": "spiral-calendar",
+   "say": "सरकार ने, जनवरी से मार्च दो हज़ार सत्ताईस के लिए, ब्याज दरें नहीं बदली हैं।",
+   "lines": [
+    [
+     "जनवरी से मार्च 2027",
+     "mid",
+     "main"
+    ],
+    [
+     "दरें नहीं बदलीं",
+     "big",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "सबसे ज़्यादा",
+   "icon": "1st-place-medal",
+   "say": "सबसे ज़्यादा, आठ दशमलव दो प्रतिशत। यह सुकन्या समृद्धि, और सीनियर सिटीज़न सेविंग्स स्कीम में है।",
+   "lines": [
+    [
+     "8.2% सालाना",
+     "big",
+     "good"
+    ],
+    [
+     "सुकन्या समृद्धि",
+     "mid",
+     "main"
+    ],
+    [
+     "सीनियर सिटीज़न स्कीम",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "बाकी दरें",
+   "icon": "bar-chart",
+   "say": "एन एस सी में सात दशमलव सात, किसान विकास पत्र में सात दशमलव पाँच, और पी पी एफ़ में सात दशमलव एक प्रतिशत।",
+   "lines": [
+    [
+     "NSC: 7.7%",
+     "mid",
+     "main"
+    ],
+    [
+     "किसान विकास पत्र: 7.5%",
+     "mid",
+     "main"
+    ],
+    [
+     "PPF: 7.1%",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "बेटी के लिए",
+   "icon": "woman-student",
+   "say": "सुकन्या खाता, दस साल से छोटी बेटी के नाम खुलता है। साल में कम से कम ढाई सौ रुपये जमा करने होते हैं।",
+   "lines": [
+    [
+     "बेटी 10 साल से छोटी",
+     "mid",
+     "main"
+    ],
+    [
+     "साल में कम से कम ₹250",
+     "mid",
+     "good"
+    ],
+    [
+     "ज़्यादा से ज़्यादा ₹1.5 लाख",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Government kept small savings rates unchanged for the quarter 1 January to 31 March 2027",
+   "urls": [
+    "https://www.businesstoday.in/personal-finance/story/ppf-at-7-1-scss-and-sukanya-samriddhi-at-8-2-govt-keeps-small-savings-rates-unchanged-for-q4-576697-2026-12-31",
+    "https://www.thehawk.in/news/economy-and-business/banking/govt-keeps-small-savings-schemes-interest-rates-unchanged-for-jan-march-2027-quarter",
+    "https://www.outlookmoney.com/retirement/small-savings-interest-rates-remain-unchanged-scss-and-sukanya-samriddhi-remains-at-82-per-cent"
+   ]
+  },
+  {
+   "claim": "Sukanya Samriddhi 8.2% and Senior Citizen Savings Scheme 8.2% a year, the highest in the list",
+   "urls": [
+    "https://www.businesstoday.in/personal-finance/story/ppf-at-7-1-scss-and-sukanya-samriddhi-at-8-2-govt-keeps-small-savings-rates-unchanged-for-q4-576697-2026-12-31",
+    "https://www.thehawk.in/news/economy-and-business/banking/govt-keeps-small-savings-schemes-interest-rates-unchanged-for-jan-march-2027-quarter",
+    "https://www.outlookmoney.com/retirement/small-savings-interest-rates-remain-unchanged-scss-and-sukanya-samriddhi-remains-at-82-per-cent"
+   ]
+  },
+  {
+   "claim": "NSC 7.7%, Kisan Vikas Patra 7.5%, PPF 7.1%",
+   "urls": [
+    "https://www.businesstoday.in/personal-finance/story/ppf-at-7-1-scss-and-sukanya-samriddhi-at-8-2-govt-keeps-small-savings-rates-unchanged-for-q4-576697-2026-12-31",
+    "https://www.thehawk.in/news/economy-and-business/banking/govt-keeps-small-savings-schemes-interest-rates-unchanged-for-jan-march-2027-quarter"
+   ]
+  },
+  {
+   "claim": "Monthly Income Scheme 7.4%; time deposit 1 year 6.9%, 5 years 7.5%",
+   "urls": [
+    "https://www.businesstoday.in/personal-finance/story/ppf-at-7-1-scss-and-sukanya-samriddhi-at-8-2-govt-keeps-small-savings-rates-unchanged-for-q4-576697-2026-12-31",
+    "https://www.thehawk.in/news/economy-and-business/banking/govt-keeps-small-savings-schemes-interest-rates-unchanged-for-jan-march-2027-quarter"
+   ]
+  },
+  {
+   "claim": "Sukanya account opens for a girl below 10 years; minimum ₹250 and maximum ₹1.5 lakh in a financial year; matures 21 years after opening",
+   "urls": [
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jan/doc2026121762801.pdf",
+    "https://www.centralbank.bank.in/en/node/223407"
+   ]
+  }
+ ],
+ "caption": "पोस्ट ऑफिस या PPF में पैसा रखते हैं? जनवरी से मार्च 2027 तक का ब्याज जान लीजिए।\n\n✅ सरकार ने इस तिमाही के लिए दरें नहीं बदली हैं\n✅ सुकन्या समृद्धि और सीनियर सिटीज़न सेविंग्स स्कीम: 8.2%\n✅ NSC: 7.7%, किसान विकास पत्र: 7.5%, PPF: 7.1%\n✅ मंथली इनकम स्कीम: 7.4%, 5 साल की टाइम डिपॉज़िट: 7.5%\n✅ सुकन्या खाता 10 साल से छोटी बेटी के नाम, साल में कम से कम ₹250 और ज़्यादा से ज़्यादा ₹1.5 लाख\n\nआपका पैसा इनमें से किस योजना में है?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nआधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: वित्त मंत्रालय की घोषणा पर Business Today, IANS (The Hawk), Outlook Money; PIB\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#PPF #SukanyaSamriddhiYojana #PostOfficeScheme #SmallSavings #KhabarDonoTaraf",
+ "link": "https://www.businesstoday.in/personal-finance/story/ppf-at-7-1-scss-and-sukanya-samriddhi-at-8-2-govt-keeps-small-savings-rates-unchanged-for-q4-576697-2026-12-31"
+}

@@ -1,0 +1,195 @@
+{
+ "category": "scheme",
+ "source": "वित्त मंत्रालय, PIB, SBI, Business Standard",
+ "scenes": [
+  {
+   "label": "दुर्घटना बीमा",
+   "icon": "umbrella-with-rain-drops",
+   "say": "साल के सिर्फ़ बीस रुपये में, दो लाख रुपये का दुर्घटना बीमा। क्या यह आपके खाते में चालू है?",
+   "lines": [
+    [
+     "₹20 साल के",
+     "big",
+     "main"
+    ],
+    [
+     "₹2 लाख का बीमा",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "कौन सी योजना?",
+   "icon": "shield",
+   "say": "नाम है, प्रधानमंत्री सुरक्षा बीमा योजना। उम्र अट्ठारह से सत्तर साल, और बैंक या पोस्ट ऑफ़िस में खाता होना चाहिए।",
+   "lines": [
+    [
+     "PM सुरक्षा बीमा योजना",
+     "mid",
+     "main"
+    ],
+    [
+     "उम्र 18 से 70 साल",
+     "mid",
+     "good"
+    ],
+    [
+     "बैंक या पोस्ट ऑफिस खाता",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "क्या मिलता है?",
+   "icon": "rupee-notes",
+   "say": "दुर्घटना में मौत, या पूरी विकलांगता पर, दो लाख रुपये। आंशिक स्थायी विकलांगता पर, एक लाख।",
+   "lines": [
+    [
+     "₹2 लाख",
+     "big",
+     "good"
+    ],
+    [
+     "मौत या पूरी विकलांगता",
+     "mid",
+     "main"
+    ],
+    [
+     "आंशिक स्थायी: ₹1 लाख",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "ध्यान रखें",
+   "icon": "warning",
+   "say": "यह सिर्फ़ दुर्घटना का बीमा है। बीमारी से मौत पर, इसमें पैसा नहीं मिलता।",
+   "lines": [
+    [
+     "सिर्फ दुर्घटना पर",
+     "big",
+     "alert"
+    ],
+    [
+     "बीमारी इसमें नहीं",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "कब तक?",
+   "icon": "spiral-calendar",
+   "say": "बीमा एक जून से इकतीस मई तक चलता है। अभी जुड़ेंगे, तो भी पूरे बीस रुपये लगेंगे, और कवर इकतीस मई तक रहेगा।",
+   "lines": [
+    [
+     "1 जून से 31 मई",
+     "big",
+     "main"
+    ],
+    [
+     "अभी भी जुड़ सकते हैं",
+     "mid",
+     "good"
+    ],
+    [
+     "पूरे ₹20 लगेंगे",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "कैसे जुड़ें?",
+   "icon": "memo",
+   "say": "अपने बैंक में फ़ॉर्म भरें। एक ही खाते से जुड़ें, और उसमें बैलेंस रखें।",
+   "lines": [
+    [
+     "बैंक में फॉर्म भरें",
+     "mid",
+     "main"
+    ],
+    [
+     "सिर्फ 1 खाते से",
+     "mid",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "PMSBY gives accident cover for a premium of ₹20 a year, auto-debited from the account",
+   "urls": [
+    "https://financialservices.gov.in/index.php/pradhan-mantri-suraksha-bima-yojana-pmsby",
+    "https://pib.gov.in/PressReleasePage.aspx?PRID=2267143",
+    "https://www.business-standard.com/finance/personal-finance/pay-rs-20-for-rs-2-lakh-cover-what-pm-suraksha-bima-scheme-is-all-about-124032700484_1.html",
+    "https://www.icici.bank.in/personal-banking/insurance/government-schemes/pmsby"
+   ]
+  },
+  {
+   "claim": "Age 18 to 70 years with a bank or post office savings account",
+   "urls": [
+    "https://financialservices.gov.in/index.php/pradhan-mantri-suraksha-bima-yojana-pmsby",
+    "https://financialservices.gov.in/pmsby",
+    "https://www.business-standard.com/finance/personal-finance/pay-rs-20-for-rs-2-lakh-cover-what-pm-suraksha-bima-scheme-is-all-about-124032700484_1.html",
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/may/doc202558551401.pdf"
+   ]
+  },
+  {
+   "claim": "₹2 lakh for accidental death or permanent total disability, ₹1 lakh for permanent partial disability",
+   "urls": [
+    "https://financialservices.gov.in/index.php/pradhan-mantri-suraksha-bima-yojana-pmsby",
+    "https://www.business-standard.com/finance/personal-finance/pay-rs-20-for-rs-2-lakh-cover-what-pm-suraksha-bima-scheme-is-all-about-124032700484_1.html",
+    "https://www.indusind.bank.in/content/dam/indusind-platform-images/home/pdf/final-rules-PMSBY.pdf"
+   ]
+  },
+  {
+   "claim": "It is an accident insurance scheme only, so death from illness is not covered",
+   "urls": [
+    "https://financialservices.gov.in/index.php/pradhan-mantri-suraksha-bima-yojana-pmsby",
+    "https://www.business-standard.com/finance/personal-finance/pay-rs-20-for-rs-2-lakh-cover-what-pm-suraksha-bima-scheme-is-all-about-124032700484_1.html",
+    "https://www.icici.bank.in/personal-banking/insurance/government-schemes/pmsby"
+   ]
+  },
+  {
+   "claim": "Cover runs 1 June to 31 May; joining later in the year is possible on paying the full annual premium of ₹20, and cover then starts when the premium is debited",
+   "urls": [
+    "https://financialservices.gov.in/pmsby",
+    "https://sbi.co.in/documents/14463/22726/2703191550-PMSBY+Rules.pdf",
+    "https://www.indusind.bank.in/content/dam/indusind-platform-images/home/pdf/final-rules-PMSBY.pdf"
+   ]
+  },
+  {
+   "claim": "A person can join through only 1 account; cover ends if the account is closed or has too little balance",
+   "urls": [
+    "https://financialservices.gov.in/pmsby",
+    "https://sbi.co.in/documents/14463/22726/2703191550-PMSBY+Rules.pdf",
+    "https://www.indusind.bank.in/content/dam/indusind-platform-images/home/pdf/final-rules-PMSBY.pdf",
+    "https://www.icici.bank.in/personal-banking/insurance/government-schemes/pmsby"
+   ]
+  }
+ ],
+ "caption": "साल के सिर्फ ₹20 में ₹2 लाख का दुर्घटना बीमा। प्रधानमंत्री सुरक्षा बीमा योजना की पूरी जानकारी।\n\n✅ उम्र 18 से 70 साल, बैंक या पोस्ट ऑफिस में बचत खाता\n✅ दुर्घटना में मौत या पूरी स्थायी विकलांगता पर ₹2 लाख, आंशिक स्थायी विकलांगता पर ₹1 लाख\n✅ बीमारी से मौत इसमें शामिल नहीं है\n✅ बीमा 1 जून से 31 मई तक। बीच में जुड़ने पर भी पूरे ₹20 लगते हैं\n✅ सिर्फ 1 खाते से जुड़ें और खाते में बैलेंस रखें\n✅ जुड़ने के लिए अपने बैंक में फॉर्म भरें\n\nक्या आपके खाते से हर साल ₹20 कटते हैं?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nआधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: वित्त मंत्रालय (financialservices.gov.in), PIB, SBI के नियम, Business Standard\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#PMSBY #PMSurakshaBimaYojana #SarkariYojana #AccidentInsurance #KhabarDonoTaraf",
+ "link": "https://financialservices.gov.in/index.php/pradhan-mantri-suraksha-bima-yojana-pmsby"
+}

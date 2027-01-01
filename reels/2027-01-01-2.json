@@ -1,0 +1,159 @@
+{
+ "category": "tech",
+ "source": "सरकार की चेतावनी पर Business Standard, WION",
+ "scenes": [
+  {
+   "label": "शादी का कार्ड?",
+   "icon": "envelope",
+   "say": "व्हाट्सऐप पर शादी का कार्ड आया है? खोलने से पहले, फ़ाइल का नाम देख लीजिए।",
+   "lines": [
+    [
+     "WhatsApp पर कार्ड?",
+     "big",
+     "main"
+    ],
+    [
+     "पहले फाइल का नाम देखें",
+     "mid",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "पहचान क्या है?",
+   "icon": "magnifying-glass-tilted-left",
+   "say": "अगर नाम के आख़िर में, डॉट ए पी के लिखा है, तो वह कार्ड नहीं, एक ऐप है।",
+   "lines": [
+    [
+     ".apk लिखा है?",
+     "big",
+     "alert"
+    ],
+    [
+     "कार्ड नहीं, यह ऐप है",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "खतरा क्या है?",
+   "icon": "warning",
+   "say": "इसे इंस्टॉल करने पर, ठग आपके मैसेज और ओ टी पी तक पहुँच सकते हैं। बैंक खाते से पैसे भी जा सकते हैं।",
+   "lines": [
+    [
+     "मैसेज और OTP",
+     "mid",
+     "main"
+    ],
+    [
+     "ठग के हाथ में",
+     "big",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "ध्यान रखें",
+   "icon": "telephone-receiver",
+   "say": "यह फ़ाइल जान-पहचान वाले के नंबर से भी आ सकती है। इसलिए, पहले फ़ोन करके पूछ लें।",
+   "lines": [
+    [
+     "अपनों के नंबर से भी",
+     "mid",
+     "alert"
+    ],
+    [
+     "पहले फोन करके पूछें",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "गलती हो गई?",
+   "icon": "shield",
+   "say": "इंस्टॉल कर लिया? तो तुरंत इंटरनेट बंद करें, और बैंक को बताएं। पैसे कट जाएं, तो एक नौ तीन शून्य पर कॉल करें।",
+   "lines": [
+    [
+     "इंटरनेट बंद करें",
+     "mid",
+     "main"
+    ],
+    [
+     "बैंक को बताएं",
+     "mid",
+     "main"
+    ],
+    [
+     "1930 पर कॉल करें",
+     "mid",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "The government has warned about fake WhatsApp wedding invitations sent as .apk files such as 'Wedding Invitation.apk'",
+   "urls": [
+    "https://www.business-standard.com/finance/personal-finance/wedding-invite-or-financial-trap-govt-warns-of-whatsapp-invitation-scam-126122100299_1.html",
+    "https://www.wionews.com/technology/whatsapp-wedding-card-scam-one-apk-file-could-put-your-phone-and-bank-account-at-risk-1797934680149"
+   ]
+  },
+  {
+   "claim": "An .apk file is an Android app installer, not a card",
+   "urls": [
+    "https://www.business-standard.com/finance/personal-finance/wedding-invite-or-financial-trap-govt-warns-of-whatsapp-invitation-scam-126122100299_1.html",
+    "https://www.wionews.com/technology/whatsapp-wedding-card-scam-one-apk-file-could-put-your-phone-and-bank-account-at-risk-1797934680149"
+   ]
+  },
+  {
+   "claim": "Installing it can expose messages, OTPs and financial details and lead to fraud",
+   "urls": [
+    "https://www.business-standard.com/finance/personal-finance/wedding-invite-or-financial-trap-govt-warns-of-whatsapp-invitation-scam-126122100299_1.html",
+    "https://www.wionews.com/technology/whatsapp-wedding-card-scam-one-apk-file-could-put-your-phone-and-bank-account-at-risk-1797934680149"
+   ]
+  },
+  {
+   "claim": "The file can come from a known contact's number; verify by calling the sender",
+   "urls": [
+    "https://www.business-standard.com/finance/personal-finance/wedding-invite-or-financial-trap-govt-warns-of-whatsapp-invitation-scam-126122100299_1.html",
+    "https://www.wionews.com/technology/whatsapp-wedding-card-scam-one-apk-file-could-put-your-phone-and-bank-account-at-risk-1797934680149"
+   ]
+  },
+  {
+   "claim": "If installed: disconnect from the internet, contact the bank, helpline 1930 and cybercrime.gov.in",
+   "urls": [
+    "https://www.business-standard.com/finance/personal-finance/wedding-invite-or-financial-trap-govt-warns-of-whatsapp-invitation-scam-126122100299_1.html",
+    "https://www.wionews.com/technology/whatsapp-wedding-card-scam-one-apk-file-could-put-your-phone-and-bank-account-at-risk-1797934680149"
+   ]
+  },
+  {
+   "claim": "Deny unnecessary SMS, contacts, notification and accessibility permissions",
+   "urls": [
+    "https://www.business-standard.com/finance/personal-finance/wedding-invite-or-financial-trap-govt-warns-of-whatsapp-invitation-scam-126122100299_1.html",
+    "https://www.wionews.com/technology/whatsapp-wedding-card-scam-one-apk-file-could-put-your-phone-and-bank-account-at-risk-1797934680149"
+   ]
+  }
+ ],
+ "caption": "WhatsApp पर शादी का कार्ड आया है? खोलने से पहले फाइल का नाम देख लीजिए।\n\n✅ नाम के आखिर में .apk है, तो वह कार्ड नहीं, एक ऐप है। इंस्टॉल न करें\n✅ ऐसी ऐप मैसेज, OTP और बैंक की जानकारी तक पहुंच सकती है\n✅ फाइल जान-पहचान वाले के नंबर से भी आ सकती है, पहले फोन करके पूछें\n✅ इंस्टॉल हो गई हो, तो इंटरनेट बंद करें और बैंक को बताएं\n✅ पैसे कट जाएं, तो 1930 पर कॉल करें या cybercrime.gov.in पर शिकायत करें\n\nपरिवार के ग्रुप में ज़रूर भेजें।\n\nक्या आपके पास कभी ऐसी फाइल आई है?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nआधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: सरकार की चेतावनी पर Business Standard और WION\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#CyberFraud #WhatsAppScam #APKFraud #CyberSafety #KhabarDonoTaraf",
+ "link": "https://www.business-standard.com/finance/personal-finance/wedding-invite-or-financial-trap-govt-warns-of-whatsapp-invitation-scam-126122100299_1.html"
+}

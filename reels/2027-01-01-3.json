@@ -1,0 +1,179 @@
+{
+ "category": "money",
+ "source": "RBI के निर्देश, Indian Bank, TaxGuru",
+ "scenes": [
+  {
+   "label": "परिवार के लिए",
+   "icon": "classical-building",
+   "say": "परिवार में किसी के न रहने पर, उनके बैंक खाते का पैसा कैसे मिलता है? यह नियम संभाल कर रखें।",
+   "lines": [
+    [
+     "खाताधारक नहीं रहे?",
+     "big",
+     "main"
+    ],
+    [
+     "पैसा ऐसे मिलता है",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "नॉमिनी हो तो",
+   "icon": "identification-card",
+   "say": "नॉमिनी है, तो तीन चीज़ें चाहिए। क्लेम फ़ॉर्म, डेथ सर्टिफ़िकेट, और नॉमिनी का पहचान पत्र।",
+   "lines": [
+    [
+     "1. क्लेम फॉर्म",
+     "mid",
+     "main"
+    ],
+    [
+     "2. डेथ सर्टिफिकेट",
+     "mid",
+     "main"
+    ],
+    [
+     "3. नॉमिनी की ID",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "क्या नहीं चाहिए?",
+   "icon": "check-mark-button",
+   "say": "तब बैंक, सक्सेशन सर्टिफ़िकेट नहीं मांग सकता। रकम चाहे जितनी हो।",
+   "lines": [
+    [
+     "सक्सेशन सर्टिफिकेट",
+     "mid",
+     "main"
+    ],
+    [
+     "ज़रूरी नहीं",
+     "big",
+     "good"
+    ],
+    [
+     "अगर नॉमिनी है",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "नॉमिनी न हो तो",
+   "icon": "busts-in-silhouette",
+   "say": "नॉमिनी नहीं है, तो कमर्शियल बैंकों में पंद्रह लाख रुपये तक, आसान प्रक्रिया है। शर्त यह, कि वसीयत या विवाद न हो।",
+   "lines": [
+    [
+     "₹15 लाख तक",
+     "big",
+     "good"
+    ],
+    [
+     "आसान प्रक्रिया",
+     "mid",
+     "main"
+    ],
+    [
+     "वसीयत या विवाद न हो",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "कितने दिन में?",
+   "icon": "spiral-calendar",
+   "say": "सारे काग़ज़ मिलने के बाद, बैंक को पंद्रह दिन में पैसा देना है। बैंक की वजह से देरी हुई, तो उसे ब्याज देना होगा।",
+   "lines": [
+    [
+     "15 दिन में भुगतान",
+     "mid",
+     "good"
+    ],
+    [
+     "देरी पर ब्याज",
+     "mid",
+     "alert"
+    ],
+    [
+     "गलती बैंक की हो तो",
+     "small",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "With a nominee the documents are 1. claim form 2. death certificate 3. the nominee's officially valid identity document",
+   "urls": [
+    "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140",
+    "https://indianbank.bank.in/documents/d/guest/death-claim-settlement-policy-for-fy-2026_29",
+    "https://taxguru.in/?p=990048"
+   ]
+  },
+  {
+   "claim": "With a nominee no succession certificate is required, whatever the amount; the nominee receives the money as trustee of the legal heirs",
+   "urls": [
+    "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12901",
+    "https://taxguru.in/?p=990048",
+    "https://indianbank.bank.in/documents/d/guest/death-claim-settlement-policy-for-fy-2026_29"
+   ]
+  },
+  {
+   "claim": "Without a nominee a simplified procedure applies up to ₹15 lakh in commercial banks, if there is no will, no contesting claim and no court order",
+   "urls": [
+    "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140",
+    "https://indianbank.bank.in/documents/d/guest/death-claim-settlement-policy-for-fy-2026_29",
+    "https://taxguru.in/?p=990048"
+   ]
+  },
+  {
+   "claim": "The limit without a nominee is ₹5 lakh in co-operative banks",
+   "urls": [
+    "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12901",
+    "https://taxguru.in/?p=990048"
+   ]
+  },
+  {
+   "claim": "Deposit claims must be settled within 15 calendar days of receiving all documents; if the bank is at fault it pays interest of at least Bank Rate + 4% a year",
+   "urls": [
+    "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140",
+    "https://indianbank.bank.in/documents/d/guest/death-claim-settlement-policy-for-fy-2026_29",
+    "https://taxguru.in/?p=990048"
+   ]
+  },
+  {
+   "claim": "Government schemes such as PPF and SCSS follow their own rules",
+   "urls": [
+    "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140",
+    "https://taxguru.in/?p=990048",
+    "https://indianbank.bank.in/documents/d/guest/death-claim-settlement-policy-for-fy-2026_29"
+   ]
+  }
+ ],
+ "caption": "परिवार में किसी के न रहने पर उनके बैंक खाते का पैसा कैसे मिलता है? RBI का नियम।\n\n✅ नॉमिनी है, तो क्लेम फॉर्म, डेथ सर्टिफिकेट और नॉमिनी की ID चाहिए\n✅ नॉमिनी होने पर सक्सेशन सर्टिफिकेट ज़रूरी नहीं। नॉमिनी यह पैसा कानूनी वारिसों की ओर से लेता है\n✅ नॉमिनी नहीं है, तो कमर्शियल बैंक में ₹15 लाख और सहकारी बैंक में ₹5 लाख तक आसान प्रक्रिया, अगर वसीयत या विवाद न हो\n✅ सारे कागज़ मिलने पर 15 दिन में भुगतान\n✅ PPF और सीनियर सिटीज़न स्कीम के नियम अलग हैं\n\nक्या आपके खाते में नॉमिनी का नाम जुड़ा है?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nआधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: RBI के निर्देश, Indian Bank की नीति, TaxGuru\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#RBI #BankNominee #BankAccount #DeathClaim #KhabarDonoTaraf",
+ "link": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140"
+}
