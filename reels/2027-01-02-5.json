@@ -1,0 +1,165 @@
+{
+ "category": "money",
+ "source": "BHIM UPI, पत्रिका, अमर उजाला",
+ "scenes": [
+  {
+   "label": "गलत UPI?",
+   "icon": "mobile-phone-with-arrow",
+   "say": "गलत यू पी आई नंबर पर पैसे चले गए? वापस पाने के लिए, तुरंत ये तीन काम करें।",
+   "lines": [
+    [
+     "गलत UPI पर पैसे गए?",
+     "mid",
+     "alert"
+    ],
+    [
+     "तुरंत 3 काम करें",
+     "big",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "पहला काम",
+   "icon": "receipt",
+   "say": "पहला, उसी ऐप में उस पेमेंट को खोलें, और शिकायत दर्ज करें। यू टी आर नंबर, तारीख़ और रकम साथ रखें।",
+   "lines": [
+    [
+     "ऐप में शिकायत करें",
+     "mid",
+     "good"
+    ],
+    [
+     "UTR नंबर, तारीख, रकम",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "दूसरा काम",
+   "icon": "classical-building",
+   "say": "दूसरा, अपने बैंक को बताएं। बैंक, पैसे पाने वाले के बैंक से संपर्क कर सकता है।",
+   "lines": [
+    [
+     "अपने बैंक को बताएं",
+     "mid",
+     "good"
+    ],
+    [
+     "बैंक दूसरे बैंक से बात कर सकता है",
+     "small",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "तीसरा काम",
+   "icon": "telephone-receiver",
+   "say": "तीसरा, एन पी सी आई की टोल फ़्री हेल्पलाइन पर कॉल करें। नंबर स्क्रीन पर है, सेव कर लें।",
+   "lines": [
+    [
+     "NPCI हेल्पलाइन",
+     "mid",
+     "main"
+    ],
+    [
+     "1800-120-1740",
+     "big",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "यह सच भी जानें",
+   "icon": "handshake",
+   "say": "पर वापसी पक्की नहीं है। पैसा तभी लौटता है, जब सामने वाला राज़ी हो। इसलिए, भेजने से पहले नाम ज़रूर देखें।",
+   "lines": [
+    [
+     "वापसी पक्की नहीं",
+     "mid",
+     "alert"
+    ],
+    [
+     "सामने वाला राज़ी हो, तभी",
+     "mid",
+     "main"
+    ],
+    [
+     "भेजने से पहले नाम देखें",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "3 steps after a wrong UPI payment: complain in the UPI app on that transaction with UTR number, date and amount; tell your bank; call the NPCI helpline",
+   "urls": [
+    "https://www.patrika.com/business-news/sent-money-on-wrong-upi-number-can-follow-these-steps-20255620",
+    "https://khabargaon.com/utility/how-to-get-money-back-after-wrong-upi-transaction/30653",
+    "https://www.utkarsh.bank.in/blogs/sent-upi-money-to-the-wrong-person-heres-what-to-do-next"
+   ]
+  },
+  {
+   "claim": "The bank contacts the receiving bank about the wrong payment",
+   "urls": [
+    "https://www.patrika.com/business-news/sent-money-on-wrong-upi-number-can-follow-these-steps-20255620",
+    "https://www.indianpaycalculator.in/sarkari-news/wrong-upi-payment-money-back-2026"
+   ]
+  },
+  {
+   "claim": "NPCI UPI toll-free helpline 1800-120-1740",
+   "urls": [
+    "https://www.bhimupi.org.in/faq-s",
+    "https://www.patrika.com/business-news/sent-money-on-wrong-upi-number-can-follow-these-steps-20255620",
+    "https://www.amarujala.com/photo-gallery/utility/banking-tips-how-to-get-back-money-sent-to-the-wrong-bank-account-or-wrong-upi-2025-10-04",
+    "https://khabargaon.com/utility/how-to-get-money-back-after-wrong-upi-transaction/30653"
+   ]
+  },
+  {
+   "claim": "A completed UPI payment cannot be reversed by the bank itself; the money comes back only if the receiver agrees, so return is not guaranteed",
+   "urls": [
+    "https://www.bhimupi.org.in/faq-s",
+    "https://www.patrika.com/business-news/sent-money-on-wrong-upi-number-can-follow-these-steps-20255620",
+    "https://www.utkarsh.bank.in/blogs/sent-upi-money-to-the-wrong-person-heres-what-to-do-next"
+   ]
+  },
+  {
+   "claim": "If not resolved within 30 days, a free complaint can be made to the RBI Ombudsman",
+   "urls": [
+    "https://khabargaon.com/utility/how-to-get-money-back-after-wrong-upi-transaction/30653",
+    "https://www.utkarsh.bank.in/blogs/sent-upi-money-to-the-wrong-person-heres-what-to-do-next",
+    "https://www.indianpaycalculator.in/sarkari-news/wrong-upi-payment-money-back-2026"
+   ]
+  },
+  {
+   "claim": "Check the receiver's name before paying; never share UPI PIN or OTP",
+   "urls": [
+    "https://khabargaon.com/utility/how-to-get-money-back-after-wrong-upi-transaction/30653",
+    "https://www.utkarsh.bank.in/blogs/sent-upi-money-to-the-wrong-person-heres-what-to-do-next",
+    "https://www.indianpaycalculator.in/sarkari-news/wrong-upi-payment-money-back-2026"
+   ]
+  }
+ ],
+ "caption": "गलत UPI नंबर पर पैसे चले गए? वापस पाने के लिए तुरंत ये 3 काम करें।\n\n✅ पहला: UPI ऐप में उसी पेमेंट पर शिकायत दर्ज करें, UTR नंबर, तारीख और रकम के साथ\n✅ दूसरा: अपने बैंक के कस्टमर केयर को बताएं\n✅ तीसरा: NPCI की टोल फ्री हेल्पलाइन 1800-120-1740 पर शिकायत करें\n✅ 30 दिन में हल न निकले, तो RBI लोकपाल से मुफ्त शिकायत कर सकते हैं\n✅ वापसी पक्की नहीं है, पैसा पाने वाले की सहमति ज़रूरी होती है\n✅ पैसे वापस दिलाने के नाम पर कोई PIN या OTP मांगे, तो न दें\n\nक्या आपके साथ कभी ऐसा हुआ है?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nआधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: BHIM UPI, पत्रिका, अमर उजाला\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#UPI #UPIPayment #NPCI #BankNews #KhabarDonoTaraf",
+ "link": "https://www.bhimupi.org.in/faq-s"
+}

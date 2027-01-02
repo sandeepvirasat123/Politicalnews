@@ -1,0 +1,150 @@
+{
+ "category": "tech",
+ "source": "PIB, DD News, Business Today",
+ "scenes": [
+  {
+   "label": "WhatsApp नियम",
+   "icon": "mobile-phone",
+   "say": "व्हाट्सऐप पर नया खाता बनाना है? अब उसी नंबर की सिम, उसी फ़ोन में होनी चाहिए।",
+   "lines": [
+    [
+     "WhatsApp का नया खाता?",
+     "mid",
+     "main"
+    ],
+    [
+     "सिम उसी फोन में",
+     "big",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "कब से?",
+   "icon": "spiral-calendar",
+   "say": "यह नियम एक जनवरी दो हज़ार सत्ताईस से है। टेलीग्राम जैसी मैसेजिंग ऐप पर भी।",
+   "lines": [
+    [
+     "1 जनवरी 2027 से",
+     "big",
+     "main"
+    ],
+    [
+     "Telegram जैसी ऐप पर भी",
+     "mid",
+     "soft"
+    ]
+   ]
+  },
+  {
+   "label": "पुराना खाता?",
+   "icon": "check-mark-button",
+   "say": "पुराना खाता एक झटके में बंद नहीं होगा। ऐप खुद जांचेगी, कि आपके नंबर की सिम फ़ोन में है या नहीं।",
+   "lines": [
+    [
+     "तुरंत बंद नहीं होगा",
+     "mid",
+     "good"
+    ],
+    [
+     "ऐप खुद सिम जांचेगी",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "सिम न मिले तो?",
+   "icon": "warning",
+   "say": "सिम नहीं मिली, तो पहले ऐप में सूचना आएगी। फिर कुछ रोक लग सकती है, और बाद में लॉगआउट। सिम की शर्त पूरी करके, आप फिर लॉगइन कर सकेंगे।",
+   "lines": [
+    [
+     "1. ऐप में सूचना",
+     "mid",
+     "main"
+    ],
+    [
+     "2. कुछ रोक",
+     "mid",
+     "main"
+    ],
+    [
+     "3. फिर लॉगआउट",
+     "mid",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "कंप्यूटर पर?",
+   "icon": "laptop",
+   "say": "लैपटॉप पर व्हाट्सऐप वेब चलता रहेगा। बस, वह सिम वाले फ़ोन से जुड़ा हो।",
+   "lines": [
+    [
+     "WhatsApp Web चलेगा",
+     "mid",
+     "good"
+    ],
+    [
+     "सिम वाले फोन से जोड़ें",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "From 1 January 2027 messaging apps such as WhatsApp and Telegram must create new accounts only with SIM binding: the SIM of the registered number must be in the phone",
+   "urls": [
+    "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2348812&amp=&lang=1&amp=&reg=3",
+    "https://ddnews.gov.in/en/sim-binding-mandatory-for-messaging-apps-from-january-1-2027-existing-users-to-get-transition-period/",
+    "https://www.businesstoday.in/technology/story/2027-sim-binding-transition-web-chats-spared-as-govt-details-phased-rollout-from-january-1-572948-2026-12-13",
+    "https://www.oneindia.com/india/whatsapp-telegram-sim-binding-what-changes-for-users-from-january-2027-8287729.html"
+   ]
+  },
+  {
+   "claim": "Existing accounts are not locked out on 1 January; the app checks automatically that the SIM is in the device",
+   "urls": [
+    "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2348812&amp=&lang=1&amp=&reg=3",
+    "https://ddnews.gov.in/en/sim-binding-mandatory-for-messaging-apps-from-january-1-2027-existing-users-to-get-transition-period/",
+    "https://www.businesstoday.in/technology/story/2027-sim-binding-transition-web-chats-spared-as-govt-details-phased-rollout-from-january-1-572948-2026-12-13"
+   ]
+  },
+  {
+   "claim": "If the SIM is not found: in-app notices first, then phased restrictions, and after adequate opportunity logout; the user can log in again after meeting the SIM requirement",
+   "urls": [
+    "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2348812&amp=&lang=1&amp=&reg=3",
+    "https://ddnews.gov.in/en/sim-binding-mandatory-for-messaging-apps-from-january-1-2027-existing-users-to-get-transition-period/",
+    "https://www.businesstoday.in/technology/story/2027-sim-binding-transition-web-chats-spared-as-govt-details-phased-rollout-from-january-1-572948-2026-12-13"
+   ]
+  },
+  {
+   "claim": "Web versions keep working on a laptop or desktop when linked to a SIM-based phone",
+   "urls": [
+    "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2348812&amp=&lang=1&amp=&reg=3",
+    "https://ddnews.gov.in/en/sim-binding-mandatory-for-messaging-apps-from-january-1-2027-existing-users-to-get-transition-period/",
+    "https://www.businesstoday.in/technology/story/2027-sim-binding-transition-web-chats-spared-as-govt-details-phased-rollout-from-january-1-572948-2026-12-13"
+   ]
+  }
+ ],
+ "caption": "WhatsApp पर नया खाता बनाना है? अब उसी नंबर की सिम उसी फोन में होनी चाहिए।\n\n✅ नियम 1 जनवरी 2027 से, WhatsApp और Telegram जैसी मैसेजिंग ऐप के नए खातों पर\n✅ पुराने खाते तुरंत बंद नहीं होंगे, ऐप खुद सिम जांचेगी\n✅ सिम न मिलने पर पहले ऐप में सूचना, फिर कुछ रोक, और मौका देने के बाद लॉगआउट हो सकता है\n✅ सिम की शर्त पूरी करने पर दोबारा लॉगइन कर सकते हैं\n✅ लैपटॉप पर WhatsApp Web चलता रहेगा, बस वह सिम वाले फोन से जुड़ा हो\n\nक्या आपके WhatsApp वाले नंबर की सिम उसी फोन में लगी है?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nआधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: PIB, DD News, Business Today\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#WhatsApp #SIMBinding #SIMCard #TechNewsHindi #KhabarDonoTaraf",
+ "link": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2348812&amp=&lang=1&amp=&reg=3"
+}

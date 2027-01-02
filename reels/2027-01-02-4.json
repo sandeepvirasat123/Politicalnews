@@ -1,0 +1,177 @@
+{
+ "category": "scheme",
+ "source": "PIB, Policybazaar, eKyc Mitra",
+ "scenes": [
+  {
+   "label": "70+ बुजुर्ग",
+   "icon": "old-woman",
+   "say": "घर में सत्तर साल या उससे बड़े बुज़ुर्ग हैं? उन्हें साल में पाँच लाख रुपये तक का मुफ़्त इलाज मिल सकता है।",
+   "lines": [
+    [
+     "उम्र 70 साल या ज़्यादा?",
+     "mid",
+     "main"
+    ],
+    [
+     "₹5 लाख तक",
+     "big",
+     "good"
+    ],
+    [
+     "मुफ्त इलाज, हर साल",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "योजना का नाम",
+   "icon": "identification-card",
+   "say": "इसका नाम है, आयुष्मान वय वंदना कार्ड। इसमें कमाई की कोई सीमा नहीं है।",
+   "lines": [
+    [
+     "आयुष्मान वय वंदना कार्ड",
+     "mid",
+     "main"
+    ],
+    [
+     "कमाई की सीमा नहीं",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "कितना कवर?",
+   "icon": "busts-in-silhouette",
+   "say": "पाँच लाख की यह सीमा पूरे परिवार की है। जो परिवार पहले से आयुष्मान में है, उसके बुज़ुर्गों को पाँच लाख अलग से मिलते हैं।",
+   "lines": [
+    [
+     "₹5 लाख प्रति परिवार",
+     "mid",
+     "main"
+    ],
+    [
+     "पहले से आयुष्मान में?",
+     "mid",
+     "soft"
+    ],
+    [
+     "बुजुर्गों को अलग ₹5 लाख",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "कैसे बनेगा?",
+   "icon": "mobile-phone-with-arrow",
+   "say": "कार्ड आधार से बनता है। आयुष्मान ऐप पर, या योजना से जुड़े अस्पताल में जाकर बनवाएं।",
+   "lines": [
+    [
+     "आधार कार्ड चाहिए",
+     "mid",
+     "main"
+    ],
+    [
+     "Ayushman App",
+     "mid",
+     "good"
+    ],
+    [
+     "या योजना वाला अस्पताल",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "ध्यान रखें",
+   "icon": "hospital",
+   "say": "इलाज योजना से जुड़े अस्पताल में ही होगा। जानकारी के लिए, एक चार पाँच पाँच पाँच पर कॉल करें।",
+   "lines": [
+    [
+     "जुड़े अस्पताल में ही",
+     "mid",
+     "alert"
+    ],
+    [
+     "हेल्पलाइन 14555",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Senior citizens aged 70 and above are eligible for the Ayushman Vay Vandana card with free treatment cover of up to ₹5 lakh a year, irrespective of income",
+   "urls": [
+    "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2053883&reg=48&lang=2",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2082288&reg=48&lang=2",
+    "https://ekycmitra.com/ayushman-vay-vandana-card/",
+    "https://www.policybazaar.com/health-insurance/govt-scheme/ayushman-bharat-yojana/ayushman-vaya-vandana-card/"
+   ]
+  },
+  {
+   "claim": "The ₹5 lakh is on a family basis; seniors in families already covered by Ayushman (PM-JAY) get an additional top-up of up to ₹5 lakh for themselves",
+   "urls": [
+    "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2053883&reg=48&lang=2",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2082288&reg=48&lang=2",
+    "https://ekycmitra.com/ayushman-vay-vandana-card/"
+   ]
+  },
+  {
+   "claim": "The card is made with Aadhaar e-KYC on the Ayushman App, beneficiary.nha.gov.in or at an empanelled hospital",
+   "urls": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2082288&reg=48&lang=2",
+    "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2356412&reg=48&lang=2",
+    "https://ekycmitra.com/ayushman-vay-vandana-card/",
+    "https://www.policybazaar.com/health-insurance/govt-scheme/ayushman-bharat-yojana/ayushman-vaya-vandana-card/"
+   ]
+  },
+  {
+   "claim": "Cashless treatment is at empanelled hospitals",
+   "urls": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2082288&reg=48&lang=2",
+    "https://ekycmitra.com/ayushman-vay-vandana-card/",
+    "https://www.policybazaar.com/health-insurance/govt-scheme/ayushman-bharat-yojana/ayushman-vaya-vandana-card/"
+   ]
+  },
+  {
+   "claim": "Helpline 14555",
+   "urls": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2082288&reg=48&lang=2",
+    "https://ekycmitra.com/ayushman-vay-vandana-card/",
+    "https://www.policybazaar.com/health-insurance/govt-scheme/ayushman-bharat-yojana/ayushman-vaya-vandana-card/"
+   ]
+  },
+  {
+   "claim": "Those in CGHS, ECHS or Ayushman CAPF must choose between that scheme and this one; private insurance holders can also take it",
+   "urls": [
+    "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2053883&reg=48&lang=2",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2082288&reg=48&lang=2",
+    "https://ekycmitra.com/ayushman-vay-vandana-card/"
+   ]
+  }
+ ],
+ "caption": "घर में 70 साल या उससे बड़े बुजुर्ग हैं? उन्हें साल में ₹5 लाख तक का मुफ्त इलाज मिल सकता है।\n\n✅ नाम: आयुष्मान वय वंदना कार्ड, कमाई की कोई सीमा नहीं\n✅ ₹5 लाख की सीमा पूरे परिवार की है। पहले से आयुष्मान वाले परिवार के बुजुर्गों को ₹5 लाख तक अलग से\n✅ कार्ड आधार से, Ayushman App, beneficiary.nha.gov.in या योजना से जुड़े अस्पताल में बनता है\n✅ मुफ्त इलाज योजना से जुड़े अस्पताल में भर्ती होने पर\n✅ CGHS, ECHS या CAPF वालों को कोई एक योजना चुननी होगी\n✅ हेल्पलाइन: 14555\n\nक्या आपके घर के बुजुर्गों का कार्ड बन गया है?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nआधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: PIB, Policybazaar, eKyc Mitra\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#AyushmanCard #SarkariYojana #SeniorCitizen #UPNews #KhabarDonoTaraf",
+ "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2082288&reg=48&lang=2"
+}

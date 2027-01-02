@@ -1,0 +1,171 @@
+{
+ "category": "money",
+ "source": "RBI, पंजाब केसरी, Finance In A Nutshell",
+ "scenes": [
+  {
+   "label": "RBI का नियम",
+   "icon": "rupee-notes",
+   "say": "फटा हुआ नोट कोई नहीं ले रहा? बैंक में बदल सकते हैं। पर पैसा पूरा मिलेगा या आधा, यह जान लीजिए।",
+   "lines": [
+    [
+     "फटा नोट?",
+     "big",
+     "main"
+    ],
+    [
+     "बैंक में बदल सकते हैं",
+     "mid",
+     "good"
+    ],
+    [
+     "पूरा पैसा या आधा?",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "₹20 तक के नोट",
+   "icon": "rupee-coin",
+   "say": "बीस रुपये तक के नोट में, आधे से बड़ा टुकड़ा हो, तो पूरा पैसा मिलता है। उससे कम हो, तो कुछ नहीं।",
+   "lines": [
+    [
+     "आधे से बड़ा टुकड़ा",
+     "mid",
+     "main"
+    ],
+    [
+     "पूरा पैसा",
+     "big",
+     "good"
+    ],
+    [
+     "उससे कम: कुछ नहीं",
+     "mid",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "₹50 या बड़े नोट",
+   "icon": "balance-scale",
+   "say": "पचास या उससे बड़े नोट में, अस्सी प्रतिशत से ज़्यादा हिस्सा हो, तो पूरा पैसा। चालीस से अस्सी प्रतिशत हो, तो आधा। चालीस से कम पर, कुछ नहीं।",
+   "lines": [
+    [
+     "80% से ज़्यादा: पूरा",
+     "mid",
+     "good"
+    ],
+    [
+     "40% से 80%: आधा",
+     "mid",
+     "main"
+    ],
+    [
+     "40% से कम: कुछ नहीं",
+     "mid",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "जला हुआ नोट?",
+   "icon": "fire",
+   "say": "बहुत जले या आपस में चिपके नोट, बैंक शाखा में नहीं बदलते। उनके लिए आर बी आई के दफ़्तर जाना होता है।",
+   "lines": [
+    [
+     "बहुत जले, चिपके नोट",
+     "mid",
+     "alert"
+    ],
+    [
+     "RBI दफ्तर में",
+     "big",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "ध्यान रखें",
+   "icon": "warning",
+   "say": "और जानबूझकर काटे या फाड़े गए नोट, बैंक लेने से मना कर सकता है।",
+   "lines": [
+    [
+     "जानबूझकर काटा नोट",
+     "mid",
+     "main"
+    ],
+    [
+     "बैंक मना कर सकता है",
+     "mid",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Bank branches exchange torn (mutilated) notes, free of cost",
+   "urls": [
+    "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13362",
+    "https://www.punjabkesari.in/national/news/rbi-rules-for-exchanging-damaged-currency-notes-2272112"
+   ]
+  },
+  {
+   "claim": "Notes up to ₹20 (below ₹50): full value if the largest undivided piece is more than half (50%) of the note, otherwise nothing; there is no half value",
+   "urls": [
+    "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=18770",
+    "https://financeinanutshell.org/rbi-note-exchange-rules-2026-hindi/"
+   ]
+  },
+  {
+   "claim": "Notes of ₹50 and above: full value if the largest undivided piece is more than 80%, half value from 40% to 80%, nothing below 40%",
+   "urls": [
+    "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=18770",
+    "https://financeinanutshell.org/rbi-note-exchange-rules-2026-hindi/"
+   ]
+  },
+  {
+   "claim": "Up to 10 torn notes worth up to ₹5,000 a day are settled over the counter; more than that are taken against a receipt and credited later",
+   "urls": [
+    "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13362",
+    "https://financeinanutshell.org/rbi-note-exchange-rules-2026-hindi/"
+   ]
+  },
+  {
+   "claim": "Badly burnt or stuck-together notes are not taken at branches; they go to an RBI Issue Office",
+   "urls": [
+    "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13362",
+    "https://www.aajtak.in/business/utility/story/how-to-exchange-your-damaged-currency-notes-in-banks-know-rbi-soiled-note-policy-tutc-1937863-2024-05-05",
+    "https://www.punjabkesari.in/national/news/rbi-rules-for-exchanging-damaged-currency-notes-2272112"
+   ]
+  },
+  {
+   "claim": "Deliberately cut or damaged notes can be rejected",
+   "urls": [
+    "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13362",
+    "https://www.punjabkesari.in/national/news/rbi-rules-for-exchanging-damaged-currency-notes-2272112",
+    "https://financeinanutshell.org/rbi-note-exchange-rules-2026-hindi/"
+   ]
+  }
+ ],
+ "caption": "फटा हुआ नोट कोई नहीं ले रहा? बैंक में बदल सकते हैं। जानिए पूरा पैसा मिलेगा या आधा।\n\n✅ ₹20 तक के नोट: सबसे बड़ा टुकड़ा आधे से ज़्यादा हो, तो पूरा पैसा, वरना कुछ नहीं\n✅ ₹50 या उससे बड़े नोट: 80% से ज़्यादा हिस्सा हो तो पूरा, 40% से 80% हो तो आधा पैसा\n✅ 40% से कम हिस्से पर कुछ नहीं\n✅ दिन में 10 फटे नोट, कुल ₹5,000 तक, काउंटर पर ही बदलते हैं\n✅ बहुत जले या चिपके नोट RBI के दफ्तर में\n✅ जानबूझकर काटे गए नोट पर मना हो सकता है\n\nक्या आपके घर में भी कोई फटा नोट रखा है?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nआधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: RBI, पंजाब केसरी, Finance In A Nutshell\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#RBI #CurrencyNotes #BankNews #UPNews #KhabarDonoTaraf",
+ "link": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13362"
+}

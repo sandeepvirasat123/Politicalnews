@@ -1,0 +1,154 @@
+{
+ "category": "money",
+ "source": "IRCTC रिफंड नियम, Times Bull, रेल यात्री सुविधा केंद्र",
+ "scenes": [
+  {
+   "label": "ट्रेन लेट है?",
+   "icon": "fog-cloud",
+   "say": "कोहरे में ट्रेन तीन घंटे से ज़्यादा लेट है? सफ़र न करें, तो टिकट का पूरा पैसा वापस मिल सकता है।",
+   "lines": [
+    [
+     "ट्रेन 3 घंटे+ लेट?",
+     "big",
+     "alert"
+    ],
+    [
+     "पूरा पैसा वापस",
+     "big",
+     "good"
+    ],
+    [
+     "अगर सफर न करें",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "शर्त क्या है?",
+   "icon": "high-speed-train",
+   "say": "शर्त यह है, कि ट्रेन आपके स्टेशन पर तीन घंटे से ज़्यादा लेट हो, और आप उसमें सफ़र न करें।",
+   "lines": [
+    [
+     "आपके स्टेशन पर लेट",
+     "mid",
+     "main"
+    ],
+    [
+     "और सफर न किया हो",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "कैसे मिलेगा?",
+   "icon": "laptop",
+   "say": "ऑनलाइन टिकट को सीधे कैंसिल न करें। आई आर सी टी सी पर, माई ट्रांज़ैक्शन में जाकर, टी डी आर भरें।",
+   "lines": [
+    [
+     "IRCTC पर TDR भरें",
+     "mid",
+     "good"
+    ],
+    [
+     "My Transactions में",
+     "mid",
+     "main"
+    ]
+   ]
+  },
+  {
+   "label": "सबसे ज़रूरी",
+   "icon": "alarm-clock",
+   "say": "सबसे ज़रूरी बात। टी डी आर, ट्रेन के असल में छूटने से पहले भरना है। उसके बाद, पैसा नहीं मिलेगा।",
+   "lines": [
+    [
+     "ट्रेन छूटने से पहले",
+     "mid",
+     "main"
+    ],
+    [
+     "TDR भरना ज़रूरी",
+     "big",
+     "alert"
+    ]
+   ]
+  },
+  {
+   "label": "ट्रेन रद्द हो तो?",
+   "icon": "ticket",
+   "say": "और अगर रेलवे ने ट्रेन ही रद्द कर दी, तो ऑनलाइन टिकट का पूरा पैसा, अपने आप वापस आता है।",
+   "lines": [
+    [
+     "ट्रेन रद्द?",
+     "big",
+     "main"
+    ],
+    [
+     "पैसा अपने आप वापस",
+     "mid",
+     "good"
+    ]
+   ]
+  },
+  {
+   "label": "काम की खबर",
+   "icon": "bell",
+   "say": "ऐसी काम की ख़बरों के लिए फ़ॉलो करें। मैं हूँ ख़बरी।",
+   "lines": [
+    [
+     "फॉलो करें",
+     "big",
+     "main"
+    ],
+    [
+     "@khabardonotaraf",
+     "mid",
+     "soft"
+    ]
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "If the train is running more than 3 hours late at the passenger's boarding station and the passenger does not travel, full fare is refunded with no cancellation charge",
+   "urls": [
+    "https://contents.irctc.co.in/en/RefundCancellationRules.pdf",
+    "https://www.railyatrisuvidhakendra.in/guides/train-ticket-cancellation-charges-refund-rules",
+    "https://www.timesbull.com/business/train-delay-refund-rules-2026-100-refund-for-train-delays-due-to-fog-know-new-railway-rules-677597.html"
+   ]
+  },
+  {
+   "claim": "For online tickets the TDR is filed on IRCTC under My Transactions",
+   "urls": [
+    "https://www.timesbull.com/business/train-delay-refund-rules-2026-100-refund-for-train-delays-due-to-fog-know-new-railway-rules-677597.html",
+    "https://blogs.netasampark.com/post/irctc-tdr-refund-train-late-3-hours-cancelled-festive-2026"
+   ]
+  },
+  {
+   "claim": "The TDR must be filed before the actual departure of the train; no refund after that",
+   "urls": [
+    "https://contents.irctc.co.in/en/RefundCancellationRules.pdf",
+    "https://www.railyatrisuvidhakendra.in/guides/train-ticket-cancellation-charges-refund-rules",
+    "https://blogs.netasampark.com/post/irctc-tdr-refund-train-late-3-hours-cancelled-festive-2026"
+   ]
+  },
+  {
+   "claim": "If the railway cancels the train, the full fare of an e-ticket is refunded automatically, no TDR needed",
+   "urls": [
+    "https://contents.irctc.co.in/en/RefundCancellationRules.pdf",
+    "https://www.railyatrisuvidhakendra.in/guides/train-ticket-cancellation-charges-refund-rules"
+   ]
+  },
+  {
+   "claim": "Normal cancellation charges apply on ordinary cancellation of a confirmed ticket, so the late-train claim goes through TDR",
+   "urls": [
+    "https://contents.irctc.co.in/en/RefundCancellationRules.pdf",
+    "https://www.railyatrisuvidhakendra.in/guides/train-ticket-cancellation-charges-refund-rules"
+   ]
+  }
+ ],
+ "caption": "कोहरे में ट्रेन 3 घंटे से ज़्यादा लेट है? सफर न करें, तो टिकट का पूरा पैसा वापस मिल सकता है।\n\n✅ ट्रेन आपके बोर्डिंग स्टेशन पर 3 घंटे से ज़्यादा लेट हो\n✅ आपने उस ट्रेन में सफर न किया हो\n✅ ऑनलाइन टिकट पर IRCTC के My Transactions में जाकर TDR भरें\n✅ TDR ट्रेन के असल में छूटने से पहले भरना है, उसके बाद रिफंड नहीं मिलता\n✅ सीधे कैंसिल करने पर सामान्य कटौती हो सकती है, इसलिए TDR में देरी वाला कारण चुनें\n✅ रेलवे ट्रेन रद्द कर दे, तो ऑनलाइन टिकट का पैसा अपने आप वापस\n\nक्या कभी आपकी ट्रेन इतनी लेट हुई है?\n\n👉 पैसे, सरकारी योजना और नौकरी की काम की खबरों के लिए Khabar Dono Taraf को फॉलो करें।\n\nआधिकारिक वेबसाइट पर ज़रूर जांच लें।\nस्रोत: IRCTC रिफंड नियम, Times Bull, रेल यात्री सुविधा केंद्र\nयह वीडियो और आवाज़ AI से बनाए गए हैं।\n\n#IRCTC #IndianRailways #TrainRefund #TDR #KhabarDonoTaraf",
+ "link": "https://contents.irctc.co.in/en/RefundCancellationRules.pdf"
+}
